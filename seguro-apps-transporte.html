@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VB8CSM4ZNW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VB8CSM4ZNW');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Seguro para Apps de Transporte (Uber, DiDi) | Alpha Group</title>
+<meta name="description" content="Cotizá tu seguro para trabajar con Uber, Cabify y DiDi. Cobertura pensada para apps de transporte de pasajeros, 100% online. Asesoramiento de Alpha Group.">
+<link rel="canonical" href="https://segurosalpha.com.ar/seguro-apps-transporte.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://segurosalpha.com.ar/seguro-apps-transporte.html">
+<meta property="og:title" content="Seguro para Apps de Transporte (Uber, DiDi, Cabify) | Alpha Group">
+<meta property="og:description" content="Tu seguro ideal, pensado para Apps de Transporte de Pasajeros. Cotizá online en minutos.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Alpha Group Seguros">
+<meta property="og:image" content="https://segurosalpha.com.ar/img/og-alpha-seguros.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oficina de Alpha Group Consultora de Seguros en Pte. Sarmiento 1754, Lanús Este">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seguro para Apps de Transporte (Uber, DiDi, Cabify) | Alpha Group">
+<meta name="twitter:description" content="Tu seguro ideal, pensado para Apps de Transporte de Pasajeros.">
+<meta name="twitter:image" content="https://segurosalpha.com.ar/img/og-alpha-seguros.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20261020">
+<style>
+  /* ---------- estilos específicos de Apps de Transporte ---------- */
+
+  /* tarjetas de selección de apps (multi-select) */
+  .app-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .app-select-btn{
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    padding:16px 10px;border:1.5px solid var(--line);border-radius:14px;
+    background:#fff;cursor:pointer;transition:border-color .15s ease, background .15s ease;
+    font-family:inherit;
+  }
+  .app-select-btn:hover{border-color:var(--cyan);}
+  .app-select-btn.selected{border-color:var(--navy);background:#EEF6FC;}
+  .app-select-icon{
+    width:38px;height:38px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .app-select-btn span.app-name{font-size:13.5px;font-weight:700;color:var(--navy-deep);}
+  @media (max-width:420px){
+    .app-select-grid{grid-template-columns:repeat(3,1fr);gap:8px;}
+    .app-select-btn{padding:12px 6px;}
+  }
+
+  .year-note{font-size:12.5px;color:var(--ink-soft);margin-top:-6px;}
+
+  /* respaldo de Rivadavia Seguros — destacado debajo del cotizador */
+  .backed-by{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    background:#fff;border:1.5px solid var(--line);border-radius:14px;
+    padding:14px 20px;margin-top:18px;
+    box-shadow:0 4px 14px rgba(22,48,63,.06);
+  }
+  .backed-by-label{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--ink-soft);text-transform:uppercase;white-space:nowrap;}
+  .backed-by img{height:26px;width:auto;display:block;}
+  @media (max-width:480px){
+    .backed-by{flex-wrap:wrap;gap:8px;padding:12px 16px;}
+  }
+</style>
+<!-- Datos estructurados: negocio local -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "InsuranceAgency",
+  "@id": "https://segurosalpha.com.ar/#negocio",
+  "name": "Alpha Group Seguros",
+  "alternateName": [
+    "Seguros Alpha",
+    "Alpha Consultora de Seguros & Servicios"
+  ],
+  "legalName": "Alpha Consultora de Seguros & Servicios",
+  "description": "Productores de seguros matriculados en Lanús. Asesoramiento y gestión integral de seguros para autos, hogar, vida, comercios y empresas en Lanús y la zona sur del Gran Buenos Aires.",
+  "url": "https://segurosalpha.com.ar/",
+  "logo": "https://segurosalpha.com.ar/img/alpha-group-logo.webp",
+  "image": "https://segurosalpha.com.ar/img/alpha-group-logo.webp",
+  "telephone": "+5491170615630",
+  "email": "federico.alphaseguros@gmail.com",
+  "priceRange": "$$",
+  "currenciesAccepted": "ARS",
+  "knowsLanguage": "es-AR",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Pte. Sarmiento 1754",
+    "addressLocality": "Lanús Este",
+    "addressRegion": "Buenos Aires",
+    "postalCode": "B1824",
+    "addressCountry": "AR"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "10:00",
+      "closes": "18:00"
+    }
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "name": "Matrícula Productor Asesor de Seguros (SSN)",
+    "value": "84145"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Lanús"
+    },
+    {
+      "@type": "City",
+      "name": "Remedios de Escalada"
+    },
+    {
+      "@type": "City",
+      "name": "Gerli"
+    },
+    {
+      "@type": "City",
+      "name": "Valentín Alsina"
+    },
+    {
+      "@type": "City",
+      "name": "Avellaneda"
+    },
+    {
+      "@type": "City",
+      "name": "Sarandí"
+    },
+    {
+      "@type": "City",
+      "name": "Wilde"
+    },
+    {
+      "@type": "City",
+      "name": "Lomas de Zamora"
+    },
+    {
+      "@type": "City",
+      "name": "Banfield"
+    },
+    {
+      "@type": "City",
+      "name": "Temperley"
+    },
+    {
+      "@type": "City",
+      "name": "Quilmes"
+    },
+    {
+      "@type": "City",
+      "name": "Bernal"
+    },
+    {
+      "@type": "City",
+      "name": "Adrogué"
+    },
+    {
+      "@type": "City",
+      "name": "Berazategui"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Zona Sur del Gran Buenos Aires"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/segurosalpha_"
+  ]
+}
+</script>
+<!-- Datos estructurados: servicio -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Seguro para Apps de Transporte de Pasajeros",
+  "name": "Seguro para Apps de Transporte de Pasajeros en Lanús y zona sur",
+  "description": "Cobertura para vehículos que trabajan con Uber, Cabify y DiDi.",
+  "provider": {
+    "@id": "https://segurosalpha.com.ar/#negocio"
+  },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Zona Sur del Gran Buenos Aires"
+  }
+}
+</script>
+<link rel="stylesheet" href="alph/alph.css?v=20261029b">
+</head>
+<body>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4a5.2 5.2 0 0 0 3.2.7c.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<header class="hdr" id="siteHeader">
+  <div class="hdr-bar">
+    <a class="hdr-logo" href="index.html" aria-label="Alpha Group, inicio"><img src="img/alpha-group-logo-h.webp" alt="Alpha Group" width="447" height="167"></a>
+
+    <nav class="hdr-nav" aria-label="Menú principal">
+      <div class="hdr-drop" id="segurosDropdown">
+        <button type="button" class="hdr-link hdr-drop-btn nav-dropdown-toggle" aria-expanded="false" aria-controls="megaSeguros">
+          Seguros
+          <svg class="hdr-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="mega" id="megaSeguros">
+          <div class="mega-grid">
+            <div class="mega-col">
+              <div class="mega-title">Para vos y tu familia</div>
+              <a class="mega-item" href="seguro-auto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7M5.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Auto</span><span class="mega-desc">Terceros completo o todo riesgo</span></span></a>
+              <a class="mega-item" href="seguro-moto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Moto</span><span class="mega-desc">Cotizá online o con un asesor</span></span></a>
+              <a class="mega-item" href="seguro-hogar.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Hogar</span><span class="mega-desc">Incendio, robo y daños</span></span></a>
+              <a class="mega-item" href="seguro-incendio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.4-.4 1.7-1.4 2.9-2.6 3.4.3-3.3-1-6.4-3.7-8.2.2 3.2-1.6 5.3-3.1 7.1C4.7 11.6 5 13.6 5 15.2 5 19.3 8 22 12 22z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Incendio</span><span class="mega-desc">Casas, deptos y comercios</span></span></a>
+              <a class="mega-item" href="seguro-vida.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Vida</span><span class="mega-desc">El futuro de tu familia</span></span></a>
+              <a class="mega-item" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span><span class="mega-txt"><span class="mega-name">Accidentes Personales</span><span class="mega-desc">Cobertura para vos y tu actividad</span></span></a>
+              <a class="mega-item" href="asistencia-al-viajero.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mega-txt"><span class="mega-name">Asistencia al Viajero</span><span class="mega-desc">PAX y Universal Assistance</span></span></a>
+            </div>
+            <div class="mega-col">
+              <div class="mega-title">Para tu empresa</div>
+              <a class="mega-item is-biz" href="seguros-comerciales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M9 20v-6h6v6"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros para tu PYME</span><span class="mega-desc">Comercios, oficinas y empresas</span></span></a>
+              <a class="mega-item is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="mega-txt"><span class="mega-name">Integral de Comercio</span><span class="mega-desc">Incendio, robo y RC para tu local</span></span></a>
+              <a class="mega-item is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros Industriales</span><span class="mega-desc">Todo riesgo operativo, RC y técnico</span></span></a>
+              <a class="mega-item is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span><span class="mega-txt"><span class="mega-name">Cauciones y garantías</span><span class="mega-desc">Garantía de alquiler y cauciones</span></span></a>
+              <a class="mega-item is-biz" href="seguros-por-rubro.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros por rubro</span><span class="mega-desc">Constructoras, industrias, gastronomía y más</span></span></a>
+              <a class="mega-item is-biz" href="diagnostico-seguros-empresa.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg></span><span class="mega-txt"><span class="mega-name">Diagnóstico de riesgos</span><span class="mega-desc">¿Tu empresa está bien asegurada? Gratis</span></span></a>
+              <a class="mega-item is-biz" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span><span class="mega-txt"><span class="mega-name">Apps de transporte</span><span class="mega-desc">Para conductores de aplicaciones</span></span></a>
+            </div>
+            <div class="mega-promo">
+              <span class="mega-promo-tag">Cotizador online</span>
+              <div class="mega-promo-title">Cotizá tu auto o moto en minutos</div>
+              <p class="mega-promo-text">Comparamos entre 13 aseguradoras y te mandamos las opciones a tu WhatsApp.</p>
+              <a class="mega-promo-btn" href="index.html#cotizador">Empezar a cotizar
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span class="mega-hours"><span class="hdr-status" data-open-status hidden></span>Atención de lunes a viernes de 10 a 18 h</span>
+            <a href="denuncia-online.html">¿Tuviste un siniestro? Hacé tu denuncia online
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a class="hdr-link" href="asistencia-remolque.html">Asistencia y Remolque</a>
+      <a class="hdr-link" href="denuncia-online.html">Denuncia Online</a>
+      <a class="hdr-link" href="blog.html">Blog</a>
+      <a class="hdr-link" href="conocenos.html">Conocenos</a>
+      <a class="hdr-link" href="contacto.html">Contacto</a>
+    </nav>
+
+    <div class="hdr-actions">
+      <a class="hdr-ig" id="headerIgLink" href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener" aria-label="Seguinos en Instagram" title="Seguinos en Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="hdr-wa" id="headerWaLink" href="https://wa.me/5491170615630" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4a5.2 5.2 0 0 0 3.2.7c.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a class="hdr-cta" href="index.html#cotizador">Cotizar ahora
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button type="button" class="hdr-burger" id="navHamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel">
+        <svg class="hdr-burger-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <svg class="hdr-burger-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="hdr-mpanel" id="mobileNavPanel">
+    <div class="hdr-mscroll">
+      <div class="hdr-mtitle">Seguros</div>
+      <div class="hdr-mgrid">
+        <a class="hdr-mcard" href="seguro-auto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7M5.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg></span>Auto</a>
+        <a class="hdr-mcard" href="seguro-moto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span>Moto</a>
+        <a class="hdr-mcard" href="seguro-hogar.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span>Hogar</a>
+        <a class="hdr-mcard" href="seguro-incendio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.4-.4 1.7-1.4 2.9-2.6 3.4.3-3.3-1-6.4-3.7-8.2.2 3.2-1.6 5.3-3.1 7.1C4.7 11.6 5 13.6 5 15.2 5 19.3 8 22 12 22z"/></svg></span>Incendio</a>
+        <a class="hdr-mcard" href="seguro-vida.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Vida</a>
+        <a class="hdr-mcard" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span>Accidentes</a>
+        <a class="hdr-mcard" href="asistencia-al-viajero.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>Viajero</a>
+        <a class="hdr-mcard is-biz" href="seguros-comerciales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M9 20v-6h6v6"/></svg></span>PYME</a>
+        <a class="hdr-mcard is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span>Comercio</a>
+        <a class="hdr-mcard is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span>Industriales</a>
+        <a class="hdr-mcard is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span>Caución</a>
+        <a class="hdr-mcard is-biz" href="seguros-por-rubro.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span>Por rubro</a>
+        <a class="hdr-mcard is-biz" href="diagnostico-seguros-empresa.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg></span>Diagnóstico</a>
+        <a class="hdr-mcard is-biz" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span>Apps</a>
+      </div>
+      <nav class="hdr-mlinks" aria-label="Menú">
+        <a href="asistencia-remolque.html">Asistencia y Remolque</a>
+        <a href="denuncia-online.html">Denuncia Online</a>
+        <a href="blog.html">Blog</a>
+        <a href="conocenos.html">Conocenos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener">Instagram @segurosalpha_</a>
+      </nav>
+    </div>
+    <div class="hdr-mfoot">
+      <a class="hdr-mwa" href="https://wa.me/5491170615630" target="_blank" rel="noopener" data-wa-track="mobile_menu">WhatsApp</a>
+      <a class="hdr-mcta" href="index.html#cotizador">Cotizar ahora</a>
+    </div>
+  </div>
+</header>
+<script>
+/* Encabezado: estado del menú, página activa y horario (Alpha Group) */
+(function(){
+  var hdr = document.getElementById("siteHeader");
+  if(!hdr) return;
+  var drop = document.getElementById("segurosDropdown");
+  var dropBtn = drop ? drop.querySelector(".hdr-drop-btn") : null;
+  var panel = document.getElementById("mobileNavPanel");
+  var burger = document.getElementById("navHamburger");
+  function sync(){
+    if(dropBtn) dropBtn.setAttribute("aria-expanded", drop.classList.contains("open") ? "true" : "false");
+    if(burger && panel){
+      var o = panel.classList.contains("open");
+      burger.setAttribute("aria-expanded", o ? "true" : "false");
+      burger.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú");
+      document.documentElement.classList.toggle("hdr-lock", o);
+    }
+  }
+  if(window.MutationObserver){
+    var mo = new MutationObserver(sync);
+    if(drop) mo.observe(drop, {attributes:true, attributeFilter:["class"]});
+    if(panel) mo.observe(panel, {attributes:true, attributeFilter:["class"]});
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(drop) drop.classList.remove("open");
+      if(panel) panel.classList.remove("open");
+    }
+  });
+  var onScroll = function(){ hdr.classList.toggle("is-stuck", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  hdr.querySelectorAll("a[href]").forEach(function(a){
+    if((a.getAttribute("href") || "").toLowerCase() === here){ a.classList.add("is-current"); a.setAttribute("aria-current","page"); }
+  });
+  if(drop && drop.querySelector(".mega-item.is-current")) drop.classList.add("has-current");
+  hdr.querySelectorAll("[data-wa-track]").forEach(function(a){
+    a.addEventListener("click", function(){ if(typeof gtag === "function") gtag("event","contact_whatsapp",{origen:a.getAttribute("data-wa-track")}); });
+  });
+  try{
+    var p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+    var g = function(t){ for(var i=0;i<p.length;i++){ if(p[i].type===t) return p[i].value; } return ""; };
+    var d = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+    var m = (Number(g("hour")) % 24) * 60 + Number(g("minute"));
+    var open = d >= 1 && d <= 5 && m >= 600 && m < 1080;
+    hdr.querySelectorAll("[data-open-status]").forEach(function(el){
+      el.textContent = open ? "Abierto ahora" : "Cerrado ahora";
+      el.classList.add(open ? "is-open" : "is-closed");
+      el.hidden = false;
+    });
+  }catch(e){}
+})();
+</script>
+
+<section class="hero" id="cotizador">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Apps de transporte</span>
+      <h1>Tu seguro ideal, <span class="accent">pensado para Apps de Transporte de Pasajeros.</span></h1>
+      <p class="lead">Cotizá acá en minutos tu seguro para trabajar con Apps como Uber, Cabify y DiDi, y asegurá correctamente tu vehículo para evitar problemas.</p>
+
+      <ul class="trust-list">
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5l-8-3Z"/></svg></span>
+          Cobertura pensada específicamente para uso con apps de transporte.
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c1.4-3.6 4.3-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/></svg></span>
+          Te asesora un productor de seguros matriculado.
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M13 2 3 14h7l-1 8 11-14h-7l0-6Z"/></svg></span>
+          100% online: cargá tus datos en menos de 2 minutos.
+        </li>
+      </ul>
+    </div>
+
+    <div class="quote-wrap">
+      <div class="quote-blobs" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+      </div>
+      <div class="quote-card">
+      <div class="qc-top">
+        <div class="qc-title">Cotizá tu seguro para Apps de transporte
+          <span class="sub" id="stepSubtitle">Paso 1 de 4 · Apps</span>
+        </div>
+        <div class="dial">
+          <svg viewBox="0 0 100 116">
+            <defs>
+              <clipPath id="shieldClip">
+                <path d="M50 4 L92 18 L92 54 Q92 96 50 112 Q8 96 8 54 L8 18 Z"/>
+              </clipPath>
+              <linearGradient id="dialGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#2E9BD6"/>
+                <stop offset="100%" stop-color="#7EB6F6"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 4 L92 18 L92 54 Q92 96 50 112 Q8 96 8 54 L8 18 Z" fill="#EAF2F7" stroke="#CFE0E9" stroke-width="2"/>
+            <g clip-path="url(#shieldClip)">
+              <rect id="dialFill" class="dial-fill" x="8" y="78" width="84" height="34" fill="url(#dialGrad)"/>
+            </g>
+          </svg>
+          <div class="dial-label" id="dialLabel">1/4</div>
+        </div>
+      </div>
+
+      <div class="step-track">
+        <div class="seg"><i id="seg1"></i></div>
+        <div class="seg"><i id="seg2"></i></div>
+        <div class="seg"><i id="seg3"></i></div>
+        <div class="seg"><i id="seg4"></i></div>
+      </div>
+
+      <form id="quoteForm" novalidate>
+        <!-- STEP 1: Apps -->
+        <div class="step-panel active" data-step="1">
+          <h3 class="step-heading">¿Para qué APPS trabajás?</h3>
+          <p class="step-sub">Podés elegir una o más.</p>
+
+          <div class="field" id="field-apps">
+            <div class="app-select-grid">
+              <button type="button" class="app-select-btn" data-app="uber">
+                <span class="app-select-icon" style="background:#000">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6"/><path d="M3 13v5a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-5"/><circle cx="7" cy="16" r="1.3" fill="#fff" stroke="none"/><circle cx="17" cy="16" r="1.3" fill="#fff" stroke="none"/></svg>
+                </span>
+                <span class="app-name">Uber</span>
+              </button>
+              <button type="button" class="app-select-btn" data-app="cabify">
+                <span class="app-select-icon" style="background:#7C2AE8">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6"/><path d="M3 13v5a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-5"/><circle cx="7" cy="16" r="1.3" fill="#fff" stroke="none"/><circle cx="17" cy="16" r="1.3" fill="#fff" stroke="none"/></svg>
+                </span>
+                <span class="app-name">Cabify</span>
+              </button>
+              <button type="button" class="app-select-btn" data-app="didi">
+                <span class="app-select-icon" style="background:#FF7900">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6"/><path d="M3 13v5a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-5"/><circle cx="7" cy="16" r="1.3" fill="#fff" stroke="none"/><circle cx="17" cy="16" r="1.3" fill="#fff" stroke="none"/></svg>
+                </span>
+                <span class="app-name">DiDi</span>
+              </button>
+            </div>
+            <span class="err">Elegí al menos una app.</span>
+          </div>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Localidad -->
+        <div class="step-panel" data-step="2">
+          <h3 class="step-heading">¿Dónde guardás tu vehículo?</h3>
+          <p class="step-sub">Buscá por localidad o código postal.</p>
+
+          <div class="field" id="field-locality">
+            <label for="localityInput">Localidad de guarda</label>
+            <div class="autocomplete-wrap">
+              <input type="text" id="localityInput" placeholder="Ej: Lanús, Avellaneda, 1824…" autocomplete="off">
+              <div class="autocomplete-list" id="localitySuggestions"></div>
+            </div>
+            <span class="locality-selected-tag" id="localitySelectedTag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+              <span id="localitySelectedText"></span>
+            </span>
+            <span class="hint">Escribí el nombre de tu localidad o el código postal y elegí una opción de la lista.</span>
+            <span class="err">Buscá y seleccioná la localidad de guarda del vehículo.</span>
+          </div>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Vehículo -->
+        <div class="step-panel" data-step="3">
+          <h3 class="step-heading">Datos de tu vehículo</h3>
+          <p class="step-sub">Elegí la marca para ver los modelos.</p>
+
+          <div class="field" id="field-brand">
+            <label>Marca</label>
+            <div class="brand-grid" id="brandGrid"></div>
+            <span class="err">Seleccioná una marca.</span>
+          </div>
+
+          <div class="field" id="field-model">
+            <label for="model">Modelo</label>
+            <select id="model" disabled>
+              <option value="">Elegí primero la marca</option>
+            </select>
+            <span class="err">Seleccioná un modelo.</span>
+          </div>
+
+          <div class="field" id="field-otro-vehiculo" style="display:none;">
+            <label for="otroVehiculoInput">Marca y modelo</label>
+            <input type="text" id="otroVehiculoInput" placeholder="Ej: Zotye Z100 1.3 Comfort">
+            <span class="err">Contanos la marca y el modelo de tu vehículo.</span>
+          </div>
+
+          <div class="field" id="field-year">
+            <label for="year">Año</label>
+            <select id="year"></select>
+            <span class="year-note" id="yearNote">Esta cobertura admite vehículos de hasta 10 años de antigüedad.</span>
+          </div>
+
+          <div class="field" id="field-gnc">
+            <label>¿Tiene GNC?</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="gnc" data-value="si">Sí</button>
+              <button type="button" class="toggle-btn" data-toggle="gnc" data-value="no">No</button>
+            </div>
+            <span class="err">Indicá si el vehículo tiene GNC.</span>
+          </div>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Contacto -->
+        <div class="step-panel" data-step="4">
+          <h3 class="step-heading">Último paso: ¿cómo te contactamos?</h3>
+          <p class="step-sub">Ahí te vamos a enviar tu cotización.</p>
+
+          <div class="field" id="field-phone">
+            <label for="phone">Celular (WhatsApp)</label>
+            <input type="tel" id="phone" placeholder="11 2345-6789" autocomplete="tel" inputmode="tel">
+            <span class="hint">Con código de área, sin el +54.</span>
+            <span class="err">Ingresá un número de celular válido.</span>
+          </div>
+
+          <div class="field" id="field-email">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" placeholder="tunombre@mail.com" autocomplete="email">
+            <span class="err">Ingresá un correo electrónico válido.</span>
+          </div>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+            <button type="submit" class="btn btn-primary">Quiero mi cotización</button>
+          </div>
+
+          <p class="privacy-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            Tus datos están protegidos: solo los usamos para contactarte con tu cotización y nunca los compartimos con terceros.
+          </p>
+        </div>
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="success-panel" id="successPanel">
+        <div class="success-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3>¡Gracias por tu contacto!</h3>
+        <p>En breve recibirás la cotización con distintas opciones de compañías. Te abrimos WhatsApp para que quede todo confirmado ahí mismo.</p>
+        <div class="nav-row">
+          <a class="btn btn-primary" id="successWaLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="backed-by">
+      <span class="backed-by-label">Con el respaldo de</span>
+      <img src="img/rivadavia-seguros.webp" alt="Rivadavia Seguros" loading="lazy">
+    </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="img/alpha-group-logo.webp" alt="Alpha Group">
+      <a class="footer-ig" id="footerIgLink" href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-left:14px;padding:8px 14px;border-radius:100px;background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Seguinos en Instagram</a>
+    </div>
+    <div class="footer-meta">
+      Seguros Alpha · Pte. Sarmiento 1754, Lanús Este, Buenos Aires · <strong>Matrícula de Productor de Seguros N.º 84145</strong><br>
+      <a href="tel:+5491170615630">+54 9 11 7061-5630</a> ·
+      <a href="https://www.instagram.com/segurosalpha_" target="_blank" rel="noopener">@segurosalpha_</a> ·
+      <a href="https://segurosalpha.com.ar" target="_blank" rel="noopener">segurosalpha.com.ar</a> ·
+      <a href="mailto:federico.alphaseguros@gmail.com">federico.alphaseguros@gmail.com</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="footer-map">
+      <iframe
+        src="https://www.google.com/maps?q=Alpha+Consultora+de+Seguros+%26+Servicios,+Lan%C3%BAs&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación de la oficina de Alpha Group en Lanús Este">
+      </iframe>
+      <a class="footer-map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x95bccd8105bf2873:0xf9c38009fc0d21af" target="_blank" rel="noopener">Ver cómo llegar en Google Maps →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "5491170615630";
+const WEB3FORMS_ACCESS_KEY = "fd22a53f-b046-4769-9d43-b8145a911d3b";
+
+// ============== DATA (misma base que usa el cotizador del home) ==============
+const CAR_BRANDS = [
+  { id:"vw", name:"Volkswagen", color:"#0B2A6B", models:["Gol","Voyage","Fox","Up!","Polo","Virtus","Nivus","T-Cross","Taos","Amarok","Saveiro","Vento","Suran","Bora","Passat","Golf"] },
+  { id:"chevrolet", name:"Chevrolet", color:"#C7A008", models:["Onix","Onix Plus","Tracker","S10","Cruze","Spin","Prisma","Trailblazer","Montana","Corsa","Celta","Classic","Astra","Aveo","Agile","Captiva","Meriva"] },
+  { id:"ford", name:"Ford", color:"#00338D", models:["Ka","Ka+","Focus","EcoSport","Ranger","Territory","Fiesta","Bronco Sport","Maverick","Mondeo","Fusion","Escort","Orion","Explorer"] },
+  { id:"fiat", name:"Fiat", color:"#9A1B1B", models:["Cronos","Argo","Mobi","Toro","Strada","Pulse","Fastback","Uno","Palio","Idea","Siena","Punto","Linea","Doblo","500"] },
+  { id:"toyota", name:"Toyota", color:"#C8102E", models:["Etios","Corolla","Corolla Cross","Hilux","SW4","Yaris","RAV4","Camry","C-HR","Land Cruiser","Prius"] },
+  { id:"renault", name:"Renault", color:"#B08D00", models:["Sandero","Logan","Duster","Kwid","Oroch","Stepway","Kangoo","Captur","Alaskan","Kardian","Clio","Megane","Fluence","Symbol","Twingo","Scenic"] },
+  { id:"peugeot", name:"Peugeot", color:"#141414", models:["208","2008","3008","Partner","408","308","5008","Boxer","206","207","306","405","406"] },
+  { id:"citroen", name:"Citroën", color:"#A3132A", models:["C3","C4 Cactus","Basalt","C3 Aircross","Berlingo","C4 Lounge","C4","Xsara","C4 Picasso"] },
+  { id:"honda", name:"Honda", color:"#A5171F", models:["HR-V","City","Civic","CR-V","Fit","WR-V","Accord"] },
+  { id:"nissan", name:"Nissan", color:"#A3182E", models:["Versa","Kicks","Frontier","Sentra","March","Tiida","Note","X-Trail"] },
+  { id:"hyundai", name:"Hyundai", color:"#0B2C5C", models:["HB20","Creta","Tucson","Santa Fe","Grand i10","Accent","Elantra","i10"] },
+  { id:"kia", name:"Kia", color:"#7A1220", models:["Sportage","Cerato","Picanto","Río","Sorento","Soul","Optima","Stonic","Carnival"] },
+  { id:"jeep", name:"Jeep", color:"#3F5122", models:["Renegade","Compass","Commander","Wrangler","Gladiator","Grand Cherokee","Cherokee","Patriot"] },
+  { id:"ram", name:"RAM", color:"#5B5B5B", models:["700","1000","1500","2500","Rampage"] },
+  { id:"chery", name:"Chery", color:"#A80F1E", models:["Tiggo 2","Tiggo 3","Tiggo 4","Tiggo 5X","Tiggo 7","Tiggo 8","Arrizo 5","Arrizo 6","QQ"] },
+  { id:"otros", name:"Otros", color:"#5B5B5B", models:[] },
+];
+
+// ============== LOCALIDADES (para el autocompletar de localidad de guarda) ==============
+// Cobertura fuerte en CABA + GBA + interior de Buenos Aires (zona de mayor demanda de Alpha Group)
+// y las cabeceras de las demás provincias, para poder cotizar en todo el país.
+const LOCALITIES = [
+  // ---- CABA ----
+  { loc:"Recoleta", prov:"CABA", cp:"1425" }, { loc:"Palermo", prov:"CABA", cp:"1414" },
+  { loc:"Belgrano", prov:"CABA", cp:"1428" }, { loc:"Núñez", prov:"CABA", cp:"1429" },
+  { loc:"Caballito", prov:"CABA", cp:"1424" }, { loc:"Flores", prov:"CABA", cp:"1406" },
+  { loc:"Floresta", prov:"CABA", cp:"1408" }, { loc:"Villa Luro", prov:"CABA", cp:"1408" },
+  { loc:"Liniers", prov:"CABA", cp:"1408" }, { loc:"Mataderos", prov:"CABA", cp:"1440" },
+  { loc:"Villa del Parque", prov:"CABA", cp:"1417" }, { loc:"Agronomía", prov:"CABA", cp:"1417" },
+  { loc:"Paternal", prov:"CABA", cp:"1416" }, { loc:"Villa Crespo", prov:"CABA", cp:"1414" },
+  { loc:"Almagro", prov:"CABA", cp:"1424" }, { loc:"Boedo", prov:"CABA", cp:"1424" },
+  { loc:"Balvanera / Once", prov:"CABA", cp:"1206" }, { loc:"San Cristóbal", prov:"CABA", cp:"1230" },
+  { loc:"Constitución", prov:"CABA", cp:"1225" }, { loc:"San Telmo", prov:"CABA", cp:"1103" },
+  { loc:"Monserrat / Microcentro", prov:"CABA", cp:"1060" }, { loc:"Retiro", prov:"CABA", cp:"1001" },
+  { loc:"La Boca", prov:"CABA", cp:"1160" }, { loc:"Barracas", prov:"CABA", cp:"1157" },
+  { loc:"Parque Patricios", prov:"CABA", cp:"1260" }, { loc:"Nueva Pompeya", prov:"CABA", cp:"1437" },
+  { loc:"Villa Lugano", prov:"CABA", cp:"1439" }, { loc:"Villa Soldati", prov:"CABA", cp:"1439" },
+  { loc:"Villa Riachuelo", prov:"CABA", cp:"1439" }, { loc:"Coghlan", prov:"CABA", cp:"1431" },
+  { loc:"Villa Urquiza", prov:"CABA", cp:"1431" }, { loc:"Saavedra", prov:"CABA", cp:"1430" },
+  { loc:"Colegiales", prov:"CABA", cp:"1427" }, { loc:"Chacarita", prov:"CABA", cp:"1427" },
+  { loc:"Villa Ortúzar", prov:"CABA", cp:"1427" }, { loc:"Villa Pueyrredón", prov:"CABA", cp:"1419" },
+  { loc:"Villa Devoto", prov:"CABA", cp:"1417" }, { loc:"Monte Castro", prov:"CABA", cp:"1407" },
+  { loc:"Versalles", prov:"CABA", cp:"1407" }, { loc:"Vélez Sarsfield", prov:"CABA", cp:"1407" },
+  { loc:"Puerto Madero", prov:"CABA", cp:"1107" }, { loc:"Parque Chas", prov:"CABA", cp:"1417" },
+
+  // ---- GBA Sur / Lanús y alrededores (zona de la oficina) ----
+  { loc:"Lanús", prov:"Buenos Aires", cp:"1824" }, { loc:"Lanús Este", prov:"Buenos Aires", cp:"1824" },
+  { loc:"Lanús Oeste", prov:"Buenos Aires", cp:"1824" }, { loc:"Valentín Alsina", prov:"Buenos Aires", cp:"1822" },
+  { loc:"Remedios de Escalada", prov:"Buenos Aires", cp:"1824" }, { loc:"Monte Chingolo", prov:"Buenos Aires", cp:"1826" },
+  { loc:"Gerli", prov:"Buenos Aires", cp:"1874" }, { loc:"Avellaneda", prov:"Buenos Aires", cp:"1870" },
+  { loc:"Dock Sud", prov:"Buenos Aires", cp:"1871" }, { loc:"Sarandí", prov:"Buenos Aires", cp:"1872" },
+  { loc:"Villa Domínico", prov:"Buenos Aires", cp:"1873" }, { loc:"Wilde", prov:"Buenos Aires", cp:"1875" },
+  { loc:"Don Bosco", prov:"Buenos Aires", cp:"1874" }, { loc:"Quilmes", prov:"Buenos Aires", cp:"1878" },
+  { loc:"Bernal", prov:"Buenos Aires", cp:"1876" }, { loc:"Ezpeleta", prov:"Buenos Aires", cp:"1881" },
+  { loc:"Berazategui", prov:"Buenos Aires", cp:"1884" }, { loc:"Florencio Varela", prov:"Buenos Aires", cp:"1888" },
+  { loc:"Lomas de Zamora", prov:"Buenos Aires", cp:"1832" }, { loc:"Banfield", prov:"Buenos Aires", cp:"1828" },
+  { loc:"Temperley", prov:"Buenos Aires", cp:"1834" }, { loc:"Turdera", prov:"Buenos Aires", cp:"1834" },
+  { loc:"Llavallol", prov:"Buenos Aires", cp:"1836" }, { loc:"Adrogué", prov:"Buenos Aires", cp:"1846" },
+  { loc:"Burzaco", prov:"Buenos Aires", cp:"1852" }, { loc:"Longchamps", prov:"Buenos Aires", cp:"1854" },
+  { loc:"Glew", prov:"Buenos Aires", cp:"1856" }, { loc:"Monte Grande", prov:"Buenos Aires", cp:"1842" },
+  { loc:"Ezeiza", prov:"Buenos Aires", cp:"1804" }, { loc:"San Vicente", prov:"Buenos Aires", cp:"1865" },
+  { loc:"La Plata", prov:"Buenos Aires", cp:"1900" }, { loc:"Berisso", prov:"Buenos Aires", cp:"1923" },
+  { loc:"Ensenada", prov:"Buenos Aires", cp:"1925" },
+
+  // ---- GBA Oeste ----
+  { loc:"San Justo", prov:"Buenos Aires", cp:"1754" }, { loc:"Ramos Mejía", prov:"Buenos Aires", cp:"1704" },
+  { loc:"Isidro Casanova", prov:"Buenos Aires", cp:"1765" }, { loc:"González Catán", prov:"Buenos Aires", cp:"1755" },
+  { loc:"Ciudad Evita", prov:"Buenos Aires", cp:"1778" }, { loc:"La Tablada", prov:"Buenos Aires", cp:"1766" },
+  { loc:"Villa Luzuriaga", prov:"Buenos Aires", cp:"1712" }, { loc:"Morón", prov:"Buenos Aires", cp:"1708" },
+  { loc:"Castelar", prov:"Buenos Aires", cp:"1712" }, { loc:"Ituzaingó", prov:"Buenos Aires", cp:"1714" },
+  { loc:"Haedo", prov:"Buenos Aires", cp:"1706" }, { loc:"El Palomar", prov:"Buenos Aires", cp:"1684" },
+  { loc:"Caseros", prov:"Buenos Aires", cp:"1678" }, { loc:"Ciudadela", prov:"Buenos Aires", cp:"1702" },
+  { loc:"Santos Lugares", prov:"Buenos Aires", cp:"1676" }, { loc:"Villa Bosch", prov:"Buenos Aires", cp:"1682" },
+  { loc:"Hurlingham", prov:"Buenos Aires", cp:"1686" }, { loc:"William Morris", prov:"Buenos Aires", cp:"1687" },
+  { loc:"Villa Tesei", prov:"Buenos Aires", cp:"1688" }, { loc:"Merlo", prov:"Buenos Aires", cp:"1722" },
+  { loc:"San Antonio de Padua", prov:"Buenos Aires", cp:"1718" }, { loc:"Moreno", prov:"Buenos Aires", cp:"1744" },
+  { loc:"General Rodríguez", prov:"Buenos Aires", cp:"1748" }, { loc:"Luján", prov:"Buenos Aires", cp:"6700" },
+  { loc:"Mercedes", prov:"Buenos Aires", cp:"6600" },
+
+  // ---- GBA Norte ----
+  { loc:"San Martín", prov:"Buenos Aires", cp:"1650" }, { loc:"Villa Ballester", prov:"Buenos Aires", cp:"1653" },
+  { loc:"José León Suárez", prov:"Buenos Aires", cp:"1655" }, { loc:"Vicente López", prov:"Buenos Aires", cp:"1602" },
+  { loc:"Olivos", prov:"Buenos Aires", cp:"1636" }, { loc:"Florida", prov:"Buenos Aires", cp:"1602" },
+  { loc:"Martínez", prov:"Buenos Aires", cp:"1640" }, { loc:"Munro", prov:"Buenos Aires", cp:"1605" },
+  { loc:"Villa Adelina", prov:"Buenos Aires", cp:"1607" }, { loc:"San Isidro", prov:"Buenos Aires", cp:"1642" },
+  { loc:"Boulogne", prov:"Buenos Aires", cp:"1609" }, { loc:"Beccar", prov:"Buenos Aires", cp:"1643" },
+  { loc:"Acassuso", prov:"Buenos Aires", cp:"1641" }, { loc:"La Lucila", prov:"Buenos Aires", cp:"1637" },
+  { loc:"San Fernando", prov:"Buenos Aires", cp:"1646" }, { loc:"Tigre", prov:"Buenos Aires", cp:"1648" },
+  { loc:"Don Torcuato", prov:"Buenos Aires", cp:"1611" }, { loc:"Benavídez", prov:"Buenos Aires", cp:"1621" },
+  { loc:"Nordelta", prov:"Buenos Aires", cp:"1670" }, { loc:"General Pacheco", prov:"Buenos Aires", cp:"1617" },
+  { loc:"San Miguel", prov:"Buenos Aires", cp:"1663" }, { loc:"Bella Vista", prov:"Buenos Aires", cp:"1661" },
+  { loc:"Muñiz", prov:"Buenos Aires", cp:"1663" }, { loc:"José C. Paz", prov:"Buenos Aires", cp:"1665" },
+  { loc:"Los Polvorines", prov:"Buenos Aires", cp:"1613" }, { loc:"Grand Bourg", prov:"Buenos Aires", cp:"1615" },
+  { loc:"Escobar", prov:"Buenos Aires", cp:"1625" }, { loc:"Ingeniero Maschwitz", prov:"Buenos Aires", cp:"1623" },
+  { loc:"Pilar", prov:"Buenos Aires", cp:"1629" }, { loc:"Del Viso", prov:"Buenos Aires", cp:"1668" },
+
+  // ---- Interior de Buenos Aires ----
+  { loc:"Zárate", prov:"Buenos Aires", cp:"2800" }, { loc:"Campana", prov:"Buenos Aires", cp:"2804" },
+  { loc:"San Nicolás de los Arroyos", prov:"Buenos Aires", cp:"2900" }, { loc:"Pergamino", prov:"Buenos Aires", cp:"2700" },
+  { loc:"Junín", prov:"Buenos Aires", cp:"6000" }, { loc:"Chivilcoy", prov:"Buenos Aires", cp:"6620" },
+  { loc:"Tandil", prov:"Buenos Aires", cp:"7000" }, { loc:"Olavarría", prov:"Buenos Aires", cp:"7400" },
+  { loc:"Azul", prov:"Buenos Aires", cp:"7300" }, { loc:"Bahía Blanca", prov:"Buenos Aires", cp:"8000" },
+  { loc:"Mar del Plata", prov:"Buenos Aires", cp:"7600" }, { loc:"Necochea", prov:"Buenos Aires", cp:"7630" },
+  { loc:"Pinamar", prov:"Buenos Aires", cp:"7167" }, { loc:"Villa Gesell", prov:"Buenos Aires", cp:"7165" },
+  { loc:"San Clemente del Tuyú", prov:"Buenos Aires", cp:"7105" }, { loc:"Chascomús", prov:"Buenos Aires", cp:"7130" },
+  { loc:"Dolores", prov:"Buenos Aires", cp:"7100" }, { loc:"Trenque Lauquen", prov:"Buenos Aires", cp:"6400" },
+
+  // ---- Capitales de provincia y grandes ciudades del resto del país ----
+  { loc:"Córdoba Capital", prov:"Córdoba", cp:"5000" }, { loc:"Río Cuarto", prov:"Córdoba", cp:"5800" },
+  { loc:"Villa María", prov:"Córdoba", cp:"5900" }, { loc:"Rosario", prov:"Santa Fe", cp:"2000" },
+  { loc:"Santa Fe Capital", prov:"Santa Fe", cp:"3000" }, { loc:"Rafaela", prov:"Santa Fe", cp:"2300" },
+  { loc:"Mendoza Capital", prov:"Mendoza", cp:"5500" }, { loc:"San Rafael", prov:"Mendoza", cp:"5600" },
+  { loc:"San Juan Capital", prov:"San Juan", cp:"5400" }, { loc:"San Luis Capital", prov:"San Luis", cp:"5700" },
+  { loc:"San Miguel de Tucumán", prov:"Tucumán", cp:"4000" }, { loc:"Salta Capital", prov:"Salta", cp:"4400" },
+  { loc:"San Salvador de Jujuy", prov:"Jujuy", cp:"4600" }, { loc:"Santiago del Estero Capital", prov:"Santiago del Estero", cp:"4200" },
+  { loc:"San Fernando del Valle de Catamarca", prov:"Catamarca", cp:"4700" }, { loc:"La Rioja Capital", prov:"La Rioja", cp:"5300" },
+  { loc:"Neuquén Capital", prov:"Neuquén", cp:"8300" }, { loc:"San Carlos de Bariloche", prov:"Río Negro", cp:"8400" },
+  { loc:"Viedma", prov:"Río Negro", cp:"8500" }, { loc:"General Roca", prov:"Río Negro", cp:"8332" },
+  { loc:"Comodoro Rivadavia", prov:"Chubut", cp:"9000" }, { loc:"Trelew", prov:"Chubut", cp:"9100" },
+  { loc:"Rawson", prov:"Chubut", cp:"9103" }, { loc:"Río Gallegos", prov:"Santa Cruz", cp:"9400" },
+  { loc:"El Calafate", prov:"Santa Cruz", cp:"9405" }, { loc:"Ushuaia", prov:"Tierra del Fuego", cp:"9410" },
+  { loc:"Río Grande", prov:"Tierra del Fuego", cp:"9420" }, { loc:"Formosa Capital", prov:"Formosa", cp:"3600" },
+  { loc:"Resistencia", prov:"Chaco", cp:"3500" }, { loc:"Corrientes Capital", prov:"Corrientes", cp:"3400" },
+  { loc:"Posadas", prov:"Misiones", cp:"3300" }, { loc:"Puerto Iguazú", prov:"Misiones", cp:"3370" },
+  { loc:"Paraná", prov:"Entre Ríos", cp:"3100" }, { loc:"Concordia", prov:"Entre Ríos", cp:"3200" },
+  { loc:"Gualeguaychú", prov:"Entre Ríos", cp:"2820" }, { loc:"Santa Rosa", prov:"La Pampa", cp:"6300" },
+];
+
+function normalizeText(s){
+  return s.toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+}
+
+// ============== STATE ==============
+const state = { step:1, apps:[], locality:null, brand:null, gnc:null };
+const totalSteps = 4;
+
+// ============== STEP 1: APPS (multi-select) ==============
+document.querySelectorAll(".app-select-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const app = btn.dataset.app;
+    const idx = state.apps.indexOf(app);
+    if(idx >= 0){ state.apps.splice(idx,1); btn.classList.remove("selected"); }
+    else { state.apps.push(app); btn.classList.add("selected"); }
+    clearInvalid("field-apps");
+  });
+});
+
+// ============== BUILD STATIC OPTIONS ==============
+function buildBrandGrid(){
+  const grid = document.getElementById("brandGrid");
+  grid.innerHTML = "";
+  CAR_BRANDS.forEach(b=>{
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "brand-btn";
+    btn.dataset.brand = b.id;
+    btn.innerHTML = `<span class="brand-avatar" style="background:${b.color}">${initials(b.name)}</span><span class="brand-name">${b.name}</span>`;
+    btn.addEventListener("click", ()=>selectBrand(b.id));
+    grid.appendChild(btn);
+  });
+}
+function initials(name){
+  return name.replace("ë","e").split(/[\s-]/).map(w=>w[0]).join("").slice(0,3).toUpperCase();
+}
+
+// Antigüedad máxima aceptada: 10 años respecto al año actual (regla dinámica, se corre solo cada año).
+// Hoy (2026) el piso es 2016; el año que viene pasa a 2017, y así sucesivamente.
+function buildYearOptions(){
+  const sel = document.getElementById("year");
+  sel.innerHTML = "";
+  const current = new Date().getFullYear();
+  const maxYear = current + 1;   // admite modelo del año próximo
+  const minYear = current - 10;  // hasta 10 años de antigüedad, sin excepción
+  for(let y = maxYear; y >= minYear; y--){
+    const opt = document.createElement("option");
+    opt.value = y; opt.textContent = y;
+    sel.appendChild(opt);
+  }
+  const note = document.getElementById("yearNote");
+  if(note) note.textContent = `Esta cobertura admite vehículos de hasta 10 años de antigüedad (desde ${minYear} en adelante).`;
+}
+
+function selectBrand(id){
+  state.brand = id;
+  document.querySelectorAll(".brand-btn").forEach(el=>{
+    el.classList.toggle("selected", el.dataset.brand === id);
+  });
+  clearInvalid("field-brand");
+  clearInvalid("field-otro-vehiculo");
+
+  const brand = CAR_BRANDS.find(b=>b.id===id);
+  const modelSel = document.getElementById("model");
+  const otroField = document.getElementById("field-otro-vehiculo");
+  const otroInput = document.getElementById("otroVehiculoInput");
+
+  if(brand.name === "Otros"){
+    document.getElementById("field-model").style.display = "none";
+    otroField.style.display = "";
+    modelSel.disabled = true;
+    modelSel.innerHTML = `<option value="Otros">Otros</option>`;
+    modelSel.value = "Otros";
+  }else{
+    document.getElementById("field-model").style.display = "";
+    otroField.style.display = "none";
+    otroInput.value = "";
+    modelSel.disabled = false;
+    modelSel.innerHTML = `<option value="">Elegí el modelo</option>` +
+      brand.models.map(m=>`<option value="${m}">${m}</option>`).join("");
+  }
+}
+
+// ============== TOGGLE (GNC) ==============
+document.querySelectorAll(".toggle-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const group = btn.dataset.toggle;
+    document.querySelectorAll(`.toggle-btn[data-toggle="${group}"]`).forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");
+    state[group] = btn.dataset.value;
+    clearInvalid("field-gnc");
+  });
+});
+
+// ============== AUTOCOMPLETAR DE LOCALIDAD ==============
+const localityInput = document.getElementById("localityInput");
+const localitySuggestions = document.getElementById("localitySuggestions");
+const localitySelectedTag = document.getElementById("localitySelectedTag");
+const localitySelectedText = document.getElementById("localitySelectedText");
+let localityActiveIndex = -1;
+let localityMatches = [];
+
+function searchLocalities(query){
+  const q = normalizeText(query);
+  if(q.length === 0) return [];
+  const isNumeric = /^\d+$/.test(q);
+  return LOCALITIES
+    .filter(item => isNumeric
+      ? item.cp.startsWith(q)
+      : (normalizeText(item.loc).includes(q) || normalizeText(item.prov).includes(q)))
+    .slice(0, 8);
+}
+
+function renderLocalitySuggestions(matches){
+  localityMatches = matches;
+  localityActiveIndex = -1;
+  if(matches.length === 0){
+    localitySuggestions.innerHTML = `<div class="autocomplete-empty">No encontramos coincidencias. Probá con otra localidad o el código postal.</div>`;
+  }else{
+    localitySuggestions.innerHTML = matches.map((item, i) => `
+      <div class="autocomplete-item" data-index="${i}">
+        <span class="ac-name">${item.loc}<span class="ac-prov"> · ${item.prov}</span></span>
+        <span class="ac-cp">CP ${item.cp}</span>
+      </div>
+    `).join("");
+  }
+  localitySuggestions.classList.add("open");
+}
+
+function closeLocalitySuggestions(){
+  localitySuggestions.classList.remove("open");
+  localityActiveIndex = -1;
+}
+
+function selectLocality(item){
+  state.locality = item;
+  localityInput.value = `${item.loc}, ${item.prov}`;
+  localitySelectedText.textContent = `CP ${item.cp} · ${item.prov}`;
+  localitySelectedTag.classList.add("show");
+  clearInvalid("field-locality");
+  closeLocalitySuggestions();
+}
+
+localityInput.addEventListener("input", ()=>{
+  state.locality = null;
+  localitySelectedTag.classList.remove("show");
+  const matches = searchLocalities(localityInput.value);
+  if(localityInput.value.trim().length === 0){ closeLocalitySuggestions(); }
+  else{ renderLocalitySuggestions(matches); }
+});
+localityInput.addEventListener("focus", ()=>{
+  if(localityInput.value.trim().length > 0) renderLocalitySuggestions(searchLocalities(localityInput.value));
+});
+localityInput.addEventListener("keydown", (e)=>{
+  const items = localitySuggestions.querySelectorAll(".autocomplete-item");
+  if(!localitySuggestions.classList.contains("open") || items.length === 0) return;
+  if(e.key === "ArrowDown"){ e.preventDefault(); localityActiveIndex = Math.min(localityActiveIndex + 1, items.length - 1); }
+  else if(e.key === "ArrowUp"){ e.preventDefault(); localityActiveIndex = Math.max(localityActiveIndex - 1, 0); }
+  else if(e.key === "Enter"){
+    e.preventDefault();
+    if(localityActiveIndex >= 0 && localityMatches[localityActiveIndex]) selectLocality(localityMatches[localityActiveIndex]);
+    return;
+  }else if(e.key === "Escape"){ closeLocalitySuggestions(); return; }
+  else{ return; }
+  items.forEach((el,i)=> el.classList.toggle("active", i === localityActiveIndex));
+});
+localitySuggestions.addEventListener("click", (e)=>{
+  const item = e.target.closest(".autocomplete-item");
+  if(!item) return;
+  const idx = Number(item.dataset.index);
+  if(localityMatches[idx]) selectLocality(localityMatches[idx]);
+});
+document.addEventListener("click", (e)=>{
+  if(!e.target.closest("#field-locality")) closeLocalitySuggestions();
+});
+
+// ============== STEP NAV ==============
+function updateDial(){
+  const pct = state.step / totalSteps;
+  const totalH = 108, y0 = 4;
+  const fillH = totalH * pct;
+  const fill = document.getElementById("dialFill");
+  fill.setAttribute("y", y0 + (totalH - fillH));
+  fill.setAttribute("height", fillH);
+  document.getElementById("dialLabel").textContent = state.step + "/" + totalSteps;
+
+  const labels = ["Apps","Localidad","Vehículo","Contacto"];
+  document.getElementById("stepSubtitle").textContent = `Paso ${state.step} de ${totalSteps} · ${labels[state.step-1]}`;
+
+  [1,2,3,4].forEach(i=>{
+    const seg = document.getElementById("seg"+i);
+    seg.style.width = i <= state.step ? "100%" : "0%";
+  });
+}
+
+function goToStep(n){
+  document.querySelectorAll(".step-panel").forEach(p=>{
+    p.classList.toggle("active", Number(p.dataset.step) === n);
+  });
+  state.step = n;
+  updateDial();
+}
+
+function clearInvalid(fieldId){ document.getElementById(fieldId)?.classList.remove("invalid"); }
+function markInvalid(fieldId){ document.getElementById(fieldId)?.classList.add("invalid"); }
+
+function validatePhone(v){ const digits = v.replace(/\D/g,""); return digits.length >= 8 && digits.length <= 13; }
+function validateEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+function validateStepApps(){
+  let ok = state.apps.length > 0;
+  if(!ok) markInvalid("field-apps"); else clearInvalid("field-apps");
+  return ok;
+}
+function validateStepLocalidad(){
+  let ok = true;
+  if(!state.locality){ markInvalid("field-locality"); ok = false; } else clearInvalid("field-locality");
+  return ok;
+}
+function validateStepVehiculo(){
+  let ok = true;
+  if(!state.brand){ markInvalid("field-brand"); ok = false; } else clearInvalid("field-brand");
+
+  const brandObj = CAR_BRANDS.find(b=>b.id===state.brand);
+  const esOtros = brandObj && brandObj.name === "Otros";
+  if(esOtros){
+    const otroVal = document.getElementById("otroVehiculoInput").value.trim();
+    if(!otroVal){ markInvalid("field-otro-vehiculo"); ok = false; } else clearInvalid("field-otro-vehiculo");
+  }else{
+    const model = document.getElementById("model").value;
+    if(!model){ markInvalid("field-model"); ok = false; } else clearInvalid("field-model");
+  }
+  if(!state.gnc){ markInvalid("field-gnc"); ok = false; } else clearInvalid("field-gnc");
+  return ok;
+}
+function validateStepContacto(){
+  let ok = true;
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  if(!validatePhone(phone)){ markInvalid("field-phone"); ok = false; } else clearInvalid("field-phone");
+  if(!validateEmail(email)){ markInvalid("field-email"); ok = false; } else clearInvalid("field-email");
+  return ok;
+}
+
+document.querySelectorAll("[data-next]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    if(state.step === 1 && !validateStepApps()) return;
+    if(state.step === 2 && !validateStepLocalidad()) return;
+    if(state.step === 3 && !validateStepVehiculo()) return;
+    goToStep(Math.min(state.step+1, totalSteps));
+  });
+});
+document.querySelectorAll("[data-back]").forEach(btn=>{
+  btn.addEventListener("click", ()=> goToStep(Math.max(state.step-1, 1)));
+});
+
+// ============== SUBMIT ==============
+const APP_LABELS = { uber:"Uber", cabify:"Cabify", didi:"DiDi" };
+
+function buildWaLink(lead){
+  const localidadTxt = lead.locality ? `${lead.locality.loc}, ${lead.locality.prov} (CP ${lead.locality.cp})` : "-";
+  const appsTxt = lead.apps.map(a=>APP_LABELS[a]).join(", ");
+  const lines = [
+    `Hola! Quiero mi cotización de seguro para Apps de transporte:`,
+    `• Apps: ${appsTxt}`,
+    `• Celular: ${lead.phone}`,
+    `• Email: ${lead.email}`,
+    `• Localidad de guarda: ${localidadTxt}`,
+    `• Vehículo: ${lead.brand === "Otros" ? lead.vehicleFreeText + " (marca no listada)" : lead.brand + " " + lead.model} (${lead.year})`,
+    `• GNC: ${lead.gnc === "si" ? "Sí" : "No"}`,
+  ];
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+document.getElementById("quoteForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  if(!validateStepContacto()) return;
+
+  const brandObj = CAR_BRANDS.find(b=>b.id===state.brand);
+  const lead = {
+    apps: state.apps,
+    locality: state.locality,
+    phone: document.getElementById("phone").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    brand: brandObj ? brandObj.name : state.brand,
+    model: document.getElementById("model").value,
+    vehicleFreeText: document.getElementById("otroVehiculoInput").value.trim(),
+    year: document.getElementById("year").value,
+    gnc: state.gnc,
+    timestamp: new Date().toISOString(),
+  };
+
+  const waLink = buildWaLink(lead);
+  window.open(waLink, "_blank");
+
+  document.getElementById("successWaLink").href = waLink;
+  document.getElementById("quoteForm").style.display = "none";
+  document.getElementById("successPanel").classList.add("active");
+
+  sendLeadEmail(lead);
+
+  if(typeof gtag === "function"){
+    gtag("event", "generate_lead", {
+      apps: lead.apps.join(","),
+      locality: lead.locality ? lead.locality.loc : undefined,
+      province: lead.locality ? lead.locality.prov : undefined,
+      form: "apps_transporte",
+    });
+  }
+});
+
+async function sendLeadEmail(lead){
+  if(!WEB3FORMS_ACCESS_KEY) return;
+  const localidadTxt = lead.locality ? `${lead.locality.loc}, ${lead.locality.prov} (CP ${lead.locality.cp})` : "-";
+  const appsTxt = lead.apps.map(a=>APP_LABELS[a]).join(", ");
+  try{
+    await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `Nuevo lead Alpha Group · Apps Transporte (${appsTxt}) · ${lead.brand === "Otros" ? lead.vehicleFreeText : lead.brand + " " + lead.model}`,
+        from_name: "Cotizador Apps de Transporte - Alpha Group",
+        Apps: appsTxt,
+        Celular: lead.phone,
+        Email: lead.email,
+        Localidad: localidadTxt,
+        Vehiculo: lead.brand === "Otros" ? lead.vehicleFreeText : `${lead.brand} ${lead.model}`,
+        Anio: lead.year,
+        GNC: lead.gnc === "si" ? "Sí" : "No",
+      }),
+    });
+  }catch(err){
+    console.warn("No se pudo enviar el email del lead:", err);
+  }
+}
+
+// ============== HEADER / QUICK WA LINK ==============
+document.getElementById("headerWaLink").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+document.getElementById("waFloat").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+function trackWhatsappClick(source){
+  if(typeof gtag === "function"){ gtag("event", "contact_whatsapp", { origen: source }); }
+}
+document.getElementById("headerWaLink").addEventListener("click", ()=>trackWhatsappClick("header_apps_transporte"));
+document.getElementById("waFloat").addEventListener("click", ()=>trackWhatsappClick("floating_apps_transporte"));
+document.getElementById("successWaLink").addEventListener("click", ()=>trackWhatsappClick("post_form_success_apps_transporte"));
+
+(function(){
+  const dropdown = document.getElementById("segurosDropdown");
+  const toggle = dropdown ? dropdown.querySelector(".nav-dropdown-toggle") : null;
+  if(toggle){
+    toggle.addEventListener("click", (e)=>{ e.stopPropagation(); dropdown.classList.toggle("open"); });
+    document.addEventListener("click", ()=> dropdown.classList.remove("open"));
+  }
+  const hamburger = document.getElementById("navHamburger");
+  const mobilePanel = document.getElementById("mobileNavPanel");
+  if(hamburger && mobilePanel){
+    hamburger.addEventListener("click", (e)=>{ e.stopPropagation(); mobilePanel.classList.toggle("open"); });
+    document.addEventListener("click", (e)=>{ if(!mobilePanel.contains(e.target)) mobilePanel.classList.remove("open"); });
+  }
+})();
+
+// Inicialización
+buildBrandGrid();
+buildYearOptions();
+updateDial();
+
+// Instagram
+document.querySelectorAll("#headerIgLink, #footerIgLink, #homeIgLink").forEach(a=>{
+  a.addEventListener("click", ()=>{ if(typeof gtag === "function") gtag("event","click_instagram",{ origen: a.id.replace("IgLink","") }); });
+});
+</script>
+<script src="alph/alph.js?v=20261029" defer></script>
+</body>
+</html>

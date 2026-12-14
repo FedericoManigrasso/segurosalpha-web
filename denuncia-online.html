@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VB8CSM4ZNW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VB8CSM4ZNW');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Alpha Group | Denuncia Online de Siniestros</title>
+<meta name="description" content="Denunciá tu siniestro en simples pasos. Te ayudamos a iniciar la gestión ante la compañía de forma rápida y sin vueltas.">
+<link rel="canonical" href="https://segurosalpha.com.ar/denuncia-online.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="robots" content="noindex">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://segurosalpha.com.ar/denuncia-online.html">
+<meta property="og:title" content="Alpha Group | Denuncia Online de Siniestros">
+<meta property="og:description" content="Denunciá tu siniestro en simples pasos. Te ayudamos a iniciar la gestión ante la compañía de forma rápida y sin vueltas.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Alpha Group Seguros">
+<meta property="og:image" content="https://segurosalpha.com.ar/img/og-alpha-seguros.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oficina de Alpha Group Consultora de Seguros en Pte. Sarmiento 1754, Lanús Este">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://segurosalpha.com.ar/img/og-alpha-seguros.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20261020">
+<style>
+  /* ---------- Denuncia Online: layout general ---------- */
+  .den-hero{padding:56px 0 8px;text-align:center;}
+  .den-hero .wrap{max-width:720px;}
+  .den-hero h1{font-size:clamp(28px,4vw,42px);color:var(--navy-deep);margin:14px 0 14px;line-height:1.15;}
+  .den-hero p.lead{font-size:16px;color:var(--ink-soft);line-height:1.6;max-width:600px;margin:0 auto;}
+
+  .den-form-section{padding:36px 0 90px;}
+  .den-form-shell{
+    max-width:720px;margin:0 auto;
+    background:#fff;border:1.5px solid var(--line);border-radius:22px;
+    padding:32px 34px;box-shadow:0 12px 40px rgba(22,48,63,.06);
+  }
+  @media (max-width:640px){ .den-form-shell{padding:24px 18px;border-radius:16px;} }
+
+  .den-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;}
+  .den-top-title{font-family:"Outfit",sans-serif;font-weight:700;font-size:15.5px;color:var(--navy-deep);}
+  .den-top-title .sub{display:block;font-family:"Outfit",sans-serif;font-weight:500;font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+  .den-count{font-family:"Outfit",monospace;font-size:12.5px;color:var(--cyan-deep);background:#EAF4FA;padding:5px 11px;border-radius:100px;white-space:nowrap;}
+
+  .den-step-track{display:flex;gap:6px;margin-bottom:26px;}
+  .den-step-track .seg{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;}
+  .den-step-track .seg i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--cyan-deep));transition:width .4s ease;}
+
+  .den-step-panel{display:none;}
+  .den-step-panel.active{display:block;animation:denFadeIn .25s ease;}
+  @keyframes denFadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .den-step-heading{font-family:"Outfit",sans-serif;font-size:19px;color:var(--navy-deep);margin:0 0 4px;}
+  .den-step-sub{font-size:13.5px;color:var(--ink-soft);margin:0 0 22px;}
+
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--navy-deep);margin-bottom:7px;}
+  .field input[type="text"], .field input[type="tel"], .field input[type="email"],
+  .field input[type="number"], .field input[type="date"], .field input[type="time"],
+  .field select, .field textarea{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
+    font-family:"Outfit",sans-serif;font-size:14.5px;color:var(--navy-deep);background:#fff;
+    transition:border-color .15s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none;border-color:var(--cyan);}
+  .field textarea{resize:vertical;min-height:88px;}
+  .field .hint{display:block;font-size:12px;color:var(--ink-soft);margin-top:6px;}
+  .field .err{display:none;font-size:12.5px;color:#D64545;margin-top:6px;}
+  .field.invalid .err{display:block;}
+  .field.invalid input, .field.invalid select, .field.invalid textarea{border-color:#D64545;}
+
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:560px){ .field-row{grid-template-columns:1fr;} }
+
+  /* toggle simple (single select) */
+  .toggle-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .toggle-btn{
+    padding:10px 16px;border:1.5px solid var(--line);border-radius:100px;
+    background:#fff;font-size:13.5px;font-weight:600;color:var(--navy-deep);
+    cursor:pointer;font-family:inherit;transition:border-color .15s ease,background .15s ease;
+  }
+  .toggle-btn:hover{border-color:var(--cyan);}
+  .toggle-btn.selected{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+  /* multi-select tags */
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag-btn{
+    padding:9px 15px;border:1.5px solid var(--line);border-radius:100px;
+    background:#fff;font-size:13px;font-weight:600;color:var(--navy-deep);
+    cursor:pointer;font-family:inherit;transition:border-color .15s ease,background .15s ease;
+  }
+  .tag-btn:hover{border-color:var(--cyan);}
+  .tag-btn.selected{background:#EAF4FA;border-color:var(--cyan-deep);color:var(--cyan-deep);}
+
+  /* marca (brand grid) */
+  .brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  @media (max-width:560px){ .brand-grid{grid-template-columns:repeat(3,1fr);} }
+  .brand-btn{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:12px 6px;border:1.5px solid var(--line);border-radius:12px;
+    background:#fff;cursor:pointer;font-family:inherit;transition:border-color .15s ease,background .15s ease;
+  }
+  .brand-btn:hover{border-color:var(--cyan);}
+  .brand-btn.selected{border-color:var(--navy);background:#EEF6FC;}
+  .brand-avatar{width:32px;height:32px;border-radius:8px;color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .brand-name{font-size:11.5px;font-weight:600;color:var(--navy-deep);text-align:center;line-height:1.2;}
+
+  /* autocomplete */
+  .autocomplete-wrap{position:relative;}
+  .autocomplete-list{
+    display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;
+    max-height:220px;overflow-y:auto;z-index:20;box-shadow:0 10px 28px rgba(22,48,63,.1);
+  }
+  .autocomplete-list.open{display:block;}
+  .autocomplete-item{padding:10px 14px;font-size:13.5px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;}
+  .autocomplete-item:hover, .autocomplete-item.active{background:#F3F7FA;}
+  .ac-prov{color:var(--ink-soft);font-weight:400;}
+  .ac-cp{font-family:"Outfit",monospace;font-size:12px;color:var(--cyan-deep);white-space:nowrap;}
+  .autocomplete-empty{padding:12px 14px;font-size:13px;color:var(--ink-soft);}
+  .locality-selected-tag{
+    display:none;align-items:center;gap:6px;margin-top:8px;
+    font-size:12.5px;color:#1E8A4C;font-weight:600;
+  }
+  .locality-selected-tag.show{display:flex;}
+  .locality-selected-tag svg{width:14px;height:14px;}
+
+  /* bloque condicional */
+  .den-subblock{
+    background:#F7FAFC;border:1.5px solid var(--line);border-radius:14px;
+    padding:20px 18px;margin-top:6px;margin-bottom:18px;
+  }
+  .den-subblock-title{font-size:13.5px;font-weight:700;color:var(--navy-deep);margin:0 0 14px;display:flex;justify-content:space-between;align-items:center;}
+  .den-remove-btn{
+    font-size:12px;font-weight:600;color:#D64545;background:none;border:none;cursor:pointer;font-family:inherit;
+  }
+  .den-add-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:600;color:var(--cyan-deep);background:none;
+    border:1.5px dashed var(--cyan);border-radius:100px;padding:9px 16px;cursor:pointer;font-family:inherit;
+  }
+
+  /* file input */
+  .wa-docs-note{display:flex;gap:12px;align-items:flex-start;margin-top:6px;padding:14px 16px;border-radius:14px;background:#EFFAF3;border:1.5px solid #BFE8CF;}
+  .wa-docs-ico{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;}
+  .wa-docs-ico svg{width:19px;height:19px;}
+  .wa-docs-note strong{display:block;font-size:14px;color:var(--navy-deep);margin-bottom:3px;}
+  .wa-docs-note p{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.5;}
+  .file-drop{
+    border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;
+  }
+  .file-drop:hover{border-color:var(--cyan);}
+  .file-drop input{display:none;}
+  .file-drop p{font-size:13px;color:var(--ink-soft);margin:0;}
+  .file-list{margin-top:10px;font-size:12.5px;color:var(--navy-deep);}
+  .file-list div{padding:4px 0;}
+
+  /* checkbox declaración jurada */
+  .den-check{display:flex;align-items:flex-start;gap:10px;background:#F7FAFC;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;}
+  .den-check input{margin-top:3px;flex:none;width:16px;height:16px;}
+  .den-check label{font-size:13px;color:var(--ink-soft);line-height:1.55;}
+
+  .nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:24px;}
+  .btn{
+    padding:13px 24px;border-radius:100px;font-size:14.5px;font-weight:600;
+    border:none;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--coral),var(--coral-deep));color:#fff;}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy);}
+
+  .den-success{display:none;text-align:center;padding:20px 0;}
+  .den-success.active{display:block;}
+  .den-success-check{
+    width:64px;height:64px;border-radius:50%;background:#E7F7EE;color:#1E8A4C;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  }
+  .den-success h3{font-size:19px;color:var(--navy-deep);margin:0 0 10px;}
+  .den-success p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;max-width:440px;margin:0 auto 22px;}
+</style>
+<!-- Datos estructurados: negocio local -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "InsuranceAgency",
+  "@id": "https://segurosalpha.com.ar/#negocio",
+  "name": "Alpha Group Seguros",
+  "alternateName": [
+    "Seguros Alpha",
+    "Alpha Consultora de Seguros & Servicios"
+  ],
+  "legalName": "Alpha Consultora de Seguros & Servicios",
+  "description": "Productores de seguros matriculados en Lanús. Asesoramiento y gestión integral de seguros para autos, hogar, vida, comercios y empresas en Lanús y la zona sur del Gran Buenos Aires.",
+  "url": "https://segurosalpha.com.ar/",
+  "logo": "https://segurosalpha.com.ar/img/alpha-group-logo.webp",
+  "image": "https://segurosalpha.com.ar/img/alpha-group-logo.webp",
+  "telephone": "+5491170615630",
+  "email": "federico.alphaseguros@gmail.com",
+  "priceRange": "$$",
+  "currenciesAccepted": "ARS",
+  "knowsLanguage": "es-AR",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Pte. Sarmiento 1754",
+    "addressLocality": "Lanús Este",
+    "addressRegion": "Buenos Aires",
+    "postalCode": "B1824",
+    "addressCountry": "AR"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "10:00",
+      "closes": "18:00"
+    }
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "name": "Matrícula Productor Asesor de Seguros (SSN)",
+    "value": "84145"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Lanús"
+    },
+    {
+      "@type": "City",
+      "name": "Remedios de Escalada"
+    },
+    {
+      "@type": "City",
+      "name": "Gerli"
+    },
+    {
+      "@type": "City",
+      "name": "Valentín Alsina"
+    },
+    {
+      "@type": "City",
+      "name": "Avellaneda"
+    },
+    {
+      "@type": "City",
+      "name": "Sarandí"
+    },
+    {
+      "@type": "City",
+      "name": "Wilde"
+    },
+    {
+      "@type": "City",
+      "name": "Lomas de Zamora"
+    },
+    {
+      "@type": "City",
+      "name": "Banfield"
+    },
+    {
+      "@type": "City",
+      "name": "Temperley"
+    },
+    {
+      "@type": "City",
+      "name": "Quilmes"
+    },
+    {
+      "@type": "City",
+      "name": "Bernal"
+    },
+    {
+      "@type": "City",
+      "name": "Adrogué"
+    },
+    {
+      "@type": "City",
+      "name": "Berazategui"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Zona Sur del Gran Buenos Aires"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/segurosalpha_"
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4a5.2 5.2 0 0 0 3.2.7c.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<header class="hdr" id="siteHeader">
+  <div class="hdr-bar">
+    <a class="hdr-logo" href="index.html" aria-label="Alpha Group, inicio"><img src="img/alpha-group-logo-h.webp" alt="Alpha Group" width="447" height="167"></a>
+
+    <nav class="hdr-nav" aria-label="Menú principal">
+      <div class="hdr-drop" id="segurosDropdown">
+        <button type="button" class="hdr-link hdr-drop-btn nav-dropdown-toggle" aria-expanded="false" aria-controls="megaSeguros">
+          Seguros
+          <svg class="hdr-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="mega" id="megaSeguros">
+          <div class="mega-grid">
+            <div class="mega-col">
+              <div class="mega-title">Para vos y tu familia</div>
+              <a class="mega-item" href="seguro-auto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7M5.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Auto</span><span class="mega-desc">Terceros completo o todo riesgo</span></span></a>
+              <a class="mega-item" href="seguro-moto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Moto</span><span class="mega-desc">Cotizá online o con un asesor</span></span></a>
+              <a class="mega-item" href="seguro-hogar.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Hogar</span><span class="mega-desc">Incendio, robo y daños</span></span></a>
+              <a class="mega-item" href="seguro-incendio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.4-.4 1.7-1.4 2.9-2.6 3.4.3-3.3-1-6.4-3.7-8.2.2 3.2-1.6 5.3-3.1 7.1C4.7 11.6 5 13.6 5 15.2 5 19.3 8 22 12 22z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Incendio</span><span class="mega-desc">Casas, deptos y comercios</span></span></a>
+              <a class="mega-item" href="seguro-vida.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Vida</span><span class="mega-desc">El futuro de tu familia</span></span></a>
+              <a class="mega-item" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span><span class="mega-txt"><span class="mega-name">Accidentes Personales</span><span class="mega-desc">Cobertura para vos y tu actividad</span></span></a>
+              <a class="mega-item" href="asistencia-al-viajero.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mega-txt"><span class="mega-name">Asistencia al Viajero</span><span class="mega-desc">PAX y Universal Assistance</span></span></a>
+            </div>
+            <div class="mega-col">
+              <div class="mega-title">Para tu empresa</div>
+              <a class="mega-item is-biz" href="seguros-comerciales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M9 20v-6h6v6"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros para tu PYME</span><span class="mega-desc">Comercios, oficinas y empresas</span></span></a>
+              <a class="mega-item is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="mega-txt"><span class="mega-name">Integral de Comercio</span><span class="mega-desc">Incendio, robo y RC para tu local</span></span></a>
+              <a class="mega-item is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros Industriales</span><span class="mega-desc">Todo riesgo operativo, RC y técnico</span></span></a>
+              <a class="mega-item is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span><span class="mega-txt"><span class="mega-name">Cauciones y garantías</span><span class="mega-desc">Garantía de alquiler y cauciones</span></span></a>
+              <a class="mega-item is-biz" href="seguros-por-rubro.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros por rubro</span><span class="mega-desc">Constructoras, industrias, gastronomía y más</span></span></a>
+              <a class="mega-item is-biz" href="diagnostico-seguros-empresa.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg></span><span class="mega-txt"><span class="mega-name">Diagnóstico de riesgos</span><span class="mega-desc">¿Tu empresa está bien asegurada? Gratis</span></span></a>
+              <a class="mega-item is-biz" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span><span class="mega-txt"><span class="mega-name">Apps de transporte</span><span class="mega-desc">Para conductores de aplicaciones</span></span></a>
+            </div>
+            <div class="mega-promo">
+              <span class="mega-promo-tag">Cotizador online</span>
+              <div class="mega-promo-title">Cotizá tu auto o moto en minutos</div>
+              <p class="mega-promo-text">Comparamos entre 13 aseguradoras y te mandamos las opciones a tu WhatsApp.</p>
+              <a class="mega-promo-btn" href="index.html#cotizador">Empezar a cotizar
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span class="mega-hours"><span class="hdr-status" data-open-status hidden></span>Atención de lunes a viernes de 10 a 18 h</span>
+            <a href="denuncia-online.html">¿Tuviste un siniestro? Hacé tu denuncia online
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a class="hdr-link" href="asistencia-remolque.html">Asistencia y Remolque</a>
+      <a class="hdr-link" href="denuncia-online.html">Denuncia Online</a>
+      <a class="hdr-link" href="blog.html">Blog</a>
+      <a class="hdr-link" href="conocenos.html">Conocenos</a>
+      <a class="hdr-link" href="contacto.html">Contacto</a>
+    </nav>
+
+    <div class="hdr-actions">
+      <a class="hdr-ig" id="headerIgLink" href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener" aria-label="Seguinos en Instagram" title="Seguinos en Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="hdr-wa" id="headerWaLink" href="https://wa.me/5491170615630" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4a5.2 5.2 0 0 0 3.2.7c.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a class="hdr-cta" href="index.html#cotizador">Cotizar ahora
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button type="button" class="hdr-burger" id="navHamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel">
+        <svg class="hdr-burger-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <svg class="hdr-burger-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="hdr-mpanel" id="mobileNavPanel">
+    <div class="hdr-mscroll">
+      <div class="hdr-mtitle">Seguros</div>
+      <div class="hdr-mgrid">
+        <a class="hdr-mcard" href="seguro-auto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7M5.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg></span>Auto</a>
+        <a class="hdr-mcard" href="seguro-moto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span>Moto</a>
+        <a class="hdr-mcard" href="seguro-hogar.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span>Hogar</a>
+        <a class="hdr-mcard" href="seguro-incendio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.4-.4 1.7-1.4 2.9-2.6 3.4.3-3.3-1-6.4-3.7-8.2.2 3.2-1.6 5.3-3.1 7.1C4.7 11.6 5 13.6 5 15.2 5 19.3 8 22 12 22z"/></svg></span>Incendio</a>
+        <a class="hdr-mcard" href="seguro-vida.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Vida</a>
+        <a class="hdr-mcard" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span>Accidentes</a>
+        <a class="hdr-mcard" href="asistencia-al-viajero.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>Viajero</a>
+        <a class="hdr-mcard is-biz" href="seguros-comerciales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M9 20v-6h6v6"/></svg></span>PYME</a>
+        <a class="hdr-mcard is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span>Comercio</a>
+        <a class="hdr-mcard is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span>Industriales</a>
+        <a class="hdr-mcard is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span>Caución</a>
+        <a class="hdr-mcard is-biz" href="seguros-por-rubro.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span>Por rubro</a>
+        <a class="hdr-mcard is-biz" href="diagnostico-seguros-empresa.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg></span>Diagnóstico</a>
+        <a class="hdr-mcard is-biz" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span>Apps</a>
+      </div>
+      <nav class="hdr-mlinks" aria-label="Menú">
+        <a href="asistencia-remolque.html">Asistencia y Remolque</a>
+        <a href="denuncia-online.html">Denuncia Online</a>
+        <a href="blog.html">Blog</a>
+        <a href="conocenos.html">Conocenos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener">Instagram @segurosalpha_</a>
+      </nav>
+    </div>
+    <div class="hdr-mfoot">
+      <a class="hdr-mwa" href="https://wa.me/5491170615630" target="_blank" rel="noopener" data-wa-track="mobile_menu">WhatsApp</a>
+      <a class="hdr-mcta" href="index.html#cotizador">Cotizar ahora</a>
+    </div>
+  </div>
+</header>
+<script>
+/* Encabezado: estado del menú, página activa y horario (Alpha Group) */
+(function(){
+  var hdr = document.getElementById("siteHeader");
+  if(!hdr) return;
+  var drop = document.getElementById("segurosDropdown");
+  var dropBtn = drop ? drop.querySelector(".hdr-drop-btn") : null;
+  var panel = document.getElementById("mobileNavPanel");
+  var burger = document.getElementById("navHamburger");
+  function sync(){
+    if(dropBtn) dropBtn.setAttribute("aria-expanded", drop.classList.contains("open") ? "true" : "false");
+    if(burger && panel){
+      var o = panel.classList.contains("open");
+      burger.setAttribute("aria-expanded", o ? "true" : "false");
+      burger.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú");
+      document.documentElement.classList.toggle("hdr-lock", o);
+    }
+  }
+  if(window.MutationObserver){
+    var mo = new MutationObserver(sync);
+    if(drop) mo.observe(drop, {attributes:true, attributeFilter:["class"]});
+    if(panel) mo.observe(panel, {attributes:true, attributeFilter:["class"]});
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(drop) drop.classList.remove("open");
+      if(panel) panel.classList.remove("open");
+    }
+  });
+  var onScroll = function(){ hdr.classList.toggle("is-stuck", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  hdr.querySelectorAll("a[href]").forEach(function(a){
+    if((a.getAttribute("href") || "").toLowerCase() === here){ a.classList.add("is-current"); a.setAttribute("aria-current","page"); }
+  });
+  if(drop && drop.querySelector(".mega-item.is-current")) drop.classList.add("has-current");
+  hdr.querySelectorAll("[data-wa-track]").forEach(function(a){
+    a.addEventListener("click", function(){ if(typeof gtag === "function") gtag("event","contact_whatsapp",{origen:a.getAttribute("data-wa-track")}); });
+  });
+  try{
+    var p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+    var g = function(t){ for(var i=0;i<p.length;i++){ if(p[i].type===t) return p[i].value; } return ""; };
+    var d = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+    var m = (Number(g("hour")) % 24) * 60 + Number(g("minute"));
+    var open = d >= 1 && d <= 5 && m >= 600 && m < 1080;
+    hdr.querySelectorAll("[data-open-status]").forEach(function(el){
+      el.textContent = open ? "Abierto ahora" : "Cerrado ahora";
+      el.classList.add(open ? "is-open" : "is-closed");
+      el.hidden = false;
+    });
+  }catch(e){}
+})();
+</script>
+
+<section class="den-hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Denuncia Online</span>
+    <h1>Denunciá tu siniestro en simples pasos</h1>
+    <p class="lead">Completá los datos y nosotros iniciamos la gestión ante tu compañía. Solo te vamos a pedir la información que aplica a tu caso.</p>
+  </div>
+</section>
+
+<section class="den-form-section">
+  <div class="wrap">
+    <div class="den-form-shell">
+
+      <div class="den-top">
+        <div class="den-top-title">Denuncia de siniestro<span class="sub" id="stepSubtitle">Paso 1 de 7 · Compañía y póliza</span></div>
+        <div class="den-count" id="stepCount">1/7</div>
+      </div>
+
+      <div class="den-step-track" id="stepTrack"></div>
+
+      <form id="denunciaForm" novalidate>
+
+        <!-- PASO 1: Compañía y póliza -->
+        <div class="den-step-panel active" data-step="1">
+          <h3 class="den-step-heading">¿Con qué compañía está asegurado el vehículo?</h3>
+          <p class="den-step-sub">Si no la encontrás en la lista, elegí "Otra" y escribinos el nombre.</p>
+
+          <div class="field" id="field-compania">
+            <label for="compania">Compañía de seguros</label>
+            <select id="compania">
+              <option value="">Elegí la compañía</option>
+              <option>Rivadavia Seguros</option>
+              <option>Mercantil Andina</option>
+              <option>Federación Patronal</option>
+              <option>Allianz</option>
+              <option>Paraná Seguros</option>
+              <option>ATM Seguros</option>
+              <option>Río Uruguay Seguros</option>
+              <option>La Holando Seguros</option>
+              <option>San Cristóbal</option>
+              <option>San Patricio Seguros</option>
+              <option>DIGNA</option>
+              <option value="Otra">Otra</option>
+            </select>
+            <span class="err">Seleccioná la compañía aseguradora.</span>
+          </div>
+
+          <div class="field" id="field-compania-otra" style="display:none;">
+            <label for="companiaOtra">¿Cuál?</label>
+            <input type="text" id="companiaOtra" placeholder="Nombre de la compañía">
+            <span class="err">Contanos el nombre de la compañía.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="field-poliza">
+              <label for="poliza">N° de póliza</label>
+              <input type="text" id="poliza" placeholder="Ej: 123456789">
+              <span class="err">Ingresá el número de póliza.</span>
+            </div>
+            <div class="field" id="field-siniestro">
+              <label for="nroSiniestro">N° de siniestro <span style="font-weight:400;color:var(--ink-soft)">(si ya lo tenés)</span></label>
+              <input type="text" id="nroSiniestro" placeholder="Opcional">
+            </div>
+          </div>
+
+          <div class="nav-row" style="justify-content:flex-end">
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- PASO 2: Cuándo y dónde -->
+        <div class="den-step-panel" data-step="2">
+          <h3 class="den-step-heading">¿Cuándo y dónde ocurrió?</h3>
+          <p class="den-step-sub">Contanos fecha, hora y lugar del siniestro.</p>
+
+          <div class="field-row">
+            <div class="field" id="field-fecha">
+              <label for="fechaHecho">Fecha del hecho</label>
+              <input type="date" id="fechaHecho">
+              <span class="err">Ingresá la fecha del hecho.</span>
+            </div>
+            <div class="field" id="field-hora">
+              <label for="horaHecho">Hora del hecho</label>
+              <input type="time" id="horaHecho">
+              <span class="err">Ingresá la hora del hecho.</span>
+            </div>
+          </div>
+
+          <div class="field" id="field-clima">
+            <label>Estado del tiempo</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="clima" data-value="Seco">Seco</button>
+              <button type="button" class="toggle-btn" data-toggle="clima" data-value="Lluvia">Lluvia</button>
+              <button type="button" class="toggle-btn" data-toggle="clima" data-value="Niebla">Niebla</button>
+              <button type="button" class="toggle-btn" data-toggle="clima" data-value="Granizo">Granizo</button>
+              <button type="button" class="toggle-btn" data-toggle="clima" data-value="Nieve">Nieve</button>
+            </div>
+          </div>
+
+          <div class="field" id="field-momento">
+            <label>Momento del día</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="momento" data-value="Diurno">Diurno</button>
+              <button type="button" class="toggle-btn" data-toggle="momento" data-value="Nocturno">Nocturno</button>
+            </div>
+          </div>
+
+          <div class="field" id="field-locality-lugar">
+            <label for="localityInputLugar">Localidad del hecho</label>
+            <div class="autocomplete-wrap">
+              <input type="text" id="localityInputLugar" placeholder="Ej: Lanús, Avellaneda, 1824…" autocomplete="off">
+              <div class="autocomplete-list" id="localitySuggestionsLugar"></div>
+            </div>
+            <span class="locality-selected-tag" id="localitySelectedTagLugar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+              <span id="localitySelectedTextLugar"></span>
+            </span>
+            <span class="err">Buscá y seleccioná la localidad donde ocurrió el hecho.</span>
+          </div>
+
+          <div class="field" id="field-calle">
+            <label for="calleHecho">Calle y altura (o intersección/ruta)</label>
+            <input type="text" id="calleHecho" placeholder="Ej: Av. Hipólito Yrigoyen 3400">
+          </div>
+
+          <div class="field" id="field-policia">
+            <label>¿Intervino la policía?</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="policia" data-value="si">Sí</button>
+              <button type="button" class="toggle-btn" data-toggle="policia" data-value="no">No</button>
+            </div>
+          </div>
+
+          <div class="den-subblock" id="block-policia" style="display:none;">
+            <div class="field-row">
+              <div class="field" id="field-denuncia-nro">
+                <label for="denunciaNro">N° de denuncia policial</label>
+                <input type="text" id="denunciaNro" placeholder="N° de expediente">
+              </div>
+              <div class="field" id="field-comisaria">
+                <label for="comisaria">Comisaría / Juzgado</label>
+                <input type="text" id="comisaria" placeholder="Ej: Comisaría 3ª de Lanús">
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- PASO 3: Conductor y asegurado -->
+        <div class="den-step-panel" data-step="3">
+          <h3 class="den-step-heading">Datos del conductor</h3>
+          <p class="den-step-sub">La persona que manejaba el vehículo asegurado al momento del hecho.</p>
+
+          <div class="field" id="field-conductor-nombre">
+            <label for="conductorNombre">Nombre y apellido</label>
+            <input type="text" id="conductorNombre" placeholder="Nombre completo">
+            <span class="err">Ingresá el nombre del conductor.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="field-conductor-doc">
+              <label for="conductorDoc">Tipo y N° de documento</label>
+              <input type="text" id="conductorDoc" placeholder="Ej: DNI 30123456">
+              <span class="err">Ingresá el documento del conductor.</span>
+            </div>
+            <div class="field" id="field-conductor-edad">
+              <label for="conductorEdad">Edad</label>
+              <input type="number" id="conductorEdad" min="16" max="99" placeholder="Ej: 35">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="field-conductor-tel">
+              <label for="conductorTel">Teléfono</label>
+              <input type="tel" id="conductorTel" placeholder="11 2345-6789">
+              <span class="err">Ingresá un teléfono válido.</span>
+            </div>
+            <div class="field" id="field-conductor-mail">
+              <label for="conductorMail">Email</label>
+              <input type="email" id="conductorMail" placeholder="tunombre@mail.com">
+              <span class="err">Ingresá un email válido.</span>
+            </div>
+          </div>
+
+          <div class="field" id="field-conductor-genero">
+            <label>Género</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="conductorGenero" data-value="F">Femenino</button>
+              <button type="button" class="toggle-btn" data-toggle="conductorGenero" data-value="M">Masculino</button>
+            </div>
+          </div>
+
+          <div class="field" id="field-alcoholemia">
+            <label>Examen de alcoholemia</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="alcoholemia" data-value="Si">Sí</button>
+              <button type="button" class="toggle-btn" data-toggle="alcoholemia" data-value="No">No</button>
+              <button type="button" class="toggle-btn" data-toggle="alcoholemia" data-value="Se negó">Se negó</button>
+            </div>
+          </div>
+
+          <div class="field" id="field-es-asegurado">
+            <label>¿El conductor es el propio asegurado?</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="esAsegurado" data-value="si">Sí</button>
+              <button type="button" class="toggle-btn" data-toggle="esAsegurado" data-value="no">No</button>
+            </div>
+          </div>
+
+          <div class="den-subblock" id="block-asegurado" style="display:none;">
+            <div class="den-subblock-title">Datos del asegurado</div>
+            <div class="field" id="field-asegurado-nombre">
+              <label for="aseguradoNombre">Nombre y apellido o razón social</label>
+              <input type="text" id="aseguradoNombre" placeholder="Nombre completo o empresa">
+              <span class="err">Ingresá el nombre del asegurado.</span>
+            </div>
+            <div class="field-row">
+              <div class="field" id="field-asegurado-doc">
+                <label for="aseguradoDoc">Tipo y N° de documento</label>
+                <input type="text" id="aseguradoDoc" placeholder="Ej: DNI 28456123">
+              </div>
+              <div class="field" id="field-asegurado-tel">
+                <label for="aseguradoTel">Teléfono</label>
+                <input type="tel" id="aseguradoTel" placeholder="11 2345-6789">
+              </div>
+            </div>
+            <div class="field" id="field-asegurado-domicilio">
+              <label for="aseguradoDomicilio">Domicilio</label>
+              <input type="text" id="aseguradoDomicilio" placeholder="Calle, número y localidad">
+            </div>
+          </div>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- PASO 4: Vehículo asegurado -->
+        <div class="den-step-panel" data-step="4">
+          <h3 class="den-step-heading">Datos del vehículo asegurado</h3>
+          <p class="den-step-sub">Elegí primero si es auto o moto para ver las marcas correspondientes.</p>
+
+          <div class="field" id="field-tipo-vehiculo">
+            <label>Tipo de vehículo</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="tipoVehiculo" data-value="auto">Auto</button>
+              <button type="button" class="toggle-btn" data-toggle="tipoVehiculo" data-value="moto">Moto</button>
+            </div>
+          </div>
+
+          <div class="field" id="field-marca">
+            <label>Marca</label>
+            <div class="brand-grid" id="brandGrid"></div>
+            <span class="err">Seleccioná una marca.</span>
+          </div>
+
+          <div class="field" id="field-modelo">
+            <label for="modelo">Modelo</label>
+            <select id="modelo" disabled><option value="">Elegí primero la marca</option></select>
+            <span class="err">Seleccioná un modelo.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="field-dominio">
+              <label for="dominio">Dominio (patente)</label>
+              <input type="text" id="dominio" placeholder="Ej: AB123CD">
+              <span class="err">Ingresá el dominio del vehículo.</span>
+            </div>
+            <div class="field" id="field-color">
+              <label for="colorVehiculo">Color</label>
+              <input type="text" id="colorVehiculo" placeholder="Ej: Gris">
+            </div>
+          </div>
+
+          <div class="field" id="field-anio-vehiculo">
+            <label for="anioVehiculo">Año</label>
+            <select id="anioVehiculo"></select>
+          </div>
+
+          <div class="field" id="field-uso">
+            <label>Uso del vehículo</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="uso" data-value="Particular">Particular</button>
+              <button type="button" class="toggle-btn" data-toggle="uso" data-value="Comercial o carga">Comercial o carga</button>
+              <button type="button" class="toggle-btn" data-toggle="uso" data-value="Taxi o remis">Taxi o remis</button>
+              <button type="button" class="toggle-btn" data-toggle="uso" data-value="Transporte público">Transporte público</button>
+              <button type="button" class="toggle-btn" data-toggle="uso" data-value="Servicio de urgencia">Servicio de urgencia</button>
+              <button type="button" class="toggle-btn" data-toggle="uso" data-value="Fuerzas de seguridad">Fuerzas de seguridad</button>
+            </div>
+          </div>
+
+          <div class="field" id="field-cobertura">
+            <label>Cobertura afectada <span style="font-weight:400;color:var(--ink-soft)">(podés elegir más de una)</span></label>
+            <div class="tag-row" id="coberturaRow">
+              <button type="button" class="tag-btn" data-tag="cobertura" data-value="Robo parcial">Robo parcial</button>
+              <button type="button" class="tag-btn" data-tag="cobertura" data-value="Robo total">Robo total</button>
+              <button type="button" class="tag-btn" data-tag="cobertura" data-value="Incendio parcial">Incendio parcial</button>
+              <button type="button" class="tag-btn" data-tag="cobertura" data-value="Incendio total">Incendio total</button>
+              <button type="button" class="tag-btn" data-tag="cobertura" data-value="Daño parcial">Daño parcial</button>
+              <button type="button" class="tag-btn" data-tag="cobertura" data-value="Daño total">Daño total</button>
+            </div>
+            <span class="err">Elegí al menos una cobertura afectada.</span>
+          </div>
+
+          <div class="field" id="field-magnitud">
+            <label>Magnitud del daño</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="magnitud" data-value="Sin daños">Sin daños</button>
+              <button type="button" class="toggle-btn" data-toggle="magnitud" data-value="Leve">Leve</button>
+              <button type="button" class="toggle-btn" data-toggle="magnitud" data-value="Medio">Medio</button>
+              <button type="button" class="toggle-btn" data-toggle="magnitud" data-value="Grave">Grave</button>
+            </div>
+          </div>
+
+          <div class="field" id="field-detalle-danos">
+            <label for="detalleDanos">Detalle de los daños del vehículo</label>
+            <textarea id="detalleDanos" placeholder="Contanos qué partes del vehículo resultaron dañadas"></textarea>
+          </div>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- PASO 5: Otro vehículo involucrado -->
+        <div class="den-step-panel" data-step="5">
+          <h3 class="den-step-heading">¿Hubo otro vehículo involucrado?</h3>
+          <p class="den-step-sub">Si chocaste con alguien más, contanos sus datos.</p>
+
+          <div class="field" id="field-otro-vehiculo-si">
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="otroVehiculo" data-value="si">Sí</button>
+              <button type="button" class="toggle-btn" data-toggle="otroVehiculo" data-value="no">No</button>
+            </div>
+          </div>
+
+          <div id="otrosVehiculosContainer"></div>
+          <button type="button" class="den-add-btn" id="addOtroVehiculo" style="display:none;">+ Agregar otro vehículo</button>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- PASO 6: Características del hecho + daños a terceros -->
+        <div class="den-step-panel" data-step="6">
+          <h3 class="den-step-heading">Contanos cómo fue el hecho</h3>
+          <p class="den-step-sub">Estos datos ayudan a la compañía a entender rápido la situación.</p>
+
+          <div class="field" id="field-tipo-accidente">
+            <label>Tipo de accidente <span style="font-weight:400;color:var(--ink-soft)">(podés elegir más de uno)</span></label>
+            <div class="tag-row" id="tipoAccidenteRow">
+              <button type="button" class="tag-btn" data-tag="tipoAccidente" data-value="Frontal">Frontal</button>
+              <button type="button" class="tag-btn" data-tag="tipoAccidente" data-value="Posterior">Posterior</button>
+              <button type="button" class="tag-btn" data-tag="tipoAccidente" data-value="Lateral">Lateral</button>
+              <button type="button" class="tag-btn" data-tag="tipoAccidente" data-value="En cadena">En cadena</button>
+              <button type="button" class="tag-btn" data-tag="tipoAccidente" data-value="Vuelco">Vuelco</button>
+              <button type="button" class="tag-btn" data-tag="tipoAccidente" data-value="Desplazamiento">Desplazamiento</button>
+              <button type="button" class="tag-btn" data-tag="tipoAccidente" data-value="Inmersión">Inmersión</button>
+              <button type="button" class="tag-btn" data-tag="tipoAccidente" data-value="Incendio">Incendio</button>
+              <button type="button" class="tag-btn" data-tag="tipoAccidente" data-value="Explosión">Explosión</button>
+              <button type="button" class="tag-btn" data-tag="tipoAccidente" data-value="Daño en la carga">Daño en la carga</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="field-ubicacion">
+              <label for="ubicacionHecho">Ubicación</label>
+              <select id="ubicacionHecho">
+                <option value="">Elegí una opción</option>
+                <option>En autopista</option><option>En calle</option><option>En avenida</option>
+                <option>En curva</option><option>En pendiente</option><option>En túnel</option>
+                <option>Sobre puente</option><option>Otro</option>
+              </select>
+            </div>
+            <div class="field" id="field-colision">
+              <label for="colisionCon">Colisión con</label>
+              <select id="colisionCon">
+                <option value="">Elegí una opción</option>
+                <option>Peatón</option><option>Vehículo</option><option>Transporte público</option>
+                <option>Edificio</option><option>Columna</option><option>Animal</option><option>Otro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="field-relato">
+            <label for="relatoHecho">Contanos con tus palabras qué pasó</label>
+            <textarea id="relatoHecho" placeholder="Describí brevemente cómo ocurrió el siniestro"></textarea>
+            <span class="err">Contanos brevemente qué pasó.</span>
+          </div>
+
+          <div class="field" id="field-danos-terceros-si">
+            <label>¿Hubo daños materiales a otras cosas (poste, vidriera, cerco, etc.)?</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="danosTerceros" data-value="si">Sí</button>
+              <button type="button" class="toggle-btn" data-toggle="danosTerceros" data-value="no">No</button>
+            </div>
+          </div>
+
+          <div class="den-subblock" id="block-danos-terceros" style="display:none;">
+            <div class="den-subblock-title">Daños materiales a cosas</div>
+            <div class="field" id="field-terceros-nombre">
+              <label for="tercerosNombre">Nombre y apellido (propietario)</label>
+              <input type="text" id="tercerosNombre" placeholder="Nombre completo">
+            </div>
+            <div class="field-row">
+              <div class="field" id="field-terceros-tel">
+                <label for="tercerosTel">Teléfono</label>
+                <input type="tel" id="tercerosTel" placeholder="11 2345-6789">
+              </div>
+              <div class="field" id="field-terceros-domicilio">
+                <label for="tercerosDomicilio">Domicilio</label>
+                <input type="text" id="tercerosDomicilio" placeholder="Calle y número">
+              </div>
+            </div>
+            <div class="field" id="field-terceros-detalle">
+              <label for="tercerosDetalle">Detalle de los daños</label>
+              <textarea id="tercerosDetalle" placeholder="Qué se dañó y en qué medida"></textarea>
+            </div>
+          </div>
+
+          <div class="wa-docs-note" id="waDocsNote">
+            <span class="wa-docs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4a5.2 5.2 0 0 0 3.2.7c.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span>
+            <div>
+              <strong>Fotos y documentos: por WhatsApp</strong>
+              <p>Cuando envíes la denuncia, mandanos por WhatsApp las fotos de los daños, del lugar y de la documentación (registro, cédula, DNI y, si hay, denuncia policial).</p>
+            </div>
+          </div>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- PASO 7: Denunciante + confirmación -->
+        <div class="den-step-panel" data-step="7">
+          <h3 class="den-step-heading">Último paso</h3>
+          <p class="den-step-sub">Confirmá quién hace la denuncia y enviamos todo.</p>
+
+          <div class="field" id="field-es-denunciante">
+            <label>¿Sos vos el conductor o el asegurado?</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" data-toggle="esDenunciante" data-value="si">Sí</button>
+              <button type="button" class="toggle-btn" data-toggle="esDenunciante" data-value="no">No</button>
+            </div>
+          </div>
+
+          <div class="den-subblock" id="block-denunciante" style="display:none;">
+            <div class="den-subblock-title">Datos del denunciante</div>
+            <div class="field" id="field-denunciante-nombre">
+              <label for="denuncianteNombre">Nombre y apellido</label>
+              <input type="text" id="denuncianteNombre" placeholder="Nombre completo">
+            </div>
+            <div class="field-row">
+              <div class="field" id="field-denunciante-doc">
+                <label for="denuncianteDoc">Tipo y N° de documento</label>
+                <input type="text" id="denuncianteDoc" placeholder="Ej: DNI 30123456">
+              </div>
+              <div class="field" id="field-denunciante-tel">
+                <label for="denuncianteTel">Teléfono</label>
+                <input type="tel" id="denuncianteTel" placeholder="11 2345-6789">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="field-contacto-email">
+              <label for="contactoEmail">Email de contacto</label>
+              <input type="email" id="contactoEmail" placeholder="tunombre@mail.com">
+              <span class="err">Ingresá un email válido.</span>
+            </div>
+            <div class="field" id="field-contacto-tel">
+              <label for="contactoTel">Teléfono de contacto</label>
+              <input type="tel" id="contactoTel" placeholder="11 2345-6789">
+              <span class="err">Ingresá un teléfono válido.</span>
+            </div>
+          </div>
+
+          <div class="den-check" id="field-declaracion">
+            <input type="checkbox" id="declaracionJurada">
+            <label for="declaracionJurada">Declaro, en mi carácter de asegurado/a y/o denunciante, que toda la información proporcionada tiene carácter de <strong>declaración jurada</strong>, y que los datos son veraces, completos y exactos.</label>
+          </div>
+          <span class="err" id="errDeclaracion" style="display:none;">Tenés que aceptar la declaración jurada para enviar la denuncia.</span>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+            <button type="submit" class="btn btn-primary">Enviar denuncia</button>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- ÉXITO -->
+      <div class="den-success" id="denSuccess">
+        <div class="den-success-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3>¡Recibimos tu denuncia!</h3>
+        <p><strong style="color:var(--navy-deep)">Último paso:</strong> mandanos por WhatsApp las fotos de los daños y de la documentación (registro, cédula, DNI y denuncia policial si la hay). Con eso iniciamos la gestión ante la compañía.</p>
+        <div class="nav-row" style="justify-content:center">
+          <a class="btn btn-primary" id="successWaLink" href="#" target="_blank" rel="noopener">Enviar fotos por WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="img/alpha-group-logo.webp" alt="Alpha Group">
+      <a class="footer-ig" id="footerIgLink" href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-left:14px;padding:8px 14px;border-radius:100px;background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Seguinos en Instagram</a>
+    </div>
+    <div class="footer-meta">
+      Seguros Alpha · Pte. Sarmiento 1754, Lanús Este, Buenos Aires · <strong>Matrícula de Productor de Seguros N.º 84145</strong><br>
+      <a href="tel:+5491170615630">+54 9 11 7061-5630</a> ·
+      <a href="https://www.instagram.com/segurosalpha_" target="_blank" rel="noopener">@segurosalpha_</a> ·
+      <a href="https://segurosalpha.com.ar" target="_blank" rel="noopener">segurosalpha.com.ar</a> ·
+      <a href="mailto:federico.alphaseguros@gmail.com">federico.alphaseguros@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="footer-map">
+      <iframe
+        src="https://www.google.com/maps?q=Alpha+Consultora+de+Seguros+%26+Servicios,+Lan%C3%BAs&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación de la oficina de Alpha Group en Lanús Este">
+      </iframe>
+      <a class="footer-map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x95bccd8105bf2873:0xf9c38009fc0d21af" target="_blank" rel="noopener">Ver cómo llegar en Google Maps →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "5491170615630";
+const WEB3FORMS_ACCESS_KEY = "fd22a53f-b046-4769-9d43-b8145a911d3b";
+
+// ============== DATA (misma base que el resto del sitio) ==============
+const CAR_BRANDS = [
+  { id:"vw", name:"Volkswagen", color:"#0B2A6B", models:["Gol","Voyage","Fox","Up!","Polo","Virtus","Nivus","T-Cross","Taos","Amarok","Saveiro","Vento","Suran","Bora","Passat","Golf"] },
+  { id:"chevrolet", name:"Chevrolet", color:"#C7A008", models:["Onix","Onix Plus","Tracker","S10","Cruze","Spin","Prisma","Trailblazer","Montana","Corsa","Celta","Classic","Astra","Aveo","Agile","Captiva","Meriva"] },
+  { id:"ford", name:"Ford", color:"#00338D", models:["Ka","Ka+","Focus","EcoSport","Ranger","Territory","Fiesta","Bronco Sport","Maverick","Mondeo","Fusion","Escort","Orion","Explorer"] },
+  { id:"fiat", name:"Fiat", color:"#9A1B1B", models:["Cronos","Argo","Mobi","Toro","Strada","Pulse","Fastback","Uno","Palio","Idea","Siena","Punto","Linea","Doblo","500"] },
+  { id:"toyota", name:"Toyota", color:"#C8102E", models:["Etios","Corolla","Corolla Cross","Hilux","SW4","Yaris","RAV4","Camry","C-HR","Land Cruiser","Prius"] },
+  { id:"renault", name:"Renault", color:"#B08D00", models:["Sandero","Logan","Duster","Kwid","Oroch","Stepway","Kangoo","Captur","Alaskan","Kardian","Clio","Megane","Fluence","Symbol","Twingo","Scenic"] },
+  { id:"peugeot", name:"Peugeot", color:"#141414", models:["208","2008","3008","Partner","408","308","5008","Boxer","206","207","306","405","406"] },
+  { id:"citroen", name:"Citroën", color:"#A3132A", models:["C3","C4 Cactus","Basalt","C3 Aircross","Berlingo","C4 Lounge","C4","Xsara","C4 Picasso"] },
+  { id:"honda", name:"Honda", color:"#A5171F", models:["HR-V","City","Civic","CR-V","Fit","WR-V","Accord"] },
+  { id:"nissan", name:"Nissan", color:"#A3182E", models:["Versa","Kicks","Frontier","Sentra","March","Tiida","Note","X-Trail"] },
+  { id:"hyundai", name:"Hyundai", color:"#0B2C5C", models:["HB20","Creta","Tucson","Santa Fe","Grand i10","Accent","Elantra","i10"] },
+  { id:"kia", name:"Kia", color:"#7A1220", models:["Sportage","Cerato","Picanto","Río","Sorento","Soul","Optima","Stonic","Carnival"] },
+  { id:"jeep", name:"Jeep", color:"#3F5122", models:["Renegade","Compass","Commander","Wrangler","Gladiator","Grand Cherokee","Cherokee","Patriot"] },
+  { id:"ram", name:"RAM", color:"#5B5B5B", models:["700","1000","1500","2500","Rampage"] },
+  { id:"chery", name:"Chery", color:"#A80F1E", models:["Tiggo 2","Tiggo 3","Tiggo 4","Tiggo 5X","Tiggo 7","Tiggo 8","Arrizo 5","Arrizo 6","QQ"] },
+  { id:"otros", name:"Otros", color:"#5B5B5B", models:[] },
+];
+
+const MOTO_BRANDS = [
+  { id:"honda-moto", name:"Honda", color:"#A5171F", models:["Wave 110s","CG 150 Titan","CB 190R","XR 150","Biz 125","Elite 125","PCX 150","CB 300F","XRE 300"] },
+  { id:"yamaha", name:"Yamaha", color:"#0B2A6B", models:["YBR 125","FZ 25","FZ-S","Crypton","XTZ 250","MT-03","NMax 155","Fazer FZ16"] },
+  { id:"motomel", name:"Motomel", color:"#9A1B1B", models:["Blitz 110","Blitz 125","B110","S2 150","S2 200","Skua 150","Skua 200","CG150S"] },
+  { id:"zanella", name:"Zanella", color:"#C7A008", models:["ZB 110","RX 150","RX 200","ZR 150","Patagonian Eagle 250"] },
+  { id:"corven", name:"Corven", color:"#00338D", models:["Energy 110","Energy 125","Triax 150","Triax 200","Hunter 250"] },
+  { id:"guerrero", name:"Guerrero", color:"#3F5122", models:["G110","GR150","Trip 110"] },
+  { id:"keller", name:"Keller", color:"#5B5B5B", models:["KN 110","KG 150","Stratus 150"] },
+  { id:"mondial", name:"Mondial", color:"#7A1220", models:["HD 254","RD 150","MD 150"] },
+  { id:"bajaj", name:"Bajaj", color:"#141414", models:["Rouser NS 200","Rouser 200 AS","Dominar 400","Boxer 150"] },
+  { id:"gilera", name:"Gilera", color:"#A3132A", models:["SMX 200","VC 150","Formula"] },
+  { id:"suzuki", name:"Suzuki", color:"#0B2C5C", models:["Gixxer 150","Gixxer 250","Best 125","GN 125"] },
+  { id:"kawasaki", name:"Kawasaki", color:"#A80F1E", models:["Z400","Ninja 400","Versys 250"] },
+  { id:"royal-enfield", name:"Royal Enfield", color:"#B08D00", models:["Classic 350","Meteor 350","Hunter 350"] },
+  { id:"tvs", name:"TVS", color:"#A3182E", models:["Apache RTR 160","Apache RTR 200","Sport 110"] },
+  { id:"benelli", name:"Benelli", color:"#C8102E", models:["TNT 150","TNT 300","Leoncino 250","Leoncino 500"] },
+  { id:"otros-moto", name:"Otros", color:"#5B5B5B", models:[] },
+];
+
+// ============== LOCALIDADES (para el autocompletar de localidad de guarda) ==============
+// Cobertura fuerte en CABA + GBA + interior de Buenos Aires (zona de mayor demanda de Alpha Group)
+// y las cabeceras de las demás provincias, para poder cotizar en todo el país.
+const LOCALITIES = [
+  // ---- CABA ----
+  { loc:"Recoleta", prov:"CABA", cp:"1425" }, { loc:"Palermo", prov:"CABA", cp:"1414" },
+  { loc:"Belgrano", prov:"CABA", cp:"1428" }, { loc:"Núñez", prov:"CABA", cp:"1429" },
+  { loc:"Caballito", prov:"CABA", cp:"1424" }, { loc:"Flores", prov:"CABA", cp:"1406" },
+  { loc:"Floresta", prov:"CABA", cp:"1408" }, { loc:"Villa Luro", prov:"CABA", cp:"1408" },
+  { loc:"Liniers", prov:"CABA", cp:"1408" }, { loc:"Mataderos", prov:"CABA", cp:"1440" },
+  { loc:"Villa del Parque", prov:"CABA", cp:"1417" }, { loc:"Agronomía", prov:"CABA", cp:"1417" },
+  { loc:"Paternal", prov:"CABA", cp:"1416" }, { loc:"Villa Crespo", prov:"CABA", cp:"1414" },
+  { loc:"Almagro", prov:"CABA", cp:"1424" }, { loc:"Boedo", prov:"CABA", cp:"1424" },
+  { loc:"Balvanera / Once", prov:"CABA", cp:"1206" }, { loc:"San Cristóbal", prov:"CABA", cp:"1230" },
+  { loc:"Constitución", prov:"CABA", cp:"1225" }, { loc:"San Telmo", prov:"CABA", cp:"1103" },
+  { loc:"Monserrat / Microcentro", prov:"CABA", cp:"1060" }, { loc:"Retiro", prov:"CABA", cp:"1001" },
+  { loc:"La Boca", prov:"CABA", cp:"1160" }, { loc:"Barracas", prov:"CABA", cp:"1157" },
+  { loc:"Parque Patricios", prov:"CABA", cp:"1260" }, { loc:"Nueva Pompeya", prov:"CABA", cp:"1437" },
+  { loc:"Villa Lugano", prov:"CABA", cp:"1439" }, { loc:"Villa Soldati", prov:"CABA", cp:"1439" },
+  { loc:"Villa Riachuelo", prov:"CABA", cp:"1439" }, { loc:"Coghlan", prov:"CABA", cp:"1431" },
+  { loc:"Villa Urquiza", prov:"CABA", cp:"1431" }, { loc:"Saavedra", prov:"CABA", cp:"1430" },
+  { loc:"Colegiales", prov:"CABA", cp:"1427" }, { loc:"Chacarita", prov:"CABA", cp:"1427" },
+  { loc:"Villa Ortúzar", prov:"CABA", cp:"1427" }, { loc:"Villa Pueyrredón", prov:"CABA", cp:"1419" },
+  { loc:"Villa Devoto", prov:"CABA", cp:"1417" }, { loc:"Monte Castro", prov:"CABA", cp:"1407" },
+  { loc:"Versalles", prov:"CABA", cp:"1407" }, { loc:"Vélez Sarsfield", prov:"CABA", cp:"1407" },
+  { loc:"Puerto Madero", prov:"CABA", cp:"1107" }, { loc:"Parque Chas", prov:"CABA", cp:"1417" },
+
+  // ---- GBA Sur / Lanús y alrededores (zona de la oficina) ----
+  { loc:"Lanús", prov:"Buenos Aires", cp:"1824" }, { loc:"Lanús Este", prov:"Buenos Aires", cp:"1824" },
+  { loc:"Lanús Oeste", prov:"Buenos Aires", cp:"1824" }, { loc:"Valentín Alsina", prov:"Buenos Aires", cp:"1822" },
+  { loc:"Remedios de Escalada", prov:"Buenos Aires", cp:"1824" }, { loc:"Monte Chingolo", prov:"Buenos Aires", cp:"1826" },
+  { loc:"Gerli", prov:"Buenos Aires", cp:"1874" }, { loc:"Avellaneda", prov:"Buenos Aires", cp:"1870" },
+  { loc:"Dock Sud", prov:"Buenos Aires", cp:"1871" }, { loc:"Sarandí", prov:"Buenos Aires", cp:"1872" },
+  { loc:"Villa Domínico", prov:"Buenos Aires", cp:"1873" }, { loc:"Wilde", prov:"Buenos Aires", cp:"1875" },
+  { loc:"Don Bosco", prov:"Buenos Aires", cp:"1874" }, { loc:"Quilmes", prov:"Buenos Aires", cp:"1878" },
+  { loc:"Bernal", prov:"Buenos Aires", cp:"1876" }, { loc:"Ezpeleta", prov:"Buenos Aires", cp:"1881" },
+  { loc:"Berazategui", prov:"Buenos Aires", cp:"1884" }, { loc:"Florencio Varela", prov:"Buenos Aires", cp:"1888" },
+  { loc:"Lomas de Zamora", prov:"Buenos Aires", cp:"1832" }, { loc:"Banfield", prov:"Buenos Aires", cp:"1828" },
+  { loc:"Temperley", prov:"Buenos Aires", cp:"1834" }, { loc:"Turdera", prov:"Buenos Aires", cp:"1834" },
+  { loc:"Llavallol", prov:"Buenos Aires", cp:"1836" }, { loc:"Adrogué", prov:"Buenos Aires", cp:"1846" },
+  { loc:"Burzaco", prov:"Buenos Aires", cp:"1852" }, { loc:"Longchamps", prov:"Buenos Aires", cp:"1854" },
+  { loc:"Glew", prov:"Buenos Aires", cp:"1856" }, { loc:"Monte Grande", prov:"Buenos Aires", cp:"1842" },
+  { loc:"Ezeiza", prov:"Buenos Aires", cp:"1804" }, { loc:"San Vicente", prov:"Buenos Aires", cp:"1865" },
+  { loc:"La Plata", prov:"Buenos Aires", cp:"1900" }, { loc:"Berisso", prov:"Buenos Aires", cp:"1923" },
+  { loc:"Ensenada", prov:"Buenos Aires", cp:"1925" },
+
+  // ---- GBA Oeste ----
+  { loc:"San Justo", prov:"Buenos Aires", cp:"1754" }, { loc:"Ramos Mejía", prov:"Buenos Aires", cp:"1704" },
+  { loc:"Isidro Casanova", prov:"Buenos Aires", cp:"1765" }, { loc:"González Catán", prov:"Buenos Aires", cp:"1755" },
+  { loc:"Ciudad Evita", prov:"Buenos Aires", cp:"1778" }, { loc:"La Tablada", prov:"Buenos Aires", cp:"1766" },
+  { loc:"Villa Luzuriaga", prov:"Buenos Aires", cp:"1712" }, { loc:"Morón", prov:"Buenos Aires", cp:"1708" },
+  { loc:"Castelar", prov:"Buenos Aires", cp:"1712" }, { loc:"Ituzaingó", prov:"Buenos Aires", cp:"1714" },
+  { loc:"Haedo", prov:"Buenos Aires", cp:"1706" }, { loc:"El Palomar", prov:"Buenos Aires", cp:"1684" },
+  { loc:"Caseros", prov:"Buenos Aires", cp:"1678" }, { loc:"Ciudadela", prov:"Buenos Aires", cp:"1702" },
+  { loc:"Santos Lugares", prov:"Buenos Aires", cp:"1676" }, { loc:"Villa Bosch", prov:"Buenos Aires", cp:"1682" },
+  { loc:"Hurlingham", prov:"Buenos Aires", cp:"1686" }, { loc:"William Morris", prov:"Buenos Aires", cp:"1687" },
+  { loc:"Villa Tesei", prov:"Buenos Aires", cp:"1688" }, { loc:"Merlo", prov:"Buenos Aires", cp:"1722" },
+  { loc:"San Antonio de Padua", prov:"Buenos Aires", cp:"1718" }, { loc:"Moreno", prov:"Buenos Aires", cp:"1744" },
+  { loc:"General Rodríguez", prov:"Buenos Aires", cp:"1748" }, { loc:"Luján", prov:"Buenos Aires", cp:"6700" },
+  { loc:"Mercedes", prov:"Buenos Aires", cp:"6600" },
+
+  // ---- GBA Norte ----
+  { loc:"San Martín", prov:"Buenos Aires", cp:"1650" }, { loc:"Villa Ballester", prov:"Buenos Aires", cp:"1653" },
+  { loc:"José León Suárez", prov:"Buenos Aires", cp:"1655" }, { loc:"Vicente López", prov:"Buenos Aires", cp:"1602" },
+  { loc:"Olivos", prov:"Buenos Aires", cp:"1636" }, { loc:"Florida", prov:"Buenos Aires", cp:"1602" },
+  { loc:"Martínez", prov:"Buenos Aires", cp:"1640" }, { loc:"Munro", prov:"Buenos Aires", cp:"1605" },
+  { loc:"Villa Adelina", prov:"Buenos Aires", cp:"1607" }, { loc:"San Isidro", prov:"Buenos Aires", cp:"1642" },
+  { loc:"Boulogne", prov:"Buenos Aires", cp:"1609" }, { loc:"Beccar", prov:"Buenos Aires", cp:"1643" },
+  { loc:"Acassuso", prov:"Buenos Aires", cp:"1641" }, { loc:"La Lucila", prov:"Buenos Aires", cp:"1637" },
+  { loc:"San Fernando", prov:"Buenos Aires", cp:"1646" }, { loc:"Tigre", prov:"Buenos Aires", cp:"1648" },
+  { loc:"Don Torcuato", prov:"Buenos Aires", cp:"1611" }, { loc:"Benavídez", prov:"Buenos Aires", cp:"1621" },
+  { loc:"Nordelta", prov:"Buenos Aires", cp:"1670" }, { loc:"General Pacheco", prov:"Buenos Aires", cp:"1617" },
+  { loc:"San Miguel", prov:"Buenos Aires", cp:"1663" }, { loc:"Bella Vista", prov:"Buenos Aires", cp:"1661" },
+  { loc:"Muñiz", prov:"Buenos Aires", cp:"1663" }, { loc:"José C. Paz", prov:"Buenos Aires", cp:"1665" },
+  { loc:"Los Polvorines", prov:"Buenos Aires", cp:"1613" }, { loc:"Grand Bourg", prov:"Buenos Aires", cp:"1615" },
+  { loc:"Escobar", prov:"Buenos Aires", cp:"1625" }, { loc:"Ingeniero Maschwitz", prov:"Buenos Aires", cp:"1623" },
+  { loc:"Pilar", prov:"Buenos Aires", cp:"1629" }, { loc:"Del Viso", prov:"Buenos Aires", cp:"1668" },
+
+  // ---- Interior de Buenos Aires ----
+  { loc:"Zárate", prov:"Buenos Aires", cp:"2800" }, { loc:"Campana", prov:"Buenos Aires", cp:"2804" },
+  { loc:"San Nicolás de los Arroyos", prov:"Buenos Aires", cp:"2900" }, { loc:"Pergamino", prov:"Buenos Aires", cp:"2700" },
+  { loc:"Junín", prov:"Buenos Aires", cp:"6000" }, { loc:"Chivilcoy", prov:"Buenos Aires", cp:"6620" },
+  { loc:"Tandil", prov:"Buenos Aires", cp:"7000" }, { loc:"Olavarría", prov:"Buenos Aires", cp:"7400" },
+  { loc:"Azul", prov:"Buenos Aires", cp:"7300" }, { loc:"Bahía Blanca", prov:"Buenos Aires", cp:"8000" },
+  { loc:"Mar del Plata", prov:"Buenos Aires", cp:"7600" }, { loc:"Necochea", prov:"Buenos Aires", cp:"7630" },
+  { loc:"Pinamar", prov:"Buenos Aires", cp:"7167" }, { loc:"Villa Gesell", prov:"Buenos Aires", cp:"7165" },
+  { loc:"San Clemente del Tuyú", prov:"Buenos Aires", cp:"7105" }, { loc:"Chascomús", prov:"Buenos Aires", cp:"7130" },
+  { loc:"Dolores", prov:"Buenos Aires", cp:"7100" }, { loc:"Trenque Lauquen", prov:"Buenos Aires", cp:"6400" },
+
+  // ---- Capitales de provincia y grandes ciudades del resto del país ----
+  { loc:"Córdoba Capital", prov:"Córdoba", cp:"5000" }, { loc:"Río Cuarto", prov:"Córdoba", cp:"5800" },
+  { loc:"Villa María", prov:"Córdoba", cp:"5900" }, { loc:"Rosario", prov:"Santa Fe", cp:"2000" },
+  { loc:"Santa Fe Capital", prov:"Santa Fe", cp:"3000" }, { loc:"Rafaela", prov:"Santa Fe", cp:"2300" },
+  { loc:"Mendoza Capital", prov:"Mendoza", cp:"5500" }, { loc:"San Rafael", prov:"Mendoza", cp:"5600" },
+  { loc:"San Juan Capital", prov:"San Juan", cp:"5400" }, { loc:"San Luis Capital", prov:"San Luis", cp:"5700" },
+  { loc:"San Miguel de Tucumán", prov:"Tucumán", cp:"4000" }, { loc:"Salta Capital", prov:"Salta", cp:"4400" },
+  { loc:"San Salvador de Jujuy", prov:"Jujuy", cp:"4600" }, { loc:"Santiago del Estero Capital", prov:"Santiago del Estero", cp:"4200" },
+  { loc:"San Fernando del Valle de Catamarca", prov:"Catamarca", cp:"4700" }, { loc:"La Rioja Capital", prov:"La Rioja", cp:"5300" },
+  { loc:"Neuquén Capital", prov:"Neuquén", cp:"8300" }, { loc:"San Carlos de Bariloche", prov:"Río Negro", cp:"8400" },
+  { loc:"Viedma", prov:"Río Negro", cp:"8500" }, { loc:"General Roca", prov:"Río Negro", cp:"8332" },
+  { loc:"Comodoro Rivadavia", prov:"Chubut", cp:"9000" }, { loc:"Trelew", prov:"Chubut", cp:"9100" },
+  { loc:"Rawson", prov:"Chubut", cp:"9103" }, { loc:"Río Gallegos", prov:"Santa Cruz", cp:"9400" },
+  { loc:"El Calafate", prov:"Santa Cruz", cp:"9405" }, { loc:"Ushuaia", prov:"Tierra del Fuego", cp:"9410" },
+  { loc:"Río Grande", prov:"Tierra del Fuego", cp:"9420" }, { loc:"Formosa Capital", prov:"Formosa", cp:"3600" },
+  { loc:"Resistencia", prov:"Chaco", cp:"3500" }, { loc:"Corrientes Capital", prov:"Corrientes", cp:"3400" },
+  { loc:"Posadas", prov:"Misiones", cp:"3300" }, { loc:"Puerto Iguazú", prov:"Misiones", cp:"3370" },
+  { loc:"Paraná", prov:"Entre Ríos", cp:"3100" }, { loc:"Concordia", prov:"Entre Ríos", cp:"3200" },
+  { loc:"Gualeguaychú", prov:"Entre Ríos", cp:"2820" }, { loc:"Santa Rosa", prov:"La Pampa", cp:"6300" },
+];
+
+function normalizeText(s){
+  return s.toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+}
+
+// ============== STATE ==============
+const state = {
+  step:1, clima:null, momento:null, policia:null, conductorGenero:null, alcoholemia:null,
+  esAsegurado:null, tipoVehiculo:null, brand:null, uso:null, cobertura:[], magnitud:null,
+  otroVehiculo:null, tipoAccidente:[], danosTerceros:null, esDenunciante:null,
+  localityLugar:null, otrosVehiculosData:[],
+};
+const totalSteps = 7;
+
+// ============== STEP TRACK / DIAL ==============
+const stepTrack = document.getElementById("stepTrack");
+for(let i=1;i<=totalSteps;i++){
+  const seg = document.createElement("div");
+  seg.className = "seg";
+  seg.innerHTML = `<i id="seg${i}"></i>`;
+  stepTrack.appendChild(seg);
+}
+const STEP_LABELS = ["Compañía y póliza","Cuándo y dónde","Conductor","Vehículo asegurado","Otro vehículo","El hecho","Confirmación"];
+
+function updateStepUI(){
+  document.getElementById("stepCount").textContent = state.step + "/" + totalSteps;
+  document.getElementById("stepSubtitle").textContent = `Paso ${state.step} de ${totalSteps} · ${STEP_LABELS[state.step-1]}`;
+  for(let i=1;i<=totalSteps;i++){
+    document.getElementById("seg"+i).style.width = i <= state.step ? "100%" : "0%";
+  }
+}
+function goToStep(n){
+  document.querySelectorAll(".den-step-panel").forEach(p=>{
+    p.classList.toggle("active", Number(p.dataset.step) === n);
+  });
+  state.step = n;
+  updateStepUI();
+  document.querySelector(".den-form-shell").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function clearInvalid(id){ document.getElementById(id)?.classList.remove("invalid"); }
+function markInvalid(id){ document.getElementById(id)?.classList.add("invalid"); }
+function validateEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function validatePhone(v){ const d=v.replace(/\D/g,""); return d.length>=8 && d.length<=13; }
+
+// ============== TOGGLES (single-select) ==============
+document.querySelectorAll(".toggle-btn[data-toggle]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const group = btn.dataset.toggle;
+    document.querySelectorAll(`.toggle-btn[data-toggle="${group}"]`).forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");
+    state[group] = btn.dataset.value;
+    clearInvalid(btn.closest(".field")?.id);
+    onToggleChange(group, btn.dataset.value);
+  });
+});
+
+// ============== TAGS (multi-select) ==============
+document.querySelectorAll(".tag-btn[data-tag]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const group = btn.dataset.tag;
+    if(!state[group]) state[group] = [];
+    const val = btn.dataset.value;
+    const idx = state[group].indexOf(val);
+    if(idx>=0){ state[group].splice(idx,1); btn.classList.remove("selected"); }
+    else{ state[group].push(val); btn.classList.add("selected"); }
+    clearInvalid(btn.closest(".field")?.id);
+  });
+});
+
+// ============== REACCIONES A TOGGLES CONDICIONALES ==============
+function onToggleChange(group, value){
+  if(group === "policia"){
+    document.getElementById("block-policia").style.display = value === "si" ? "" : "none";
+  }
+  if(group === "esAsegurado"){
+    document.getElementById("block-asegurado").style.display = value === "no" ? "" : "none";
+  }
+  if(group === "tipoVehiculo"){
+    buildBrandGrid(value);
+  }
+  if(group === "otroVehiculo"){
+    const container = document.getElementById("otrosVehiculosContainer");
+    const addBtn = document.getElementById("addOtroVehiculo");
+    if(value === "si"){
+      addBtn.style.display = "";
+      if(container.children.length === 0) addOtroVehiculoBlock();
+    }else{
+      addBtn.style.display = "none";
+      container.innerHTML = "";
+      state.otrosVehiculosData = [];
+    }
+  }
+  if(group === "danosTerceros"){
+    document.getElementById("block-danos-terceros").style.display = value === "si" ? "" : "none";
+  }
+  if(group === "esDenunciante"){
+    document.getElementById("block-denunciante").style.display = value === "no" ? "" : "none";
+  }
+}
+
+// ============== OTRO VEHÍCULO (clonable, hasta 2) ==============
+let otroVehiculoCount = 0;
+function addOtroVehiculoBlock(){
+  if(otroVehiculoCount >= 2) return;
+  otroVehiculoCount++;
+  const idx = otroVehiculoCount;
+  const container = document.getElementById("otrosVehiculosContainer");
+  const block = document.createElement("div");
+  block.className = "den-subblock";
+  block.dataset.idx = idx;
+  block.innerHTML = `
+    <div class="den-subblock-title">Vehículo ${idx}
+      ${idx > 1 ? `<button type="button" class="den-remove-btn" data-remove="${idx}">Quitar</button>` : ""}
+    </div>
+    <div class="field">
+      <label>Nombre y apellido (propietario)</label>
+      <input type="text" class="ov-nombre" placeholder="Nombre completo">
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Tipo y N° de documento</label><input type="text" class="ov-doc" placeholder="Ej: DNI 28456123"></div>
+      <div class="field"><label>Teléfono</label><input type="tel" class="ov-tel" placeholder="11 2345-6789"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Marca y modelo</label><input type="text" class="ov-vehiculo" placeholder="Ej: Toyota Corolla"></div>
+      <div class="field"><label>Dominio</label><input type="text" class="ov-dominio" placeholder="Ej: AB123CD"></div>
+    </div>
+    <div class="field"><label>Aseguradora del otro vehículo</label><input type="text" class="ov-aseguradora" placeholder="Si la conocés"></div>
+    <div class="field"><label>Detalle de los daños</label><textarea class="ov-detalle" placeholder="Qué daños tuvo este vehículo"></textarea></div>
+  `;
+  container.appendChild(block);
+  const removeBtn = block.querySelector("[data-remove]");
+  if(removeBtn){
+    removeBtn.addEventListener("click", ()=>{
+      block.remove();
+      otroVehiculoCount--;
+      document.getElementById("addOtroVehiculo").style.display = otroVehiculoCount < 2 ? "" : "none";
+    });
+  }
+  document.getElementById("addOtroVehiculo").style.display = otroVehiculoCount < 2 ? "" : "none";
+}
+document.getElementById("addOtroVehiculo").addEventListener("click", addOtroVehiculoBlock);
+
+function collectOtrosVehiculos(){
+  return Array.from(document.querySelectorAll("#otrosVehiculosContainer .den-subblock")).map(block=>({
+    nombre: block.querySelector(".ov-nombre").value.trim(),
+    documento: block.querySelector(".ov-doc").value.trim(),
+    telefono: block.querySelector(".ov-tel").value.trim(),
+    vehiculo: block.querySelector(".ov-vehiculo").value.trim(),
+    dominio: block.querySelector(".ov-dominio").value.trim(),
+    aseguradora: block.querySelector(".ov-aseguradora").value.trim(),
+    detalle: block.querySelector(".ov-detalle").value.trim(),
+  }));
+}
+
+// ============== COMPAÑÍA "OTRA" ==============
+document.getElementById("compania").addEventListener("change", (e)=>{
+  document.getElementById("field-compania-otra").style.display = e.target.value === "Otra" ? "" : "none";
+  clearInvalid("field-compania");
+});
+
+// ============== MARCA / MODELO (vehículo asegurado) ==============
+function initials(name){
+  return name.replace("ë","e").split(/[\s-]/).map(w=>w[0]).join("").slice(0,3).toUpperCase();
+}
+function buildBrandGrid(tipo){
+  const grid = document.getElementById("brandGrid");
+  grid.innerHTML = "";
+  state.brand = null;
+  document.getElementById("modelo").innerHTML = `<option value="">Elegí primero la marca</option>`;
+  document.getElementById("modelo").disabled = true;
+  const list = tipo === "moto" ? MOTO_BRANDS : CAR_BRANDS;
+  list.forEach(b=>{
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "brand-btn"; btn.dataset.brand = b.id;
+    btn.innerHTML = `<span class="brand-avatar" style="background:${b.color}">${initials(b.name)}</span><span class="brand-name">${b.name}</span>`;
+    btn.addEventListener("click", ()=>selectBrand(b.id, list));
+    grid.appendChild(btn);
+  });
+}
+function selectBrand(id, list){
+  state.brand = id;
+  document.querySelectorAll(".brand-btn").forEach(el=> el.classList.toggle("selected", el.dataset.brand === id));
+  clearInvalid("field-marca");
+  const brand = list.find(b=>b.id===id);
+  const modelSel = document.getElementById("modelo");
+  modelSel.disabled = false;
+  modelSel.innerHTML = `<option value="">Elegí el modelo</option>` + brand.models.map(m=>`<option value="${m}">${m}</option>`).join("");
+}
+function buildYearOptions(){
+  const sel = document.getElementById("anioVehiculo");
+  sel.innerHTML = "";
+  const current = new Date().getFullYear();
+  for(let y = current + 1; y >= 1990; y--){
+    const opt = document.createElement("option");
+    opt.value = y; opt.textContent = y;
+    sel.appendChild(opt);
+  }
+}
+
+// ============== AUTOCOMPLETAR LOCALIDAD (lugar del hecho) ==============
+function setupLocalityAutocomplete(inputId, listId, tagId, textId, onSelect){
+  const input = document.getElementById(inputId);
+  const list = document.getElementById(listId);
+  const tag = document.getElementById(tagId);
+  const text = document.getElementById(textId);
+  let matches = [], activeIndex = -1;
+
+  function search(q){
+    const nq = normalizeText(q);
+    if(nq.length === 0) return [];
+    const isNum = /^\d+$/.test(nq);
+    return LOCALITIES.filter(item => isNum ? item.cp.startsWith(nq) : (normalizeText(item.loc).includes(nq) || normalizeText(item.prov).includes(nq))).slice(0,8);
+  }
+  function render(items){
+    matches = items; activeIndex = -1;
+    list.innerHTML = items.length === 0
+      ? `<div class="autocomplete-empty">No encontramos coincidencias.</div>`
+      : items.map((it,i)=>`<div class="autocomplete-item" data-index="${i}"><span class="ac-name">${it.loc}<span class="ac-prov"> · ${it.prov}</span></span><span class="ac-cp">CP ${it.cp}</span></div>`).join("");
+    list.classList.add("open");
+  }
+  function close(){ list.classList.remove("open"); activeIndex = -1; }
+  function select(item){
+    onSelect(item);
+    input.value = `${item.loc}, ${item.prov}`;
+    text.textContent = `CP ${item.cp} · ${item.prov}`;
+    tag.classList.add("show");
+    close();
+  }
+  input.addEventListener("input", ()=>{
+    onSelect(null); tag.classList.remove("show");
+    if(input.value.trim().length===0) close(); else render(search(input.value));
+  });
+  input.addEventListener("focus", ()=>{ if(input.value.trim().length>0) render(search(input.value)); });
+  list.addEventListener("click", (e)=>{
+    const item = e.target.closest(".autocomplete-item");
+    if(item && matches[Number(item.dataset.index)]) select(matches[Number(item.dataset.index)]);
+  });
+  document.addEventListener("click", (e)=>{ if(!e.target.closest(`#${inputId}`) && !e.target.closest(`#${listId}`)) close(); });
+}
+setupLocalityAutocomplete("localityInputLugar","localitySuggestionsLugar","localitySelectedTagLugar","localitySelectedTextLugar",
+  (item)=>{ state.localityLugar = item; clearInvalid("field-locality-lugar"); });
+
+// ============== VALIDACIONES POR PASO ==============
+function validateStep1(){
+  let ok = true;
+  if(!document.getElementById("compania").value){ markInvalid("field-compania"); ok=false; } else clearInvalid("field-compania");
+  if(document.getElementById("compania").value === "Otra" && !document.getElementById("companiaOtra").value.trim()){ markInvalid("field-compania-otra"); ok=false; } else clearInvalid("field-compania-otra");
+  if(!document.getElementById("poliza").value.trim()){ markInvalid("field-poliza"); ok=false; } else clearInvalid("field-poliza");
+  return ok;
+}
+function validateStep2(){
+  let ok = true;
+  if(!document.getElementById("fechaHecho").value){ markInvalid("field-fecha"); ok=false; } else clearInvalid("field-fecha");
+  if(!document.getElementById("horaHecho").value){ markInvalid("field-hora"); ok=false; } else clearInvalid("field-hora");
+  if(!state.localityLugar){ markInvalid("field-locality-lugar"); ok=false; } else clearInvalid("field-locality-lugar");
+  return ok;
+}
+function validateStep3(){
+  let ok = true;
+  if(!document.getElementById("conductorNombre").value.trim()){ markInvalid("field-conductor-nombre"); ok=false; } else clearInvalid("field-conductor-nombre");
+  if(!document.getElementById("conductorDoc").value.trim()){ markInvalid("field-conductor-doc"); ok=false; } else clearInvalid("field-conductor-doc");
+  const tel = document.getElementById("conductorTel").value.trim();
+  if(!validatePhone(tel)){ markInvalid("field-conductor-tel"); ok=false; } else clearInvalid("field-conductor-tel");
+  const mail = document.getElementById("conductorMail").value.trim();
+  if(!validateEmail(mail)){ markInvalid("field-conductor-mail"); ok=false; } else clearInvalid("field-conductor-mail");
+  if(state.esAsegurado === "no" && !document.getElementById("aseguradoNombre").value.trim()){ markInvalid("field-asegurado-nombre"); ok=false; } else clearInvalid("field-asegurado-nombre");
+  return ok;
+}
+function validateStep4(){
+  let ok = true;
+  if(!state.brand){ markInvalid("field-marca"); ok=false; } else clearInvalid("field-marca");
+  if(!document.getElementById("modelo").value){ markInvalid("field-modelo"); ok=false; } else clearInvalid("field-modelo");
+  if(!document.getElementById("dominio").value.trim()){ markInvalid("field-dominio"); ok=false; } else clearInvalid("field-dominio");
+  if(!state.cobertura || state.cobertura.length===0){ markInvalid("field-cobertura"); ok=false; } else clearInvalid("field-cobertura");
+  return ok;
+}
+function validateStep6(){
+  let ok = true;
+  if(!document.getElementById("relatoHecho").value.trim()){ markInvalid("field-relato"); ok=false; } else clearInvalid("field-relato");
+  return ok;
+}
+function validateStep7(){
+  let ok = true;
+  const mail = document.getElementById("contactoEmail").value.trim();
+  const tel = document.getElementById("contactoTel").value.trim();
+  if(!validateEmail(mail)){ markInvalid("field-contacto-email"); ok=false; } else clearInvalid("field-contacto-email");
+  if(!validatePhone(tel)){ markInvalid("field-contacto-tel"); ok=false; } else clearInvalid("field-contacto-tel");
+  const errEl = document.getElementById("errDeclaracion");
+  if(!document.getElementById("declaracionJurada").checked){ errEl.style.display="block"; ok=false; } else errEl.style.display="none";
+  return ok;
+}
+const STEP_VALIDATORS = {1:validateStep1, 2:validateStep2, 3:validateStep3, 4:validateStep4, 6:validateStep6, 7:validateStep7};
+
+document.querySelectorAll("[data-next]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const validator = STEP_VALIDATORS[state.step];
+    if(validator && !validator()) return;
+    goToStep(Math.min(state.step+1, totalSteps));
+  });
+});
+document.querySelectorAll("[data-back]").forEach(btn=>{
+  btn.addEventListener("click", ()=> goToStep(Math.max(state.step-1, 1)));
+});
+
+// ============== ENVÍO ==============
+function buildWaSummary(lead){
+  const lines = [
+    `Hola! Envié una denuncia de siniestro online:`,
+    `• Compañía: ${lead.compania}`,
+    `• Póliza: ${lead.poliza}${lead.nroSiniestro ? " · Siniestro N° " + lead.nroSiniestro : ""}`,
+    `• Fecha y hora: ${lead.fechaHecho} ${lead.horaHecho}`,
+    `• Lugar: ${lead.lugarTxt}`,
+    `• Conductor: ${lead.conductorNombre}`,
+    `• Vehículo: ${lead.brandName} ${lead.modelo} (${lead.anioVehiculo}) - Dominio ${lead.dominio}`,
+    `• Cobertura afectada: ${lead.cobertura.join(", ")}`,
+    ``,
+    `Les mando las fotos y la documentación:`,
+  ];
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+document.getElementById("denunciaForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  if(!validateStep7()) return;
+
+  const list = state.tipoVehiculo === "moto" ? MOTO_BRANDS : CAR_BRANDS;
+  const brandObj = list.find(b=>b.id===state.brand);
+  const lugarTxt = state.localityLugar ? `${state.localityLugar.loc}, ${state.localityLugar.prov} (CP ${state.localityLugar.cp})` : "-";
+
+  const lead = {
+    compania: document.getElementById("compania").value === "Otra" ? document.getElementById("companiaOtra").value.trim() : document.getElementById("compania").value,
+    poliza: document.getElementById("poliza").value.trim(),
+    nroSiniestro: document.getElementById("nroSiniestro").value.trim(),
+    fechaHecho: document.getElementById("fechaHecho").value,
+    horaHecho: document.getElementById("horaHecho").value,
+    clima: state.clima || "-",
+    momento: state.momento || "-",
+    lugarTxt,
+    calleHecho: document.getElementById("calleHecho").value.trim(),
+    policia: state.policia === "si" ? "Sí" : "No",
+    denunciaNro: document.getElementById("denunciaNro").value.trim(),
+    comisaria: document.getElementById("comisaria").value.trim(),
+    conductorNombre: document.getElementById("conductorNombre").value.trim(),
+    conductorDoc: document.getElementById("conductorDoc").value.trim(),
+    conductorEdad: document.getElementById("conductorEdad").value,
+    conductorTel: document.getElementById("conductorTel").value.trim(),
+    conductorMail: document.getElementById("conductorMail").value.trim(),
+    conductorGenero: state.conductorGenero || "-",
+    alcoholemia: state.alcoholemia || "-",
+    esAsegurado: state.esAsegurado === "si" ? "Sí" : "No",
+    aseguradoNombre: document.getElementById("aseguradoNombre").value.trim(),
+    aseguradoDoc: document.getElementById("aseguradoDoc").value.trim(),
+    aseguradoTel: document.getElementById("aseguradoTel").value.trim(),
+    aseguradoDomicilio: document.getElementById("aseguradoDomicilio").value.trim(),
+    tipoVehiculo: state.tipoVehiculo === "moto" ? "Moto" : "Auto",
+    brandName: brandObj ? brandObj.name : "-",
+    modelo: document.getElementById("modelo").value,
+    dominio: document.getElementById("dominio").value.trim(),
+    colorVehiculo: document.getElementById("colorVehiculo").value.trim(),
+    anioVehiculo: document.getElementById("anioVehiculo").value,
+    uso: state.uso || "-",
+    cobertura: state.cobertura || [],
+    magnitud: state.magnitud || "-",
+    detalleDanos: document.getElementById("detalleDanos").value.trim(),
+    otroVehiculo: state.otroVehiculo === "si" ? "Sí" : "No",
+    otrosVehiculos: state.otroVehiculo === "si" ? collectOtrosVehiculos() : [],
+    tipoAccidente: (state.tipoAccidente || []).join(", "),
+    ubicacionHecho: document.getElementById("ubicacionHecho").value,
+    colisionCon: document.getElementById("colisionCon").value,
+    relatoHecho: document.getElementById("relatoHecho").value.trim(),
+    danosTerceros: state.danosTerceros === "si" ? "Sí" : "No",
+    tercerosNombre: document.getElementById("tercerosNombre").value.trim(),
+    tercerosTel: document.getElementById("tercerosTel").value.trim(),
+    tercerosDomicilio: document.getElementById("tercerosDomicilio").value.trim(),
+    tercerosDetalle: document.getElementById("tercerosDetalle").value.trim(),
+    esDenunciante: state.esDenunciante === "si" ? "Sí" : "No",
+    denuncianteNombre: document.getElementById("denuncianteNombre").value.trim(),
+    denuncianteDoc: document.getElementById("denuncianteDoc").value.trim(),
+    denuncianteTel: document.getElementById("denuncianteTel").value.trim(),
+    contactoEmail: document.getElementById("contactoEmail").value.trim(),
+    contactoTel: document.getElementById("contactoTel").value.trim(),
+  };
+
+  const waLink = buildWaSummary(lead);
+  document.getElementById("successWaLink").href = waLink;
+  document.getElementById("denunciaForm").style.display = "none";
+  document.getElementById("denSuccess").classList.add("active");
+
+  sendToWeb3Forms(lead);
+
+  if(typeof gtag === "function"){
+    gtag("event", "generate_lead", { form: "denuncia_online", compania: lead.compania });
+  }
+});
+
+async function sendToWeb3Forms(lead){
+  if(!WEB3FORMS_ACCESS_KEY) return { ok:false, reason:"sin access key" };
+  try{
+    const fd = new FormData();
+    fd.append("access_key", WEB3FORMS_ACCESS_KEY);
+    fd.append("subject", `Nueva denuncia de siniestro · ${lead.compania} · Póliza ${lead.poliza}`);
+    fd.append("from_name", "Denuncia Online - Alpha Group");
+    Object.entries(lead).forEach(([key, val])=>{
+      if(Array.isArray(val)){
+        fd.append(key, JSON.stringify(val));
+      }else{
+        fd.append(key, val ?? "");
+      }
+    });
+    // Fotos y documentos: se piden por WhatsApp (Web3Forms free no acepta adjuntos).
+
+    const response = await fetch("https://api.web3forms.com/submit", { method:"POST", body: fd });
+    const data = await response.json().catch(()=>null);
+
+    if(!response.ok || !data || data.success !== true){
+      console.error("Web3Forms rechazó el envío de la denuncia:", response.status, data);
+      if(typeof gtag === "function"){
+        gtag("event", "web3forms_error", { form:"denuncia_online", status:response.status, message: data?.message || "sin detalle" });
+      }
+      return { ok:false, status:response.status, data };
+    }
+    return { ok:true, data };
+  }catch(err){
+    console.error("No se pudo enviar la denuncia por email (error de red):", err);
+    if(typeof gtag === "function"){ gtag("event","web3forms_error",{form:"denuncia_online", message:String(err)}); }
+    return { ok:false, error:err };
+  }
+}
+
+// ============== HEADER / WHATSAPP FLOTANTE ==============
+document.getElementById("headerWaLink").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+document.getElementById("waFloat").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+function trackWhatsappClick(source){ if(typeof gtag === "function"){ gtag("event","contact_whatsapp",{ origen: source }); } }
+document.getElementById("headerWaLink").addEventListener("click", ()=>trackWhatsappClick("header_denuncia"));
+document.getElementById("waFloat").addEventListener("click", ()=>trackWhatsappClick("floating_denuncia"));
+document.getElementById("successWaLink").addEventListener("click", ()=>trackWhatsappClick("post_denuncia_success"));
+
+(function(){
+  const dropdown = document.getElementById("segurosDropdown");
+  const toggle = dropdown ? dropdown.querySelector(".nav-dropdown-toggle") : null;
+  if(toggle){
+    toggle.addEventListener("click", (e)=>{ e.stopPropagation(); dropdown.classList.toggle("open"); });
+    document.addEventListener("click", ()=> dropdown.classList.remove("open"));
+  }
+  const hamburger = document.getElementById("navHamburger");
+  const mobilePanel = document.getElementById("mobileNavPanel");
+  if(hamburger && mobilePanel){
+    hamburger.addEventListener("click", (e)=>{ e.stopPropagation(); mobilePanel.classList.toggle("open"); });
+    document.addEventListener("click", (e)=>{ if(!mobilePanel.contains(e.target)) mobilePanel.classList.remove("open"); });
+  }
+})();
+
+// Inicialización
+buildYearOptions();
+updateStepUI();
+
+// Instagram
+document.querySelectorAll("#headerIgLink, #footerIgLink, #homeIgLink").forEach(a=>{
+  a.addEventListener("click", ()=>{ if(typeof gtag === "function") gtag("event","click_instagram",{ origen: a.id.replace("IgLink","") }); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VB8CSM4ZNW"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-VB8CSM4ZNW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Blog de Seguros: siniestros, auto, hogar y más | Alpha Group</title>
+<meta name="description" content="Notas para entender tu seguro: qué hacer ante un choque, qué cubre tu póliza y cómo no pagar de más. Escritas por productores matriculados de Lanús.">
+<link rel="canonical" href="https://segurosalpha.com.ar/blog.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://segurosalpha.com.ar/blog.html">
+<meta property="og:title" content="Blog de Seguros: siniestros, auto, hogar y más | Alpha Group">
+<meta property="og:description" content="Notas para entender tu seguro: qué hacer ante un choque, qué cubre tu póliza y cómo no pagar de más. Escritas por productores matriculados de Lanús.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Alpha Group Seguros">
+<meta property="og:image" content="https://segurosalpha.com.ar/img/og-alpha-seguros.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oficina de Alpha Group Consultora de Seguros en Pte. Sarmiento 1754, Lanús Este">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog de Seguros: siniestros, auto, hogar y más | Alpha Group">
+<meta name="twitter:description" content="Notas para entender tu seguro: qué hacer ante un choque, qué cubre tu póliza y cómo no pagar de más. Escritas por productores matriculados de Lanús.">
+<meta name="twitter:image" content="https://segurosalpha.com.ar/img/og-alpha-seguros.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20261020">
+<style>
+/* ===== Blog: base ===== */
+.b-crumbs{font-size:13px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:18px;}
+.b-crumbs a{color:var(--cyan-deep);text-decoration:none;font-weight:600;}
+.b-crumbs span.sep{opacity:.5;}
+.b-cat{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan-deep);}
+.b-cat i{width:6px;height:6px;border-radius:50%;background:var(--coral);display:inline-block;}
+.b-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-soft);align-items:center;}
+.b-meta span{display:inline-flex;align-items:center;gap:6px;}
+.b-meta svg{width:15px;height:15px;color:var(--cyan-deep);}
+.b-cover{display:flex;align-items:center;justify-content:center;color:#FF6B4A;background:radial-gradient(circle at 30% 20%,#2E9BD6 0,#16303F 60%,#0F232E 100%);}
+.b-cover svg{width:34%;max-width:92px;height:auto;}
+.b-cover.hogar{background:radial-gradient(circle at 30% 20%,#7EB6F6 0,#1C7FB0 45%,#16303F 100%);}
+.b-cover.auto{background:radial-gradient(circle at 70% 20%,#FF8A6E 0,#E85434 30%,#16303F 85%);color:#fff;}
+.bi-hero{padding:64px 0 44px;background-color:#F3F7FA;background-image:linear-gradient(180deg,rgba(243,247,250,0) 0%,rgba(243,247,250,.85) 70%,#F3F7FA 100%),linear-gradient(rgba(22,48,63,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(22,48,63,.05) 1px,transparent 1px);background-size:100% 100%,32px 32px,32px 32px;border-bottom:1px solid var(--line);}
+.bi-hero .wrap{max-width:820px;text-align:center;}
+.bi-hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.1;margin:14px 0 14px;color:var(--navy-deep);}
+.bi-hero p{font-size:16px;color:var(--ink-soft);line-height:1.65;margin:0 auto 26px;max-width:640px;}
+.bi-search{position:relative;max-width:520px;margin:0 auto;}
+.bi-search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-soft);}
+.bi-search input{width:100%;box-sizing:border-box;padding:15px 18px 15px 48px;border-radius:100px;border:1.5px solid var(--line);background:#fff;font-family:'Outfit',sans-serif;font-size:15px;color:var(--navy);outline:none;transition:border-color .15s ease,box-shadow .15s ease;}
+.bi-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(46,155,214,.15);}
+.bi-main{padding:34px 0 30px;}
+.bi-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:none;}
+.bi-chips::-webkit-scrollbar{display:none;}
+.bi-chip{flex:none;padding:9px 16px;border-radius:100px;border:1.5px solid var(--line);background:#fff;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer;transition:all .15s ease;}
+.bi-chip:hover{border-color:var(--cyan);}
+.bi-chip.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.post-feat{display:grid;grid-template-columns:1.05fr 1fr;background:#fff;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease;}
+.post-feat:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 22px 40px -26px rgba(15,35,46,.5);}
+.post-feat .b-cover{min-height:300px;}
+.pf-body{padding:34px 34px 30px;display:flex;flex-direction:column;gap:12px;justify-content:center;}
+.pf-badge{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--coral);padding:5px 10px;border-radius:100px;}
+.pf-body h2{font-size:clamp(22px,2.6vw,30px);line-height:1.22;margin:0;color:var(--navy-deep);}
+.pf-body p{font-size:15px;color:var(--ink-soft);line-height:1.65;margin:0;}
+.pf-go{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--coral-deep);margin-top:6px;}
+@media (max-width:820px){ .post-feat{grid-template-columns:1fr;} .post-feat .b-cover{min-height:170px;} .pf-body{padding:24px 22px;} }
+/* ===== Notas anteriores (tarjetas chicas) ===== */
+.bi-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px;}
+.post-card{display:grid;grid-template-columns:130px 1fr;background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease;}
+.post-card:hover{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 18px 32px -24px rgba(15,35,46,.5);}
+.post-card .b-cover svg{width:46px;}
+.pc-body{padding:18px 20px;display:flex;flex-direction:column;gap:8px;}
+.pc-body strong{font-size:16px;line-height:1.35;color:var(--navy-deep);}
+.pc-body p{font-size:14px;color:var(--ink-soft);line-height:1.55;margin:0;}
+@media (max-width:820px){ .bi-list{grid-template-columns:1fr;} }
+@media (max-width:480px){ .post-card{grid-template-columns:1fr;} .post-card .b-cover{height:96px;} }
+.bi-empty{display:none;text-align:center;padding:40px 20px;border:1.5px dashed var(--line);border-radius:18px;color:var(--ink-soft);font-size:15px;}
+.bi-empty a{color:var(--cyan-deep);font-weight:700;}
+.bi-next{padding:40px 0 20px;}
+.bi-next h2{font-size:clamp(20px,2.4vw,26px);color:var(--navy-deep);margin:0 0 6px;}
+.bi-next > .wrap > p{font-size:14.5px;color:var(--ink-soft);margin:0 0 22px;}
+.bi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.up-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;}
+.up-card .b-cover{height:110px;opacity:.9;}
+.up-card .b-cover svg{width:46px;}
+.up-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.up-body strong{font-size:15px;line-height:1.35;color:var(--navy-deep);}
+.up-when{margin-top:auto;font-size:12px;font-weight:700;color:var(--ink-soft);}
+@media (max-width:980px){ .bi-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:520px){ .bi-grid{grid-template-columns:1fr;} }
+.bi-ask{padding:40px 0 76px;}
+.bi-ask-card{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;}
+.bi-ask-main,.bi-ask-ig{border-radius:20px;padding:28px 30px;}
+.bi-ask-main{background:linear-gradient(120deg,var(--navy-deep),var(--navy));color:#fff;}
+.bi-ask-main h2{color:#fff;font-size:clamp(20px,2.4vw,26px);margin:0 0 8px;}
+.bi-ask-main p{margin:0 0 18px;opacity:.85;line-height:1.6;font-size:15px;}
+.bi-ask-ig{background:#fff;border:1.5px solid var(--line);}
+.bi-ask-ig h3{margin:0 0 6px;font-size:18px;color:var(--navy-deep);}
+.bi-ask-ig p{margin:0 0 16px;color:var(--ink-soft);font-size:14.5px;line-height:1.6;}
+.btn-wa,.btn-ig{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:100px;font-weight:700;font-size:14.5px;text-decoration:none;}
+.btn-wa{background:#25D366;color:#fff;} .btn-wa svg,.btn-ig svg{width:18px;height:18px;}
+.btn-ig{background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;}
+@media (max-width:820px){ .bi-ask-card{grid-template-columns:1fr;} }
+</style>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Blog",
+"name": "Blog de Alpha Group Seguros",
+"url": "https://segurosalpha.com.ar/blog.html",
+"description": "Notas para entender tu seguro: siniestros, auto, hogar, vida y empresas, explicadas por productores matriculados de Lanús.",
+"publisher": {
+"@id": "https://segurosalpha.com.ar/#negocio"
+},
+"inLanguage": "es-AR",
+"blogPost": [
+{
+"@type": "BlogPosting",
+"headline": "Seguro de incendio: qué cubre, cuánto cuesta y por qué te lo piden para alquilar",
+"url": "https://segurosalpha.com.ar/blog-seguro-de-incendio-que-cubre.html",
+"datePublished": "2026-11-16"
+},
+{
+"@type": "BlogPosting",
+"headline": "¿Qué cubre un seguro integral de comercio? Coberturas, exclusiones y ejemplos",
+"url": "https://segurosalpha.com.ar/blog-que-cubre-seguro-integral-comercio.html",
+"datePublished": "2026-11-12"
+},
+{
+"@type": "BlogPosting",
+"headline": "El Niño 2026-27: cómo proteger tu auto y tu casa del granizo, las inundaciones y los temporales",
+"url": "https://segurosalpha.com.ar/blog-el-nino-granizo-inundacion.html",
+"datePublished": "2026-11-04"
+},
+{
+"@type": "BlogPosting",
+"headline": "Seguro de moto en 2026: cuánto sale, qué cubre cada plan y cuál te conviene",
+"url": "https://segurosalpha.com.ar/blog-seguro-de-moto-precio.html",
+"datePublished": "2026-10-27"
+},
+{
+"@type": "BlogPosting",
+"headline": "¿Tu seguro cubre granizo? Qué revisar antes de la temporada de tormentas",
+"url": "https://segurosalpha.com.ar/blog-seguro-granizo.html",
+"datePublished": "2026-10-20"
+},
+{
+"@type": "BlogPosting",
+"headline": "Auto 0km prendado o de plan de ahorro: el seguro lo elegís vos",
+"url": "https://segurosalpha.com.ar/blog-auto-prendado-elegir-seguro.html",
+"datePublished": "2026-10-05"
+},
+{
+"@type": "BlogPosting",
+"headline": "Terceros completo o todo riesgo: cuál conviene según tu auto",
+"url": "https://segurosalpha.com.ar/blog-terceros-completo-o-todo-riesgo.html",
+"datePublished": "2026-09-28"
+},
+{
+"@type": "BlogPosting",
+"headline": "Tuviste un choque: qué hacer en los primeros 30 minutos y en los 3 días siguientes",
+"url": "https://segurosalpha.com.ar/blog-que-hacer-en-un-choque.html",
+"datePublished": "2026-09-24"
+}
+]
+}
+</script>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Inicio",
+"item": "https://segurosalpha.com.ar/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog",
+"item": "https://segurosalpha.com.ar/blog.html"
+}
+]
+}
+</script>
+<link rel="stylesheet" href="alph/alph.css?v=20261029b">
+</head>
+<body>
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4a5.2 5.2 0 0 0 3.2.7c.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+<header class="hdr" id="siteHeader">
+  <div class="hdr-bar">
+    <a class="hdr-logo" href="index.html" aria-label="Alpha Group, inicio"><img src="img/alpha-group-logo-h.webp" alt="Alpha Group" width="447" height="167"></a>
+
+    <nav class="hdr-nav" aria-label="Menú principal">
+      <div class="hdr-drop" id="segurosDropdown">
+        <button type="button" class="hdr-link hdr-drop-btn nav-dropdown-toggle" aria-expanded="false" aria-controls="megaSeguros">
+          Seguros
+          <svg class="hdr-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="mega" id="megaSeguros">
+          <div class="mega-grid">
+            <div class="mega-col">
+              <div class="mega-title">Para vos y tu familia</div>
+              <a class="mega-item" href="seguro-auto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7M5.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Auto</span><span class="mega-desc">Terceros completo o todo riesgo</span></span></a>
+              <a class="mega-item" href="seguro-moto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Moto</span><span class="mega-desc">Cotizá online o con un asesor</span></span></a>
+              <a class="mega-item" href="seguro-hogar.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Hogar</span><span class="mega-desc">Incendio, robo y daños</span></span></a>
+              <a class="mega-item" href="seguro-incendio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.4-.4 1.7-1.4 2.9-2.6 3.4.3-3.3-1-6.4-3.7-8.2.2 3.2-1.6 5.3-3.1 7.1C4.7 11.6 5 13.6 5 15.2 5 19.3 8 22 12 22z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Incendio</span><span class="mega-desc">Casas, deptos y comercios</span></span></a>
+              <a class="mega-item" href="seguro-vida.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Vida</span><span class="mega-desc">El futuro de tu familia</span></span></a>
+              <a class="mega-item" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span><span class="mega-txt"><span class="mega-name">Accidentes Personales</span><span class="mega-desc">Cobertura para vos y tu actividad</span></span></a>
+              <a class="mega-item" href="asistencia-al-viajero.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mega-txt"><span class="mega-name">Asistencia al Viajero</span><span class="mega-desc">PAX y Universal Assistance</span></span></a>
+            </div>
+            <div class="mega-col">
+              <div class="mega-title">Para tu empresa</div>
+              <a class="mega-item is-biz" href="seguros-comerciales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M9 20v-6h6v6"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros para tu PYME</span><span class="mega-desc">Comercios, oficinas y empresas</span></span></a>
+              <a class="mega-item is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="mega-txt"><span class="mega-name">Integral de Comercio</span><span class="mega-desc">Incendio, robo y RC para tu local</span></span></a>
+              <a class="mega-item is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros Industriales</span><span class="mega-desc">Todo riesgo operativo, RC y técnico</span></span></a>
+              <a class="mega-item is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span><span class="mega-txt"><span class="mega-name">Cauciones y garantías</span><span class="mega-desc">Garantía de alquiler y cauciones</span></span></a>
+              <a class="mega-item is-biz" href="seguros-por-rubro.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros por rubro</span><span class="mega-desc">Constructoras, industrias, gastronomía y más</span></span></a>
+              <a class="mega-item is-biz" href="diagnostico-seguros-empresa.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg></span><span class="mega-txt"><span class="mega-name">Diagnóstico de riesgos</span><span class="mega-desc">¿Tu empresa está bien asegurada? Gratis</span></span></a>
+              <a class="mega-item is-biz" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span><span class="mega-txt"><span class="mega-name">Apps de transporte</span><span class="mega-desc">Para conductores de aplicaciones</span></span></a>
+            </div>
+            <div class="mega-promo">
+              <span class="mega-promo-tag">Cotizador online</span>
+              <div class="mega-promo-title">Cotizá tu auto o moto en minutos</div>
+              <p class="mega-promo-text">Comparamos entre 13 aseguradoras y te mandamos las opciones a tu WhatsApp.</p>
+              <a class="mega-promo-btn" href="index.html#cotizador">Empezar a cotizar
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span class="mega-hours"><span class="hdr-status" data-open-status hidden></span>Atención de lunes a viernes de 10 a 18 h</span>
+            <a href="denuncia-online.html">¿Tuviste un siniestro? Hacé tu denuncia online
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a class="hdr-link" href="asistencia-remolque.html">Asistencia y Remolque</a>
+      <a class="hdr-link" href="denuncia-online.html">Denuncia Online</a>
+      <a class="hdr-link" href="blog.html">Blog</a>
+      <a class="hdr-link" href="conocenos.html">Conocenos</a>
+      <a class="hdr-link" href="contacto.html">Contacto</a>
+    </nav>
+
+    <div class="hdr-actions">
+      <a class="hdr-ig" id="headerIgLink" href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener" aria-label="Seguinos en Instagram" title="Seguinos en Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="hdr-wa" id="headerWaLink" href="https://wa.me/5491170615630" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4a5.2 5.2 0 0 0 3.2.7c.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a class="hdr-cta" href="index.html#cotizador">Cotizar ahora
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button type="button" class="hdr-burger" id="navHamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel">
+        <svg class="hdr-burger-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <svg class="hdr-burger-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="hdr-mpanel" id="mobileNavPanel">
+    <div class="hdr-mscroll">
+      <div class="hdr-mtitle">Seguros</div>
+      <div class="hdr-mgrid">
+        <a class="hdr-mcard" href="seguro-auto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7M5.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg></span>Auto</a>
+        <a class="hdr-mcard" href="seguro-moto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span>Moto</a>
+        <a class="hdr-mcard" href="seguro-hogar.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span>Hogar</a>
+        <a class="hdr-mcard" href="seguro-incendio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.4-.4 1.7-1.4 2.9-2.6 3.4.3-3.3-1-6.4-3.7-8.2.2 3.2-1.6 5.3-3.1 7.1C4.7 11.6 5 13.6 5 15.2 5 19.3 8 22 12 22z"/></svg></span>Incendio</a>
+        <a class="hdr-mcard" href="seguro-vida.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Vida</a>
+        <a class="hdr-mcard" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span>Accidentes</a>
+        <a class="hdr-mcard" href="asistencia-al-viajero.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>Viajero</a>
+        <a class="hdr-mcard is-biz" href="seguros-comerciales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M9 20v-6h6v6"/></svg></span>PYME</a>
+        <a class="hdr-mcard is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span>Comercio</a>
+        <a class="hdr-mcard is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span>Industriales</a>
+        <a class="hdr-mcard is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span>Caución</a>
+        <a class="hdr-mcard is-biz" href="seguros-por-rubro.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span>Por rubro</a>
+        <a class="hdr-mcard is-biz" href="diagnostico-seguros-empresa.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg></span>Diagnóstico</a>
+        <a class="hdr-mcard is-biz" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span>Apps</a>
+      </div>
+      <nav class="hdr-mlinks" aria-label="Menú">
+        <a href="asistencia-remolque.html">Asistencia y Remolque</a>
+        <a href="denuncia-online.html">Denuncia Online</a>
+        <a href="blog.html">Blog</a>
+        <a href="conocenos.html">Conocenos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener">Instagram @segurosalpha_</a>
+      </nav>
+    </div>
+    <div class="hdr-mfoot">
+      <a class="hdr-mwa" href="https://wa.me/5491170615630" target="_blank" rel="noopener" data-wa-track="mobile_menu">WhatsApp</a>
+      <a class="hdr-mcta" href="index.html#cotizador">Cotizar ahora</a>
+    </div>
+  </div>
+</header>
+<script>
+/* Encabezado: estado del menú, página activa y horario (Alpha Group) */
+(function(){
+  var hdr = document.getElementById("siteHeader");
+  if(!hdr) return;
+  var drop = document.getElementById("segurosDropdown");
+  var dropBtn = drop ? drop.querySelector(".hdr-drop-btn") : null;
+  var panel = document.getElementById("mobileNavPanel");
+  var burger = document.getElementById("navHamburger");
+  function sync(){
+    if(dropBtn) dropBtn.setAttribute("aria-expanded", drop.classList.contains("open") ? "true" : "false");
+    if(burger && panel){
+      var o = panel.classList.contains("open");
+      burger.setAttribute("aria-expanded", o ? "true" : "false");
+      burger.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú");
+      document.documentElement.classList.toggle("hdr-lock", o);
+    }
+  }
+  if(window.MutationObserver){
+    var mo = new MutationObserver(sync);
+    if(drop) mo.observe(drop, {attributes:true, attributeFilter:["class"]});
+    if(panel) mo.observe(panel, {attributes:true, attributeFilter:["class"]});
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(drop) drop.classList.remove("open");
+      if(panel) panel.classList.remove("open");
+    }
+  });
+  var onScroll = function(){ hdr.classList.toggle("is-stuck", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  hdr.querySelectorAll("a[href]").forEach(function(a){
+    if((a.getAttribute("href") || "").toLowerCase() === here){ a.classList.add("is-current"); a.setAttribute("aria-current","page"); }
+  });
+  if(drop && drop.querySelector(".mega-item.is-current")) drop.classList.add("has-current");
+  hdr.querySelectorAll("[data-wa-track]").forEach(function(a){
+    a.addEventListener("click", function(){ if(typeof gtag === "function") gtag("event","contact_whatsapp",{origen:a.getAttribute("data-wa-track")}); });
+  });
+  try{
+    var p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+    var g = function(t){ for(var i=0;i<p.length;i++){ if(p[i].type===t) return p[i].value; } return ""; };
+    var d = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+    var m = (Number(g("hour")) % 24) * 60 + Number(g("minute"));
+    var open = d >= 1 && d <= 5 && m >= 600 && m < 1080;
+    hdr.querySelectorAll("[data-open-status]").forEach(function(el){
+      el.textContent = open ? "Abierto ahora" : "Cerrado ahora";
+      el.classList.add(open ? "is-open" : "is-closed");
+      el.hidden = false;
+    });
+  }catch(e){}
+})();
+</script>
+<section class="bi-hero">
+<div class="wrap">
+<span class="eyebrow"><span class="dot"></span>Blog Alpha Group</span>
+<h1>Seguros, explicados simple</h1>
+<p>Qué hacer ante un siniestro, qué cubre de verdad tu póliza y cómo no pagar de más. Notas escritas por productores matriculados, sin letra chica.</p>
+<label class="bi-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input type="search" id="blogSearch" placeholder="Buscá tu duda: choque, granizo, franquicia…" aria-label="Buscar en el blog">
+</label>
+</div>
+</section>
+<section class="bi-main">
+<div class="wrap">
+<div class="bi-chips" role="tablist" aria-label="Filtrar por tema">
+<button type="button" class="bi-chip active" data-cat="todos">Todas</button>
+<button type="button" class="bi-chip" data-cat="siniestros">Siniestros</button>
+<button type="button" class="bi-chip" data-cat="auto">Auto</button>
+<button type="button" class="bi-chip" data-cat="hogar">Hogar</button>
+<button type="button" class="bi-chip" data-cat="personas">Vida y personas</button>
+<button type="button" class="bi-chip" data-cat="empresas">Empresas</button>
+</div>
+<a class="post-feat post-item" href="blog-seguro-de-incendio-que-cubre.html" data-cat="hogar" data-text="seguro de incendio: qué cubre, cuánto cuesta y por qué te lo piden para alquilar incendio explosión rayo humo bomberos impacto de vehículos huracán vendaval tornado granizo remoción de escombros gastos extraordinarios responsabilidad civil linderos vecinos reposición a nuevo precio cuánto sale metros cuadrados alquiler inquilino inmobiliaria contrato obligatorio propietario hipotecario suma asegurada primer riesgo absoluto prorrata comercio local mercadería matafuegos casa departamento lanús zona sur empresas">
+<span class="b-cover auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.4-.4 1.7-1.4 2.9-2.6 3.4.3-3.3-1-6.4-3.7-8.2.2 3.2-1.6 5.3-3.1 7.1C4.7 11.6 5 13.6 5 15.2 5 19.3 8 22 12 22z"/></svg></span>
+<span class="pf-body">
+<span class="pf-badge">Nota nueva</span>
+<span class="b-cat"><i></i>Hogar y comercio</span>
+<h2>Seguro de incendio: qué cubre, cuánto cuesta y por qué te lo piden para alquilar</h2>
+<p>Todo lo que cubre (que es mucho más que el fuego), lo que no cubre, cuánto sale según los metros de tu casa y qué revisar si te lo pide la inmobiliaria o si tenés un local.</p>
+<span class="b-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Federico Manigrasso</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>16 de noviembre de 2026</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 min de lectura</span></span>
+<span class="pf-go">Leer nota →</span>
+</span>
+</a>
+<div class="bi-list">
+<a class="post-card post-item" href="blog-que-cubre-seguro-integral-comercio.html" data-cat="empresas" data-text="¿qué cubre un seguro integral de comercio? coberturas, exclusiones y ejemplos incendio robo responsabilidad civil cristales vidriera daños por agua equipos electrónicos falta de frío valores en caja coberturas sin cargo asistencia 24 horas hurto exclusiones precio rubro kiosco almacén restaurante peluquería consultorio oficina pyme comercio local alquilado lanús zona sur">
+<span class="b-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span>
+<span class="pc-body">
+<span class="b-cat"><i></i>Comercio</span>
+<strong>¿Qué cubre un seguro integral de comercio? Coberturas, exclusiones y ejemplos</strong>
+<p>Cobertura por cobertura: qué incluye, qué viene sin costo, qué no cubre, cómo se arma según tu rubro y de qué depende el precio.</p>
+<span class="b-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>12 de noviembre de 2026</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 min</span></span>
+</span>
+</a>
+<a class="post-card post-item" href="blog-el-nino-granizo-inundacion.html" data-cat="hogar" data-text="el niño 2026-27: cómo proteger tu auto y tu casa del granizo, las inundaciones y los temporales qué zonas afecta, hasta cuándo dura, cuidados y qué coberturas de auto y hogar te protegen. el niño super niño lluvias tormentas granizo inundación anegamiento temporal huracán vendaval ciclón tornado incendio cristales hogar auto terceros completo todo riesgo smn noaa amba zona sur lanús litoral">
+<span class="b-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.4 1.6A3.5 3.5 0 0 1 17.5 14"/><path d="M8 17l-1 2M12 17l-1 2M16 17l-1 2"/><path d="M3 22c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg></span>
+<span class="pc-body">
+<span class="b-cat"><i></i>Auto y hogar</span>
+<strong>El Niño 2026-27: cómo proteger tu auto y tu casa del granizo, las inundaciones y los temporales</strong>
+<p>Qué zonas están más expuestas, hasta cuándo puede durar y qué coberturas de auto y de hogar te protegen esta temporada.</p>
+<span class="b-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>4 de noviembre de 2026</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 min</span></span>
+</span>
+</a>
+<a class="post-card post-item" href="blog-seguro-de-moto-precio.html" data-cat="auto" data-text="seguro de moto en 2026: cuánto sale, qué cubre cada plan y cuál te conviene precios reales de seis motos de zona sur, de una 110 a una 1000, qué cubre cada plan y cuándo conviene asegurar contra robo. moto motos 110 125 150 250 precio cuanto sale responsabilidad civil robo total incendio destrucción total delivery aplicaciones acompañante patente atm san patricio rivadavia sancor">
+<span class="b-cover auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span>
+<span class="pc-body">
+<span class="b-cat"><i></i>Moto</span>
+<strong>Seguro de moto en 2026: cuánto sale, qué cubre cada plan y cuál te conviene</strong>
+<p>Precios reales de seis motos de zona sur, de una 110 a una 1000, qué cubre cada plan y la cuenta que conviene hacer antes de pagar el robo.</p>
+<span class="b-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>27 de octubre de 2026</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 min</span></span>
+</span>
+</a>
+<a class="post-card post-item" href="blog-seguro-granizo.html" data-cat="auto" data-text="¿tu seguro cubre granizo? qué revisar antes de la temporada de tormentas desde qué plan cubre granizo cada compañía, cuánto sale arreglar el auto, el granizo de la temporada pasada en el amba y qué hacer si te cae. granizo tormenta terceros completo con granizo todo riesgo rivadavia allianz federación patronal nación san cristóbal mercantil andina sacabollos taller sin franquicia hogar techo cristales denuncia">
+<span class="b-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.4 1.6A3.5 3.5 0 0 1 17.5 15"/><circle cx="8" cy="19" r=".8"/><circle cx="12" cy="21" r=".8"/><circle cx="16" cy="19" r=".8"/></svg></span>
+<span class="pc-body">
+<span class="b-cat"><i></i>Auto y hogar</span>
+<strong>¿Tu seguro cubre granizo? Qué revisar antes de la temporada de tormentas</strong>
+<p>Desde qué plan cubre granizo cada compañía, cuánto sale arreglar el auto y qué hacer si te cae.</p>
+<span class="b-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>20 de octubre de 2026</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 min</span></span>
+</span>
+</a>
+<a class="post-card post-item" href="blog-auto-prendado-elegir-seguro.html" data-cat="auto" data-text="auto 0km prendado o de plan de ahorro: el seguro lo elegís vos qué dice la norma de la ssn, cómo elegir productor y compañía si tu auto está financiado y qué revisar en tu póliza. auto prendado credito prendario plan de ahorro concesionaria 0km financiera">
+<span class="b-cover auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3"/><path d="M16 7l3 3"/><path d="M14 9l2 2"/></svg></span>
+<span class="pc-body">
+<span class="b-cat"><i></i>Auto</span>
+<strong>Auto 0km prendado o de plan de ahorro: el seguro lo elegís vos</strong>
+<p>Qué dice la norma de la SSN, cómo elegir productor y compañía aunque el auto esté financiado y qué revisar en tu póliza.</p>
+<span class="b-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>5 de octubre de 2026</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min</span></span>
+</span>
+</a>
+<a class="post-card post-item" href="blog-terceros-completo-o-todo-riesgo.html" data-cat="auto" data-text="terceros completo o todo riesgo: cuál conviene según tu auto qué cubre cada uno, qué es la franquicia, qué pasa si tu auto duerme en la calle y cuándo conviene cada seguro según la antigüedad. auto franquicia daño parcial cochera">
+<span class="b-cover auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l1.6-4.6A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.4L19 13"/><rect x="3" y="13" width="18" height="5" rx="1.5"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg></span>
+<span class="pc-body">
+<span class="b-cat"><i></i>Auto</span>
+<strong>Terceros completo o todo riesgo: cuál conviene según tu auto</strong>
+<p>Qué cubre cada uno, qué es la franquicia y cuándo conviene cada seguro según la antigüedad.</p>
+<span class="b-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>28 de septiembre de 2026</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min</span></span>
+</span>
+</a>
+<a class="post-card post-item" href="blog-que-hacer-en-un-choque.html" data-cat="siniestros" data-text="tuviste un choque: qué hacer en los primeros 30 minutos y en los 3 días siguientes los pasos en el lugar del hecho, los datos que tenés que pedirle al otro conductor y el plazo que, si se te pasa, te puede dejar sin cobertura. siniestros">
+<span class="b-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><path d="M12 2v3M5.5 4.5l1.6 1.6M18.5 4.5l-1.6 1.6"/></svg></span>
+<span class="pc-body">
+<span class="b-cat"><i></i>Siniestros</span>
+<strong>Tuviste un choque: qué hacer en los primeros 30 minutos y en los 3 días siguientes</strong>
+<p>Los pasos en el lugar del hecho, los datos que tenés que pedir y el plazo que te puede dejar sin cobertura.</p>
+<span class="b-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>24 de septiembre de 2026</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min</span></span>
+</span>
+</a>
+</div>
+<div class="bi-empty" id="blogEmpty">Todavía no hay notas sobre ese tema. <a href="#" id="emptyWa">Mandanos tu pregunta</a> y la respondemos en una nota.</div>
+</div>
+</section>
+<section class="bi-next">
+<div class="wrap">
+<h2>Próximas notas</h2>
+<p>Publicamos una nota nueva por semana. Estas son las que vienen.</p>
+<div class="bi-grid">
+<div class="up-card">
+<span class="b-cover "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><path d="M12 2v3M5.5 4.5l1.6 1.6M18.5 4.5l-1.6 1.6"/></svg></span>
+<div class="up-body"><span class="b-cat"><i></i>Siniestros</span><strong>5 motivos por los que el seguro rechaza un siniestro (y cómo evitarlos)</strong><span class="up-when">Próximamente · Noviembre</span></div>
+</div>
+<div class="up-card">
+<span class="b-cover hogar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+<div class="up-body"><span class="b-cat"><i></i>Hogar</span><strong>Qué no cubre tu seguro de hogar (y casi nadie lo sabe)</strong><span class="up-when">Próximamente · Noviembre</span></div>
+</div>
+<div class="up-card">
+<span class="b-cover auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l1.6-4.6A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.4L19 13"/><rect x="3" y="13" width="18" height="5" rx="1.5"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg></span>
+<div class="up-body"><span class="b-cat"><i></i>Auto</span><strong>Circular sin seguro: multa, retención y qué pasa si chocás</strong><span class="up-when">Próximamente · Noviembre</span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="bi-ask">
+<div class="wrap">
+<div class="bi-ask-card">
+<div class="bi-ask-main">
+<h2>¿Tenés una duda con tu seguro?</h2>
+<p>Escribinos y te respondemos. Si es una pregunta que se repite, la convertimos en una nota para todos.</p>
+<a class="btn-wa" id="askWaLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4a5.2 5.2 0 0 0 3.2.7c.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Preguntar por WhatsApp</a>
+</div>
+<div class="bi-ask-ig">
+<h3>Cada nota, también en Instagram</h3>
+<p>Resúmenes en carrusel y videos cortos para guardar y compartir.</p>
+<a class="btn-ig" id="blogIgLink" href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>@segurosalpha_</a>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<img src="img/alpha-group-logo.webp" alt="Alpha Group">
+<a class="footer-ig" id="footerIgLink" href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-left:14px;padding:8px 14px;border-radius:100px;background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Seguinos en Instagram</a>
+</div>
+<div class="footer-meta">
+Seguros Alpha · Pte. Sarmiento 1754, Lanús Este, Buenos Aires · <strong>Matrícula de Productor de Seguros N.º 84145</strong><br>
+<a href="tel:+5491170615630">+54 9 11 7061-5630</a> ·
+<a href="https://www.instagram.com/segurosalpha_" target="_blank" rel="noopener">@segurosalpha_</a> ·
+<a href="https://segurosalpha.com.ar" target="_blank" rel="noopener">segurosalpha.com.ar</a> ·
+<a href="mailto:federico.alphaseguros@gmail.com">federico.alphaseguros@gmail.com</a>
+</div>
+</div>
+<div class="wrap">
+<div class="footer-map">
+<iframe
+src="https://www.google.com/maps?q=Alpha+Consultora+de+Seguros+%26+Servicios,+Lan%C3%BAs&output=embed"
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade"
+title="Ubicación de la oficina de Alpha Group en Lanús Este">
+</iframe>
+<a class="footer-map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x95bccd8105bf2873:0xf9c38009fc0d21af" target="_blank" rel="noopener">Ver cómo llegar en Google Maps →</a>
+</div>
+</div>
+</footer>
+<script>
+const WHATSAPP_NUMBER = "5491170615630";
+document.getElementById("headerWaLink").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+document.getElementById("waFloat").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+const askUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola! Tengo una duda sobre mi seguro:")}`;
+document.getElementById("askWaLink").href = askUrl;
+document.getElementById("emptyWa").href = askUrl;
+document.getElementById("emptyWa").target = "_blank";
+function trackWhatsappClick(source){ if(typeof gtag === "function"){ gtag("event", "contact_whatsapp", { origen: source }); } }
+document.getElementById("headerWaLink").addEventListener("click", ()=>trackWhatsappClick("header_blog"));
+document.getElementById("waFloat").addEventListener("click", ()=>trackWhatsappClick("floating_blog"));
+document.getElementById("askWaLink").addEventListener("click", ()=>trackWhatsappClick("pregunta_blog"));
+// Filtro por tema y búsqueda
+(function(){
+const items = [...document.querySelectorAll(".post-item")];
+const chips = [...document.querySelectorAll(".bi-chip")];
+const input = document.getElementById("blogSearch");
+const empty = document.getElementById("blogEmpty");
+let cat = "todos";
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function apply(){
+const q = norm(input.value.trim());
+let shown = 0;
+items.forEach(el=>{
+const ok = (cat==="todos" || el.dataset.cat===cat) && (!q || norm(el.dataset.text).includes(q));
+el.style.display = ok ? "" : "none"; if(ok) shown++;
+});
+empty.style.display = shown ? "none" : "block";
+}
+chips.forEach(c=>c.addEventListener("click", ()=>{
+chips.forEach(x=>x.classList.remove("active")); c.classList.add("active"); cat = c.dataset.cat; apply();
+if(typeof gtag === "function") gtag("event","blog_filtro",{ categoria: cat });
+}));
+let t; input.addEventListener("input", ()=>{ clearTimeout(t); t=setTimeout(()=>{ apply(); if(input.value.trim().length>2 && typeof gtag==="function") gtag("event","search",{ search_term: input.value.trim(), origen:"blog" }); }, 350); });
+})();
+(function(){
+const dropdown = document.getElementById("segurosDropdown");
+const toggle = dropdown ? dropdown.querySelector(".nav-dropdown-toggle") : null;
+if(toggle){
+toggle.addEventListener("click", (e)=>{ e.stopPropagation(); dropdown.classList.toggle("open"); });
+document.addEventListener("click", ()=> dropdown.classList.remove("open"));
+}
+const hamburger = document.getElementById("navHamburger");
+const mobilePanel = document.getElementById("mobileNavPanel");
+if(hamburger && mobilePanel){
+hamburger.addEventListener("click", (e)=>{ e.stopPropagation(); mobilePanel.classList.toggle("open"); });
+document.addEventListener("click", (e)=>{ if(!mobilePanel.contains(e.target)) mobilePanel.classList.remove("open"); });
+}
+})();
+document.querySelectorAll("#headerIgLink, #footerIgLink, #blogIgLink").forEach(a=>{
+a.addEventListener("click", ()=>{ if(typeof gtag === "function") gtag("event","click_instagram",{ origen: a.id.replace("IgLink","") }); });
+});
+</script>
+<script src="alph/alph.js?v=20261029" defer></script>
+</body>
+</html>

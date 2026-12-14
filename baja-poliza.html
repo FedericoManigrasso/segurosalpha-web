@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VB8CSM4ZNW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VB8CSM4ZNW');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Alpha Group | Solicitud de baja de póliza</title>
+<meta name="description" content="Solicitá la baja de tu póliza online. Completá el formulario y recibimos tu pedido con constancia por correo electrónico.">
+<link rel="canonical" href="https://segurosalpha.com.ar/baja-poliza.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20261020">
+<style>
+  /* ---------- Baja de póliza ---------- */
+  .baja-hero{padding:56px 0 8px;text-align:center;}
+  .baja-hero .wrap{max-width:720px;}
+  .baja-hero h1{font-size:clamp(28px,4vw,42px);color:var(--navy-deep);margin:14px 0 14px;line-height:1.15;}
+  .baja-hero p.lead{font-size:16px;color:var(--ink-soft);line-height:1.6;max-width:600px;margin:0 auto;}
+
+  .baja-section{padding:36px 0 90px;}
+  .baja-shell{
+    max-width:720px;margin:0 auto;
+    background:#fff;border:1.5px solid var(--line);border-radius:22px;
+    padding:32px 34px;box-shadow:0 12px 40px rgba(22,48,63,.06);
+  }
+  @media (max-width:640px){ .baja-shell{padding:24px 18px;border-radius:16px;} }
+
+  .baja-shell-title{font-family:"Outfit",sans-serif;font-weight:700;font-size:19px;color:var(--navy-deep);margin:0 0 4px;}
+  .baja-shell-sub{font-size:13.5px;color:var(--ink-soft);margin:0 0 24px;}
+  .req{color:#D64545;}
+
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--navy-deep);margin-bottom:7px;}
+  .field input, .field select, .field textarea{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
+    font-family:"Outfit",sans-serif;font-size:14.5px;color:var(--navy-deep);background:#fff;
+    transition:border-color .15s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none;border-color:var(--cyan);}
+  .field textarea{resize:vertical;min-height:110px;}
+  .field .hint{display:block;font-size:12px;color:var(--ink-soft);margin-top:6px;}
+  .field .err{display:none;font-size:12.5px;color:#D64545;margin-top:6px;}
+  .field.invalid .err{display:block;}
+  .field.invalid input, .field.invalid select, .field.invalid textarea{border-color:#D64545;}
+  #patente{text-transform:uppercase;letter-spacing:.06em;}
+
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:560px){ .field-row{grid-template-columns:1fr;} }
+
+  .baja-note{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#F7FAFC;border:1.5px solid var(--line);border-radius:14px;
+    padding:14px 16px;font-size:12.5px;color:var(--ink-soft);line-height:1.55;margin:6px 0 4px;
+  }
+  .baja-note svg{flex:none;width:18px;height:18px;color:var(--cyan-deep);margin-top:1px;}
+
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
+  .btn{
+    padding:14px 26px;border-radius:100px;font-size:15px;font-weight:600;
+    border:none;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--coral),var(--coral-deep));color:#fff;}
+  .btn-primary[disabled]{opacity:.65;cursor:wait;}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy);}
+  .submit-row{margin-top:24px;}
+  .submit-row .btn-primary{width:100%;}
+
+  .form-error{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:#FDECEC;color:#A12D2D;font-size:13.5px;line-height:1.55;}
+  .form-error.show{display:block;}
+  .form-error a{color:#A12D2D;font-weight:700;}
+
+  /* ---------- Constancia ---------- */
+  .baja-ok{display:none;}
+  .baja-ok.active{display:block;animation:bajaIn .3s ease;}
+  @keyframes bajaIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .ok-head{text-align:center;margin-bottom:22px;}
+  .ok-check{width:60px;height:60px;border-radius:50%;background:#E7F7EE;color:#1E8A4C;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+  .ok-head h3{font-size:20px;color:var(--navy-deep);margin:0 0 8px;}
+  .ok-head p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;max-width:480px;margin:0 auto;}
+
+  .constancia{border:1.5px solid var(--line);border-radius:16px;padding:22px 22px 18px;background:#FBFDFE;}
+  .const-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1.5px solid var(--line);padding-bottom:14px;margin-bottom:14px;}
+  .const-top img{height:38px;width:auto;}
+  .const-num{text-align:right;font-size:12px;color:var(--ink-soft);}
+  .const-num strong{display:block;font-family:"Outfit",monospace;font-size:15px;color:var(--navy-deep);letter-spacing:.03em;}
+  .const-title{font-size:14px;font-weight:700;color:var(--navy-deep);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px;}
+  .const-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .const-table th{text-align:left;font-weight:600;color:var(--ink-soft);padding:7px 10px 7px 0;width:38%;vertical-align:top;}
+  .const-table td{color:var(--navy-deep);padding:7px 0;font-weight:600;word-break:break-word;}
+  .const-table tr+tr th, .const-table tr+tr td{border-top:1px dashed var(--line);}
+  .const-legal{font-size:11.5px;color:var(--ink-soft);line-height:1.55;margin:14px 0 0;}
+  .ok-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px;}
+  @media (max-width:560px){
+    .constancia{padding:18px 16px 14px;}
+    .const-top img{height:30px;}
+    .const-num strong{font-size:13px;white-space:nowrap;}
+    .const-table th{width:42%;}
+    .ok-actions{flex-direction:column;align-items:stretch;}
+    .ok-actions .btn{width:100%;}
+  }
+
+  @media print{
+    body *{visibility:hidden;}
+    .constancia, .constancia *{visibility:visible;}
+    .constancia{position:absolute;left:0;top:0;width:100%;border:none;background:#fff;}
+    .wa-float{display:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4a5.2 5.2 0 0 0 3.2.7c.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<header class="hdr" id="siteHeader">
+  <div class="hdr-bar">
+    <a class="hdr-logo" href="index.html" aria-label="Alpha Group, inicio"><img src="img/alpha-group-logo-h.webp" alt="Alpha Group" width="447" height="167"></a>
+
+    <nav class="hdr-nav" aria-label="Menú principal">
+      <div class="hdr-drop" id="segurosDropdown">
+        <button type="button" class="hdr-link hdr-drop-btn nav-dropdown-toggle" aria-expanded="false" aria-controls="megaSeguros">
+          Seguros
+          <svg class="hdr-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="mega" id="megaSeguros">
+          <div class="mega-grid">
+            <div class="mega-col">
+              <div class="mega-title">Para vos y tu familia</div>
+              <a class="mega-item" href="seguro-auto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7M5.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Auto</span><span class="mega-desc">Terceros completo o todo riesgo</span></span></a>
+              <a class="mega-item" href="seguro-moto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Moto</span><span class="mega-desc">Cotizá online o con un asesor</span></span></a>
+              <a class="mega-item" href="seguro-hogar.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Hogar</span><span class="mega-desc">Incendio, robo y daños</span></span></a>
+              <a class="mega-item" href="seguro-incendio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.4-.4 1.7-1.4 2.9-2.6 3.4.3-3.3-1-6.4-3.7-8.2.2 3.2-1.6 5.3-3.1 7.1C4.7 11.6 5 13.6 5 15.2 5 19.3 8 22 12 22z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Incendio</span><span class="mega-desc">Casas, deptos y comercios</span></span></a>
+              <a class="mega-item" href="seguro-vida.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Vida</span><span class="mega-desc">El futuro de tu familia</span></span></a>
+              <a class="mega-item" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span><span class="mega-txt"><span class="mega-name">Accidentes Personales</span><span class="mega-desc">Cobertura para vos y tu actividad</span></span></a>
+              <a class="mega-item" href="asistencia-al-viajero.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mega-txt"><span class="mega-name">Asistencia al Viajero</span><span class="mega-desc">PAX y Universal Assistance</span></span></a>
+            </div>
+            <div class="mega-col">
+              <div class="mega-title">Para tu empresa</div>
+              <a class="mega-item is-biz" href="seguros-comerciales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M9 20v-6h6v6"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros para tu PYME</span><span class="mega-desc">Comercios, oficinas y empresas</span></span></a>
+              <a class="mega-item is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="mega-txt"><span class="mega-name">Integral de Comercio</span><span class="mega-desc">Incendio, robo y RC para tu local</span></span></a>
+              <a class="mega-item is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros Industriales</span><span class="mega-desc">Todo riesgo operativo, RC y técnico</span></span></a>
+              <a class="mega-item is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span><span class="mega-txt"><span class="mega-name">Cauciones y garantías</span><span class="mega-desc">Garantía de alquiler y cauciones</span></span></a>
+              <a class="mega-item is-biz" href="seguros-por-rubro.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros por rubro</span><span class="mega-desc">Constructoras, industrias, gastronomía y más</span></span></a>
+              <a class="mega-item is-biz" href="diagnostico-seguros-empresa.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg></span><span class="mega-txt"><span class="mega-name">Diagnóstico de riesgos</span><span class="mega-desc">¿Tu empresa está bien asegurada? Gratis</span></span></a>
+              <a class="mega-item is-biz" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span><span class="mega-txt"><span class="mega-name">Apps de transporte</span><span class="mega-desc">Para conductores de aplicaciones</span></span></a>
+            </div>
+            <div class="mega-promo">
+              <span class="mega-promo-tag">Cotizador online</span>
+              <div class="mega-promo-title">Cotizá tu auto o moto en minutos</div>
+              <p class="mega-promo-text">Comparamos entre 13 aseguradoras y te mandamos las opciones a tu WhatsApp.</p>
+              <a class="mega-promo-btn" href="index.html#cotizador">Empezar a cotizar
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span class="mega-hours"><span class="hdr-status" data-open-status hidden></span>Atención de lunes a viernes de 10 a 18 h</span>
+            <a href="denuncia-online.html">¿Tuviste un siniestro? Hacé tu denuncia online
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a class="hdr-link" href="asistencia-remolque.html">Asistencia y Remolque</a>
+      <a class="hdr-link" href="denuncia-online.html">Denuncia Online</a>
+      <a class="hdr-link" href="blog.html">Blog</a>
+      <a class="hdr-link" href="conocenos.html">Conocenos</a>
+      <a class="hdr-link" href="contacto.html">Contacto</a>
+    </nav>
+
+    <div class="hdr-actions">
+      <a class="hdr-ig" id="headerIgLink" href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener" aria-label="Seguinos en Instagram" title="Seguinos en Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="hdr-wa" id="headerWaLink" href="https://wa.me/5491170615630" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4a5.2 5.2 0 0 0 3.2.7c.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a class="hdr-cta" href="index.html#cotizador">Cotizar ahora
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button type="button" class="hdr-burger" id="navHamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel">
+        <svg class="hdr-burger-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <svg class="hdr-burger-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="hdr-mpanel" id="mobileNavPanel">
+    <div class="hdr-mscroll">
+      <div class="hdr-mtitle">Seguros</div>
+      <div class="hdr-mgrid">
+        <a class="hdr-mcard" href="seguro-auto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7M5.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg></span>Auto</a>
+        <a class="hdr-mcard" href="seguro-moto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span>Moto</a>
+        <a class="hdr-mcard" href="seguro-hogar.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span>Hogar</a>
+        <a class="hdr-mcard" href="seguro-incendio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.4-.4 1.7-1.4 2.9-2.6 3.4.3-3.3-1-6.4-3.7-8.2.2 3.2-1.6 5.3-3.1 7.1C4.7 11.6 5 13.6 5 15.2 5 19.3 8 22 12 22z"/></svg></span>Incendio</a>
+        <a class="hdr-mcard" href="seguro-vida.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Vida</a>
+        <a class="hdr-mcard" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span>Accidentes</a>
+        <a class="hdr-mcard" href="asistencia-al-viajero.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>Viajero</a>
+        <a class="hdr-mcard is-biz" href="seguros-comerciales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M9 20v-6h6v6"/></svg></span>PYME</a>
+        <a class="hdr-mcard is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span>Comercio</a>
+        <a class="hdr-mcard is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span>Industriales</a>
+        <a class="hdr-mcard is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span>Caución</a>
+        <a class="hdr-mcard is-biz" href="seguros-por-rubro.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span>Por rubro</a>
+        <a class="hdr-mcard is-biz" href="diagnostico-seguros-empresa.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg></span>Diagnóstico</a>
+        <a class="hdr-mcard is-biz" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span>Apps</a>
+      </div>
+      <nav class="hdr-mlinks" aria-label="Menú">
+        <a href="asistencia-remolque.html">Asistencia y Remolque</a>
+        <a href="denuncia-online.html">Denuncia Online</a>
+        <a href="blog.html">Blog</a>
+        <a href="conocenos.html">Conocenos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener">Instagram @segurosalpha_</a>
+      </nav>
+    </div>
+    <div class="hdr-mfoot">
+      <a class="hdr-mwa" href="https://wa.me/5491170615630" target="_blank" rel="noopener" data-wa-track="mobile_menu">WhatsApp</a>
+      <a class="hdr-mcta" href="index.html#cotizador">Cotizar ahora</a>
+    </div>
+  </div>
+</header>
+<script>
+/* Encabezado: estado del menú, página activa y horario (Alpha Group) */
+(function(){
+  var hdr = document.getElementById("siteHeader");
+  if(!hdr) return;
+  var drop = document.getElementById("segurosDropdown");
+  var dropBtn = drop ? drop.querySelector(".hdr-drop-btn") : null;
+  var panel = document.getElementById("mobileNavPanel");
+  var burger = document.getElementById("navHamburger");
+  function sync(){
+    if(dropBtn) dropBtn.setAttribute("aria-expanded", drop.classList.contains("open") ? "true" : "false");
+    if(burger && panel){
+      var o = panel.classList.contains("open");
+      burger.setAttribute("aria-expanded", o ? "true" : "false");
+      burger.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú");
+      document.documentElement.classList.toggle("hdr-lock", o);
+    }
+  }
+  if(window.MutationObserver){
+    var mo = new MutationObserver(sync);
+    if(drop) mo.observe(drop, {attributes:true, attributeFilter:["class"]});
+    if(panel) mo.observe(panel, {attributes:true, attributeFilter:["class"]});
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(drop) drop.classList.remove("open");
+      if(panel) panel.classList.remove("open");
+    }
+  });
+  var onScroll = function(){ hdr.classList.toggle("is-stuck", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  hdr.querySelectorAll("a[href]").forEach(function(a){
+    if((a.getAttribute("href") || "").toLowerCase() === here){ a.classList.add("is-current"); a.setAttribute("aria-current","page"); }
+  });
+  if(drop && drop.querySelector(".mega-item.is-current")) drop.classList.add("has-current");
+  hdr.querySelectorAll("[data-wa-track]").forEach(function(a){
+    a.addEventListener("click", function(){ if(typeof gtag === "function") gtag("event","contact_whatsapp",{origen:a.getAttribute("data-wa-track")}); });
+  });
+  try{
+    var p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+    var g = function(t){ for(var i=0;i<p.length;i++){ if(p[i].type===t) return p[i].value; } return ""; };
+    var d = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+    var m = (Number(g("hour")) % 24) * 60 + Number(g("minute"));
+    var open = d >= 1 && d <= 5 && m >= 600 && m < 1080;
+    hdr.querySelectorAll("[data-open-status]").forEach(function(el){
+      el.textContent = open ? "Abierto ahora" : "Cerrado ahora";
+      el.classList.add(open ? "is-open" : "is-closed");
+      el.hidden = false;
+    });
+  }catch(e){}
+})();
+</script>
+
+<section class="baja-hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Baja de póliza</span>
+    <h1>Solicitá la baja de tu póliza</h1>
+    <p class="lead">Completá tus datos y recibimos tu pedido al instante. Queda registrado con un número de constancia y lo gestionamos ante tu compañía.</p>
+  </div>
+</section>
+
+<section class="baja-section">
+  <div class="wrap">
+    <div class="baja-shell">
+
+      <form id="bajaForm" novalidate>
+        <h2 class="baja-shell-title">Datos de la solicitud</h2>
+        <p class="baja-shell-sub">Todos los campos son obligatorios <span class="req">*</span></p>
+
+        <div class="field" id="f-nombre">
+          <label for="nombre">Nombre y apellido <span class="req">*</span></label>
+          <input type="text" id="nombre" autocomplete="name" placeholder="Como figura en la póliza">
+          <span class="err">Ingresá tu nombre y apellido.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="f-dni">
+            <label for="dni">DNI <span class="req">*</span></label>
+            <input type="text" id="dni" inputmode="numeric" maxlength="10" placeholder="Sin puntos">
+            <span class="err">Ingresá un DNI válido (7 u 8 números).</span>
+          </div>
+          <div class="field" id="f-patente">
+            <label for="patente">Patente <span class="req">*</span></label>
+            <input type="text" id="patente" maxlength="9" autocomplete="off" placeholder="Ej: AB123CD">
+            <span class="err">Ingresá una patente válida.</span>
+          </div>
+        </div>
+
+        <div class="field" id="f-compania">
+          <label for="compania">Compañía <span class="req">*</span></label>
+          <select id="compania">
+            <option value="">Elegí la compañía</option>
+            <option>Allianz</option>
+            <option>ATM Seguros</option>
+            <option>Barbuss Risk</option>
+            <option>DIGNA Seguros</option>
+            <option>Federación Patronal</option>
+            <option>Galicia Seguros</option>
+            <option>La Holando Seguros</option>
+            <option>Mercantil Andina</option>
+            <option>Meridional Seguros</option>
+            <option>Nación Seguros</option>
+            <option>Paraná Seguros</option>
+            <option>Río Uruguay Seguros (RUS)</option>
+            <option>Rivadavia Seguros</option>
+            <option>San Cristóbal</option>
+            <option>San Patricio Seguros</option>
+            <option>Sancor Seguros</option>
+            <option value="Otra">Otra</option>
+          </select>
+          <span class="err">Elegí la compañía de tu póliza.</span>
+        </div>
+
+        <div class="field" id="f-companiaOtra" style="display:none;">
+          <label for="companiaOtra">¿Cuál? <span class="req">*</span></label>
+          <input type="text" id="companiaOtra" placeholder="Nombre de la compañía">
+          <span class="err">Contanos el nombre de la compañía.</span>
+        </div>
+
+        <div class="field" id="f-email">
+          <label for="email">Correo electrónico <span class="req">*</span></label>
+          <input type="email" id="email" autocomplete="email" placeholder="tunombre@correo.com">
+          <span class="hint">Te vamos a escribir a este correo para confirmarte la baja.</span>
+          <span class="err">Ingresá un correo electrónico válido.</span>
+        </div>
+
+        <div class="field" id="f-motivo">
+          <label for="motivo">Motivo de la baja <span class="req">*</span></label>
+          <select id="motivo">
+            <option value="">Elegí el motivo</option>
+            <option>Venta</option>
+            <option>Costos</option>
+            <option>Insatisfacción</option>
+            <option>Otros</option>
+          </select>
+          <span class="err">Elegí el motivo de la baja.</span>
+        </div>
+
+        <div class="field" id="f-detalle">
+          <label for="detalle">Contanos el motivo <span class="req">*</span></label>
+          <textarea id="detalle" maxlength="1000" placeholder="Escribí brevemente el motivo de la baja"></textarea>
+          <span class="err">Escribí el motivo de la baja (mínimo 5 caracteres).</span>
+        </div>
+
+        <!-- Anti-spam (no tocar) -->
+        <div class="hp" aria-hidden="true"><input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off"></div>
+
+        <div class="baja-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          <span>Al enviar, tu solicitud queda registrada con fecha, hora y número de constancia. La baja se gestiona ante la compañía aseguradora y te confirmamos por correo cuando esté procesada.</span>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Enviar solicitud de baja</button>
+        </div>
+
+        <div class="form-error" id="formError" role="alert"></div>
+      </form>
+
+      <!-- Constancia en pantalla -->
+      <div class="baja-ok" id="bajaOk" aria-live="polite">
+        <div class="ok-head">
+          <div class="ok-check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
+          <h3>Recibimos tu solicitud de baja</h3>
+          <p>Guardá tu número de constancia. Te vamos a escribir a <strong id="okEmail"></strong> cuando la compañía confirme la baja.</p>
+        </div>
+
+        <div class="constancia" id="constancia">
+          <div class="const-top">
+            <img src="img/alpha-group-logo-h.webp" alt="Alpha Group" width="447" height="167">
+            <div class="const-num">Constancia N.º<strong id="cNum"></strong><span id="cFecha"></span></div>
+          </div>
+          <p class="const-title">Solicitud de baja de póliza</p>
+          <table class="const-table">
+            <tr><th>Nombre y apellido</th><td id="cNombre"></td></tr>
+            <tr><th>DNI</th><td id="cDni"></td></tr>
+            <tr><th>Patente</th><td id="cPatente"></td></tr>
+            <tr><th>Compañía</th><td id="cCompania"></td></tr>
+            <tr><th>Correo electrónico</th><td id="cEmail"></td></tr>
+            <tr><th>Motivo</th><td id="cMotivo"></td></tr>
+            <tr><th>Detalle</th><td id="cDetalle"></td></tr>
+          </table>
+          <p class="const-legal">Alpha Group Seguros · Pte. Sarmiento 1754, Lanús Este, Buenos Aires · Matrícula de Productor Asesor de Seguros N.º 84145 (SSN). Esta constancia acredita la recepción de la solicitud; la baja queda sujeta a su procesamiento por la compañía aseguradora.</p>
+        </div>
+
+        <div class="ok-actions">
+          <button type="button" class="btn btn-primary" id="printBtn">Descargar / imprimir constancia</button>
+          <a class="btn btn-ghost" id="okWaLink" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="img/alpha-group-logo.webp" alt="Alpha Group">
+      <a class="footer-ig" id="footerIgLink" href="https://www.instagram.com/segurosalpha_/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-left:14px;padding:8px 14px;border-radius:100px;background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Seguinos en Instagram</a>
+    </div>
+    <div class="footer-meta">
+      Seguros Alpha · Pte. Sarmiento 1754, Lanús Este, Buenos Aires · <strong>Matrícula de Productor de Seguros N.º 84145</strong><br>
+      <a href="tel:+5491170615630">+54 9 11 7061-5630</a> ·
+      <a href="https://www.instagram.com/segurosalpha_" target="_blank" rel="noopener">@segurosalpha_</a> ·
+      <a href="https://segurosalpha.com.ar" target="_blank" rel="noopener">segurosalpha.com.ar</a> ·
+      <a href="mailto:federico.alphaseguros@gmail.com">federico.alphaseguros@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="footer-map">
+      <iframe
+        src="https://www.google.com/maps?q=Alpha+Consultora+de+Seguros+%26+Servicios,+Lan%C3%BAs&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación de la oficina de Alpha Group en Lanús Este">
+      </iframe>
+      <a class="footer-map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x95bccd8105bf2873:0xf9c38009fc0d21af" target="_blank" rel="noopener">Ver cómo llegar en Google Maps →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "5491170615630";
+const WEB3FORMS_ACCESS_KEY = "fd22a53f-b046-4769-9d43-b8145a911d3b";
+
+const $ = (id) => document.getElementById(id);
+const form = $("bajaForm");
+
+// ---------- Ayudas de carga ----------
+$("dni").addEventListener("input", (e)=>{ e.target.value = e.target.value.replace(/\D/g, "").slice(0, 8); });
+$("patente").addEventListener("input", (e)=>{ e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g, ""); });
+$("compania").addEventListener("change", ()=>{
+  $("f-companiaOtra").style.display = $("compania").value === "Otra" ? "" : "none";
+});
+form.querySelectorAll("input, select, textarea").forEach(el=>{
+  const clear = ()=>{ const f = el.closest(".field"); if(f) f.classList.remove("invalid"); };
+  el.addEventListener("input", clear); el.addEventListener("change", clear);
+});
+
+// ---------- Validación ----------
+function patenteLimpia(v){ return v.toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+function patenteValida(p){ return /^[A-Z0-9]{6,7}$/.test(p) && /[A-Z]/.test(p) && /\d/.test(p); }
+
+function validar(){
+  const checks = [
+    ["f-nombre", $("nombre").value.trim().length >= 3 && /\s/.test($("nombre").value.trim())],
+    ["f-dni", /^\d{7,8}$/.test($("dni").value)],
+    ["f-patente", patenteValida(patenteLimpia($("patente").value))],
+    ["f-compania", $("compania").value !== ""],
+    ["f-companiaOtra", $("compania").value !== "Otra" || $("companiaOtra").value.trim().length >= 2],
+    ["f-email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("email").value.trim())],
+    ["f-motivo", $("motivo").value !== ""],
+    ["f-detalle", $("detalle").value.trim().length >= 5],
+  ];
+  let primero = null;
+  checks.forEach(([id, ok])=>{
+    $(id).classList.toggle("invalid", !ok);
+    if(!ok && !primero) primero = $(id);
+  });
+  if(primero){
+    primero.scrollIntoView({behavior:"smooth", block:"center"});
+    const inp = primero.querySelector("input, select, textarea"); if(inp) setTimeout(()=>inp.focus({preventScroll:true}), 250);
+  }
+  return !primero;
+}
+
+// ---------- Constancia ----------
+function fechaAR(d){
+  const f = new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Buenos_Aires",day:"2-digit",month:"2-digit",year:"numeric"}).format(d);
+  const h = new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Buenos_Aires",hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
+  return { fecha:f, hora:h };
+}
+function nroConstancia(d){
+  const p = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(d).replace(/-/g, "");
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let r = ""; for(let i=0;i<4;i++) r += chars[Math.floor(Math.random()*chars.length)];
+  return `BAJA-${p}-${r}`;
+}
+function formatPatente(p){
+  if(/^[A-Z]{2}\d{3}[A-Z]{2}$/.test(p)) return `${p.slice(0,2)} ${p.slice(2,5)} ${p.slice(5)}`;
+  if(/^[A-Z]{3}\d{3}$/.test(p)) return `${p.slice(0,3)} ${p.slice(3)}`;
+  return p;
+}
+
+function datosSolicitud(){
+  const now = new Date();
+  const { fecha, hora } = fechaAR(now);
+  const compania = $("compania").value === "Otra" ? $("companiaOtra").value.trim() : $("compania").value;
+  return {
+    numero: nroConstancia(now),
+    fecha, hora,
+    nombre: $("nombre").value.trim().replace(/\s+/g, " "),
+    dni: $("dni").value,
+    patente: formatPatente(patenteLimpia($("patente").value)),
+    compania,
+    email: $("email").value.trim().toLowerCase(),
+    motivo: $("motivo").value,
+    detalle: $("detalle").value.trim(),
+  };
+}
+
+function textoFormal(s){
+  return `Por medio de la presente, ${s.nombre}, DNI N.º ${s.dni}, solicita la baja de la póliza de seguro correspondiente al vehículo dominio ${s.patente}, contratada con ${s.compania} por intermedio de Alpha Group Seguros (Productor Asesor de Seguros, Matrícula SSN N.º 84145).\n\nMotivo informado: ${s.motivo}. ${s.detalle}\n\nLa solicitud fue registrada a través del sitio web segurosalpha.com.ar el ${s.fecha} a las ${s.hora} h, bajo la constancia N.º ${s.numero}. El solicitante indicó como correo electrónico de contacto ${s.email}.`;
+}
+
+async function enviarEmail(s){
+  const fd = new FormData();
+  fd.append("access_key", WEB3FORMS_ACCESS_KEY);
+  fd.append("subject", `Solicitud de baja de póliza · Constancia ${s.numero} · ${s.compania} · ${s.patente}`);
+  fd.append("from_name", "Alpha Group · Bajas de pólizas");
+  fd.append("replyto", s.email);
+  if($("botcheck").checked) fd.append("botcheck", "on");
+  fd.append("Constancia N.º", s.numero);
+  fd.append("Fecha y hora de la solicitud", `${s.fecha} · ${s.hora} h (hora de Argentina)`);
+  fd.append("Nombre y apellido", s.nombre);
+  fd.append("DNI", s.dni);
+  fd.append("Patente", s.patente);
+  fd.append("Compañía", s.compania);
+  fd.append("Correo electrónico", s.email);
+  fd.append("Motivo de la baja", s.motivo);
+  fd.append("Detalle del motivo", s.detalle);
+  fd.append("Texto de la solicitud", textoFormal(s));
+  fd.append("Origen", "Formulario web · segurosalpha.com.ar/baja-poliza.html");
+
+  const res = await fetch("https://api.web3forms.com/submit", { method:"POST", body:fd });
+  const data = await res.json().catch(()=>null);
+  if(!res.ok || !data || data.success !== true){
+    throw new Error((data && data.message) || `HTTP ${res.status}`);
+  }
+  return data;
+}
+
+function waTexto(s, conError){
+  const t = `Hola, ${conError ? "intenté enviar" : "envié"} una solicitud de baja de póliza desde la web.\n` +
+    `Constancia: ${s.numero}\nNombre: ${s.nombre}\nDNI: ${s.dni}\nPatente: ${s.patente}\nCompañía: ${s.compania}\n` +
+    `Email: ${s.email}\nMotivo: ${s.motivo} — ${s.detalle}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t)}`;
+}
+
+function mostrarConstancia(s){
+  $("cNum").textContent = s.numero;
+  $("cFecha").textContent = `${s.fecha} · ${s.hora} h`;
+  $("cNombre").textContent = s.nombre;
+  $("cDni").textContent = s.dni;
+  $("cPatente").textContent = s.patente;
+  $("cCompania").textContent = s.compania;
+  $("cEmail").textContent = s.email;
+  $("cMotivo").textContent = s.motivo;
+  $("cDetalle").textContent = s.detalle;
+  $("okEmail").textContent = s.email;
+  $("okWaLink").href = waTexto(s, false);
+  form.style.display = "none";
+  $("bajaOk").classList.add("active");
+  document.querySelector(".baja-hero").scrollIntoView({behavior:"smooth"});
+}
+
+form.addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  $("formError").classList.remove("show");
+  if(!validar()) return;
+
+  const s = datosSolicitud();
+  const btn = $("submitBtn");
+  btn.disabled = true; btn.textContent = "Enviando…";
+
+  try{
+    await enviarEmail(s);
+    mostrarConstancia(s);
+    if(typeof gtag === "function") gtag("event", "baja_poliza", { compania: s.compania, motivo: s.motivo });
+  }catch(err){
+    console.error("No se pudo enviar la solicitud de baja:", err);
+    if(typeof gtag === "function") gtag("event", "web3forms_error", { form:"baja_poliza", message:String(err && err.message || err) });
+    $("formError").innerHTML = `No pudimos registrar tu solicitud en este momento. Probá de nuevo en unos minutos o <a href="${waTexto(s, true)}" target="_blank" rel="noopener">enviánosla por WhatsApp</a> con tus datos ya cargados.`;
+    $("formError").classList.add("show");
+    btn.disabled = false; btn.textContent = "Enviar solicitud de baja";
+  }
+});
+
+$("printBtn").addEventListener("click", ()=>window.print());
+
+// ---------- Header / WhatsApp flotante ----------
+$("headerWaLink").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+$("waFloat").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+function trackWhatsappClick(source){ if(typeof gtag === "function"){ gtag("event","contact_whatsapp",{ origen: source }); } }
+$("headerWaLink").addEventListener("click", ()=>trackWhatsappClick("header_baja"));
+$("waFloat").addEventListener("click", ()=>trackWhatsappClick("floating_baja"));
+$("okWaLink").addEventListener("click", ()=>trackWhatsappClick("post_baja_success"));
+
+(function(){
+  const dropdown = document.getElementById("segurosDropdown");
+  const toggle = dropdown ? dropdown.querySelector(".nav-dropdown-toggle") : null;
+  if(toggle){
+    toggle.addEventListener("click", (e)=>{ e.stopPropagation(); dropdown.classList.toggle("open"); });
+    document.addEventListener("click", ()=> dropdown.classList.remove("open"));
+  }
+  const hamburger = document.getElementById("navHamburger");
+  const mobilePanel = document.getElementById("mobileNavPanel");
+  if(hamburger && mobilePanel){
+    hamburger.addEventListener("click", (e)=>{ e.stopPropagation(); mobilePanel.classList.toggle("open"); });
+    document.addEventListener("click", (e)=>{ if(!mobilePanel.contains(e.target)) mobilePanel.classList.remove("open"); });
+  }
+})();
+
+document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
+  a.addEventListener("click", ()=>{ if(typeof gtag === "function") gtag("event","click_instagram",{ origen: a.id.replace("IgLink","") }); });
+});
+</script>
+</body>
+</html>

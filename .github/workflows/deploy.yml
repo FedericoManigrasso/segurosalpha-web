@@ -1,0 +1,23 @@
+# Publica en DonWeb (public_html) los archivos de este repositorio cada vez que se actualiza main.
+# Solo sube los archivos que cambiaron y no toca nada que no esté en el repositorio
+# (carpetas alph, poliza, atm, nacion, sancristobal, img, css, etc. quedan como están).
+name: Publicar en DonWeb
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            README.md
