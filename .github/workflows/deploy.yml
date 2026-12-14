@@ -17,11 +17,12 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           lftp <<LFTP
+          debug -t 3
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
           set ftp:passive-mode true
           set net:timeout 30
-          set net:max-retries 3
+          set net:max-retries 2
           open "$FTP_SERVER"
           user "$FTP_USERNAME" "$FTP_PASSWORD"
           mirror --reverse --verbose --parallel=2 --exclude-glob .git* --exclude-glob README.md ./ public_html/
