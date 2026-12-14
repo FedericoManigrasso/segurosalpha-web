@@ -26,8 +26,6 @@ jobs:
           set net:max-retries 3
           open "$FTP_SERVER"
           user "$FTP_USERNAME" "$FTP_PASSWORD"
-          rm -r -f public_html/.git
-          rm -r -f public_html/.github
           mirror --reverse --verbose --parallel=2 --exclude '^\.git/' --exclude '^\.github/' --exclude '^README\.md$' ./ public_html/
           bye
           LFTP
