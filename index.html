@@ -41,8 +41,58 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20261217b">
+<link rel="preload" as="image" href="img/hero-home-ciudad.webp" media="(min-width:701px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-home-ciudad-m.webp" media="(max-width:700px)" fetchpriority="high">
 <!-- Entrada del hero: se ve una vez por visita. El H1 no arranca invisible (cuida la velocidad que mide Google). -->
 <script>(function(){try{if(sessionStorage.getItem("alphaHeroIn")!=="1"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("hero-in");sessionStorage.setItem("alphaHeroIn","1");}}catch(e){}})();</script>
+<style id="hero-foto">
+  /* ---------- Hero con foto a pantalla completa + botones por rama (dic 2026) ---------- */
+  .hero{position:relative;min-height:calc(100vh - 40px);padding-bottom:64px;
+    background:linear-gradient(90deg,rgba(243,247,250,.97) 0%,rgba(243,247,250,.9) 34%,rgba(243,247,250,.35) 55%,rgba(243,247,250,0) 72%),
+      url('img/hero-home-ciudad.webp') center 55%/cover no-repeat,#F3F7FA;}
+  .hero-grid{grid-template-columns:minmax(0,600px);}
+  .hero h1{font-size:clamp(34px,4.2vw,56px);}
+  .hero p.lead{margin-bottom:0;}
+  .hq-q{font-weight:700;color:var(--navy-deep);margin:26px 0 12px;font-size:17px;}
+  .hq-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px;}
+  .hq-chip{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #DCE6EC;
+    box-shadow:0 10px 24px -18px rgba(15,35,46,.6);color:var(--navy-deep);font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;text-align:left;
+    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;}
+  .hq-chip svg{width:24px;height:24px;color:var(--cyan-deep);flex:none;}
+  .hq-chip.hot{border-color:var(--coral);}
+  .hq-chip.hot svg{color:var(--coral);}
+  .hq-chip:hover{transform:translateY(-2px);border-color:var(--navy);box-shadow:0 14px 28px -18px rgba(15,35,46,.7);}
+  .hq-chip:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;}
+  .hq-mini{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 22px;font-size:13.5px;color:var(--ink-soft);}
+  .hq-mini b{color:var(--navy-deep);}
+  .hero .rp-hero-link{margin-top:0;}
+  @media (max-width:700px){
+    .hero{min-height:0;padding-bottom:40px;
+      background:linear-gradient(180deg,rgba(243,247,250,0) 0px,rgba(243,247,250,0) 210px,#F3F7FA 330px),
+        url('img/hero-home-ciudad-m.webp') center top/auto 340px no-repeat,#F3F7FA;}
+    .hero .hero-spacer{height:222px;}
+    .hero h1{font-size:31px;margin-bottom:10px;}
+    .hero p.lead{font-size:15px;}
+    .hq-q{margin:16px 0 10px;}
+    .hq-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    .hq-chip{padding:12px 14px;}
+  }
+  /* ---------- Cotizador de auto/moto en ventana ---------- */
+  .quote-wrap{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-start;justify-content:center;
+    padding:32px 16px;overflow-y:auto;overscroll-behavior:contain;background:rgba(10,24,33,.6);}
+  .quote-wrap[hidden]{display:none;}
+  .quote-wrap > .qc-others,.quote-wrap > .qc-rating{display:none;} /* en la ventana sobran: las otras ramas ya están en los botones del hero */
+  .quote-wrap .quote-card{position:relative;top:auto;width:100%;max-width:560px;margin:auto;padding-top:44px;}
+  .qm-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    color:var(--navy-deep);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;}
+  .qm-close svg{width:18px;height:18px;}
+  .qm-close:hover{border-color:var(--navy);}
+  html.qm-lock,html.qm-lock body{overflow:hidden;}
+  @media (max-width:600px){
+    .quote-wrap{padding:0;}
+    .quote-wrap .quote-card{max-width:none;min-height:100%;border-radius:0;border:0;padding:48px 18px 24px;}
+  }
+</style>
 <style id="hero-entrada">
   @keyframes heroUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
   @keyframes heroShift{from{transform:translateY(12px);}to{transform:none;}}
@@ -892,36 +942,23 @@
         <span class="hero-rating-txt"><strong>5.0</strong> · +150 reseñas reales en Google</span>
       </a>
       <h1>Seguros con trato humano, <span class="accent">potenciados por la tecnología.</span></h1>
-      <span class="promo-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 4 12V4h8l8 8Z"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/></svg>
-        <span class="promo-badge-text">Cotizá y compará tu seguro entre <span class="highlight">13 compañías</span></span>
-      </span>
-      <p class="lead">Cargá los datos de tu vehículo y te mandamos la cotización con distintas opciones de compañías directo a tu WhatsApp. Sin vueltas, sin compromiso.</p>
-
-      <ul class="trust-list">
-        <li>
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5l-8-3Z"/></svg></span>
-          Comparamos entre 13 aseguradoras del mercado.
-        </li>
-        <li>
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c1.4-3.6 4.3-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/></svg></span>
-          Te asesora un productor de seguros matriculado.
-        </li>
-        <li>
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M13 2 3 14h7l-1 8 11-14h-7l0-6Z"/></svg></span>
-          100% online: cargá tus datos en menos de 2 minutos.
-        </li>
-      </ul>
+      <p class="lead">Comparamos 13 aseguradoras y te asesora un productor matriculado. Elegí qué querés asegurar y te mandamos las opciones por WhatsApp.</p>
+      <p class="hq-q" id="hqTitle">¿Qué querés asegurar?</p>
+      <div class="hq-chips" role="group" aria-labelledby="hqTitle">
+        <button type="button" class="hq-chip hot" data-rama="auto" data-qtipo="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg><span>Auto</span></button>
+        <button type="button" class="hq-chip hot" data-rama="moto" data-qtipo="moto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-7h5l3 7M10 9h-2"/></svg><span>Moto</span></button>
+        <a class="hq-chip" data-rama="hogar" href="seguro-hogar.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg><span>Hogar</span></a>
+        <a class="hq-chip" data-rama="vida" href="seguro-vida.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>Vida</span></a>
+        <a class="hq-chip" data-rama="comercio" href="seguro-integral-comercio.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 5 4h14l1 5"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg><span>Comercio</span></a>
+        <a class="hq-chip" data-rama="empresa" href="#empresas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2"/></svg><span>Empresa</span></a>
+      </div>
+      <div class="hq-mini"><span><b>13</b> compañías</span><span>Productores matriculados · SSN 84145</span><span>Respuesta por WhatsApp</span></div>
       <a class="rp-hero-link" href="#revision-poliza" id="rpHeroLink">¿Ya tenés seguro? <strong>Revisamos tu póliza gratis</strong> <span aria-hidden="true">→</span></a>
     </div>
 
-    <div class="quote-wrap">
-      <div class="quote-blobs" aria-hidden="true">
-        <span class="blob blob-1"></span>
-        <span class="blob blob-2"></span>
-        <span class="blob blob-3"></span>
-      </div>
+    <div class="quote-wrap" id="quoteModal" role="dialog" aria-modal="true" aria-label="Cotizador de auto y moto" hidden>
       <div class="quote-card">
+      <button type="button" class="qm-close" id="qmClose" aria-label="Cerrar el cotizador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="qc-top">
         <div class="qc-title">Ingresá datos básicos para cotizar y comparar tu seguro
           <span class="sub" id="stepSubtitle">Paso 1 de 5 · Tipo de vehículo</span>
@@ -2887,7 +2924,54 @@ document.querySelectorAll("#headerIgLink, #footerIgLink, #homeIgLink").forEach(a
   }
 })();
 </script>
-<script src="hero-ondas.js?v=20261217" defer></script>
+<script>
+// ============== Hero: botones por rama + cotizador en ventana ==============
+(function(){
+  var m=document.getElementById("quoteModal"), cl=document.getElementById("qmClose");
+  if(!m||!cl) return;
+  document.body.appendChild(m); // fuera del hero, para que quede centrado sobre toda la página
+  var last=null;
+  function ev(n,p){ if(typeof gtag==="function") gtag("event",n,p||{}); }
+  function abrir(tipo,origen){
+    last=document.activeElement;
+    m.hidden=false;
+    document.documentElement.classList.add("qm-lock");
+    var enPaso1=true; try{ if(typeof state!=="undefined" && state.step!==1) enPaso1=false; }catch(e){}
+    if(tipo && enPaso1){
+      var b=m.querySelector('.toggle-btn[data-toggle="tipo"][data-value="'+tipo+'"]');
+      if(b && !b.classList.contains("selected")) b.click();
+    }
+    m.scrollTop=0;
+    setTimeout(function(){ cl.focus(); },30);
+    ev("abrir_cotizador",{origen:origen,tipo:tipo||"sin_elegir"});
+  }
+  function cerrar(){
+    m.hidden=true;
+    document.documentElement.classList.remove("qm-lock");
+    if(location.hash==="#cotizador"){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
+    if(last && last.focus) last.focus();
+  }
+  window.alphaAbrirCotizador=abrir;
+  document.querySelectorAll(".hq-chip").forEach(function(c){
+    c.addEventListener("click",function(e){
+      ev("click_hero_rama",{rama:c.dataset.rama});
+      if(c.dataset.qtipo){ e.preventDefault(); abrir(c.dataset.qtipo,"hero"); }
+    });
+  });
+  document.querySelectorAll('a[href="#cotizador"],a[href="index.html#cotizador"]').forEach(function(a){
+    a.addEventListener("click",function(e){
+      e.preventDefault();
+      var p=document.getElementById("mobileNavPanel");
+      if(p && p.classList.contains("open")){ var t=document.querySelector(".hdr-burger,[aria-controls='mobileNavPanel']"); if(t) t.click(); }
+      abrir(null,a.id||a.className||"link");
+    });
+  });
+  cl.addEventListener("click",cerrar);
+  m.addEventListener("click",function(e){ if(e.target===m) cerrar(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !m.hidden) cerrar(); });
+  if(location.hash==="#cotizador") abrir(null,"enlace_externo");
+})();
+</script>
 <script src="moto-horario.js" defer></script>
 <script src="alph/alph.js?v=20261029" defer></script>
 </body>
