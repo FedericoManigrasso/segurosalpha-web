@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261217">
+<link rel="stylesheet" href="css/site.css?v=20261217b">
 <!-- Entrada del hero: se ve una vez por visita. El H1 no arranca invisible (cuida la velocidad que mide Google). -->
 <script>(function(){try{if(sessionStorage.getItem("alphaHeroIn")!=="1"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("hero-in");sessionStorage.setItem("alphaHeroIn","1");}}catch(e){}})();</script>
 <style id="hero-entrada">
@@ -882,7 +882,8 @@
 })();
 </script>
 
-<section class="hero" id="cotizador">
+<section class="hero hero-under" id="cotizador">
+  <div class="hero-spacer" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div>
       <a class="hero-rating" href="#resenas" id="heroRating" aria-label="5.0 en Google con más de 150 reseñas reales: ver reseñas">

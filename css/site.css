@@ -1455,3 +1455,11 @@
   @media (prefers-reduced-motion:reduce){
     .mega,.hdr-mpanel.open{transition:none;animation:none;}
   }
+
+  /* ---------- Hero a pantalla completa: la foto sube por detrás del menú flotante ---------- */
+  .hero-under{margin-top:-84px;}
+  .hero-spacer{height:84px;flex:none;width:100%;}
+  @media (max-width:600px){
+    .hero-under{margin-top:-72px;}
+    .hero-spacer{height:72px;}
+  }
