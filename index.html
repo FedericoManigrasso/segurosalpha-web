@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261020">
+<link rel="stylesheet" href="css/site.css?v=20261217">
 <!-- Entrada del hero: se ve una vez por visita. El H1 no arranca invisible (cuida la velocidad que mide Google). -->
 <script>(function(){try{if(sessionStorage.getItem("alphaHeroIn")!=="1"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("hero-in");sessionStorage.setItem("alphaHeroIn","1");}}catch(e){}})();</script>
 <style id="hero-entrada">
@@ -2689,7 +2689,7 @@ async function sendLeadEmail(lead){
     blobs.forEach((blob, i)=>{
       const depth = (i + 1) * 0.5;
       const mx = mouseX * 36 * depth;
-      const my = mouseY * 36 * depth + Math.sin(scrollY * 0.002 + i) * 14;
+      const my = mouseY * 36 * depth + Math.sin(i) * 14;
       blob.style.transform = `translate(${mx}px, ${my}px)`;
     });
     ticking = false;
@@ -2702,10 +2702,7 @@ async function sendLeadEmail(lead){
     if(!ticking){ requestAnimationFrame(updateBlobs); ticking = true; }
   });
 
-  window.addEventListener("scroll", ()=>{
-    scrollY = window.scrollY;
-    if(!ticking){ requestAnimationFrame(updateBlobs); ticking = true; }
-  }, { passive:true });
+  // (sin seguimiento del scroll: los blobs solo siguen al mouse, así el scroll queda liviano)
 })();
 
 // ============== MENÚ DE NAVEGACIÓN ==============
@@ -3032,7 +3029,7 @@ document.querySelectorAll("#headerIgLink, #footerIgLink, #homeIgLink").forEach(a
   }
 })();
 </script>
-<script src="hero-ondas.js" defer></script>
+<script src="hero-ondas.js?v=20261217" defer></script>
 <script src="moto-horario.js" defer></script>
 <script src="alph/alph.js?v=20261029" defer></script>
 </body>
