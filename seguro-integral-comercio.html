@@ -740,7 +740,8 @@ body.rb-premium .ic-yn button[aria-pressed="true"]{color:#08090B}
 body.rb-premium .ic-24{background:radial-gradient(120% 140% at 100% 0%,rgba(255,107,74,.18),transparent 55%),linear-gradient(135deg,#171B21,#0E1115);border:1px solid rgba(255,255,255,.1)}
 body.rb-premium .ic-final{background:#0E1115;border:1px solid rgba(255,255,255,.08)}
 body.rb-premium .ic-final::after{background:radial-gradient(60% 55% at 50% 50%,rgba(8,9,11,.72),rgba(8,9,11,0) 75%)}
-body.rb-premium .ic-hero--dark{background-color:#08090B}
+body.rb-premium .ic-hero--dark{background:#08090B url('img/hero-comercio-local.webp') 70% 35%/cover no-repeat}
+@media (max-width:960px){body.rb-premium .ic-hero--dark{background-position:62% top}}
 body.rb-premium .ic-hero--dark::after{background:linear-gradient(90deg,rgba(8,9,11,.9) 0%,rgba(8,9,11,.6) 45%,rgba(8,9,11,.2) 75%,rgba(8,9,11,.1) 100%)}
 body.rb-premium .ic-hero--dark h1 span{color:#7EC3EC}
 body.rb-premium .ic-field input,body.rb-premium .ic-field select,body.rb-premium .ic-field textarea{background:#0D1014;border-color:rgba(255,255,255,.12);color:#fff}
@@ -948,7 +949,6 @@ body.rb-premium .ic-fx.ic-focus,body.rb-premium .ic-fx.ic-rv.ic-in.ic-focus{box-
   <!-- HERO -->
   <section class="ic-hero ic-hero--dark hero-under">
   <div class="hero-spacer" aria-hidden="true"></div>
-    <div class="ic-hero-fx" aria-hidden="true" data-scanner='{"color1":"#2E9BD6","color2":"#FF6B4A","color3":"#FFFFFF","speed":0.5,"sweepSpeed":0.25,"sweepWidth":1.6,"trail":0.5,"ripple":0.22,"bandDensity":11,"glow":0.6,"scanDirection":"vertical","colorSpread":0.7,"scanline":true,"scanlineIntensity":0.5,"mouseInteraction":true,"clickEffect":"ping"}'></div>
     <div class="ic-wrap ic-hero-grid">
       <div>
         <span class="ic-eyebrow"><i></i>Seguro Integral de Comercio</span>
@@ -1581,7 +1581,6 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
   a.addEventListener("click", ()=>{ if(typeof gtag === "function") gtag("event","click_instagram",{ origen: a.id.replace("IgLink","") }); });
 });
 </script>
-<script src="scanner.js" defer></script>
 <script src="alph/alph.js?v=20261029" defer></script>
 </body>
 </html>
