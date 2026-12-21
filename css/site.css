@@ -519,8 +519,13 @@
   .how-step p{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin:0;}
 
   @media (max-width:760px){
-    .how-grid{grid-template-columns:1fr;gap:26px;}
-    .how-step{padding:0 24px;}
+    .how{padding:48px 0;}
+    .how-head{margin-bottom:26px;}
+    .how-grid{grid-template-columns:1fr;gap:18px;}
+    .how-step{display:grid;grid-template-columns:40px 1fr;column-gap:14px;text-align:left;align-items:start;padding:0;}
+    .how-num{grid-row:1 / span 2;width:40px;height:40px;font-size:16px;margin:0;}
+    .how-step h3{font-size:16px;margin:0 0 3px;}
+    .how-step p{grid-column:2;font-size:14px;}
     .how-step:not(:last-child)::after{display:none;}
   }
 
@@ -1327,13 +1332,13 @@
   .mega-desc{font-size:13px;color:var(--ink-soft);}
   .mega-promo{
     position:relative;overflow:hidden;
-    background:var(--navy);border-radius:18px;padding:24px 22px;
-    display:flex;flex-direction:column;gap:10px;color:#fff;
+    background:#EAF5FC;border-radius:18px;padding:24px 22px;
+    display:flex;flex-direction:column;gap:10px;color:var(--navy-deep);
   }
   .mega-promo::before{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;border:26px solid rgba(46,155,214,.18);}
-  .mega-promo-tag{position:relative;align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:100px;}
+  .mega-promo-tag{position:relative;align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--cyan-deep);padding:6px 10px;border-radius:100px;}
   .mega-promo-title{position:relative;font-size:22px;font-weight:700;line-height:1.22;}
-  .mega-promo-text{position:relative;margin:0;font-size:14px;line-height:1.5;color:#C9D8E1;}
+  .mega-promo-text{position:relative;margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft);}
   .mega-promo-btn{
     position:relative;margin-top:auto;align-self:flex-start;
     display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;
@@ -1342,6 +1347,9 @@
   }
   .mega-promo-btn:hover{transform:translateY(-1px);}
   .mega-promo-btn svg{width:16px;height:16px;}
+  .mega-all{display:flex;align-items:center;gap:8px;margin:6px 12px 0;padding:10px 0;font-size:14.5px;font-weight:700;color:var(--coral-deep);text-decoration:none;}
+  .mega-all:hover{text-decoration:underline;}
+  .mega-all svg{width:15px;height:15px;}
   .mega-foot{
     display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
     padding:13px 32px;background:#F7FAFC;border-top:1px solid var(--line);font-size:14px;
@@ -1411,6 +1419,17 @@
   .hdr-mcard .mega-ico{width:32px;height:32px;border-radius:10px;}
   .hdr-mcard .mega-ico svg{width:17px;height:17px;}
   .hdr-mcard.is-current{border-color:var(--cyan);background:#F2F9FE;}
+  .hdr-mbiz{margin-top:14px;border:1px solid #F6D9CF;border-radius:16px;background:#FFF9F6;}
+  .hdr-mbiz summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:8px 18px 8px 14px;box-sizing:border-box;}
+  .hdr-mbiz summary::-webkit-details-marker{display:none;}
+  .hdr-mbiz summary b{display:block;font-size:16px;font-weight:700;color:var(--navy-deep);}
+  .hdr-mbiz summary small{display:block;margin-top:2px;font-size:13px;color:var(--ink-soft);}
+  .hdr-mbiz summary::after{content:"";flex:none;width:8px;height:8px;margin-top:-4px;border-right:2.4px solid var(--coral-deep);border-bottom:2.4px solid var(--coral-deep);transform:rotate(45deg);transition:transform .2s ease;}
+  .hdr-mbiz[open] summary::after{margin-top:4px;transform:rotate(225deg);}
+  .hdr-mbiz .hdr-mgrid{padding:0 10px;}
+  .hdr-mbiz .hdr-mcard{background:#fff;}
+  .hdr-mall{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-size:15px;font-weight:700;color:var(--coral-deep);text-decoration:none;}
+  .hdr-mall svg{width:15px;height:15px;}
   .hdr-mlinks{margin-top:16px;border-top:1px solid #EEF2F5;display:flex;flex-direction:column;}
   .hdr-mlinks a{
     display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 6px;
