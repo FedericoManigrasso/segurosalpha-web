@@ -923,16 +923,16 @@ document.getElementById("hogarForm").addEventListener("submit", function(e){
 // Para actualizarla: cambiá VALOR_M2 (valor máximo de reconstrucción por m²) y, si la compañía
 // cambia la tarifa, TASA y FIJO (costo cuatrimestral = FIJO + TASA × suma asegurada).
 const INCENDIO = {
-  VALOR_M2: 2369715,          // $ por m² cubierto · vivienda unifamiliar P.B. buena, valor MÁXIMO (oct 2026)
+  VALOR_M2: 2962144,          // $ por m² cubierto · vivienda unifamiliar P.B. buena, valor MÁXIMO (dic 2026: +25 % sobre $ 2.369.715 de oct 2026)
   TASA: 0.000289159716,       // costo por cada $ asegurado (≈ 0,289 por mil, cuatrimestral)
   FIJO: 822.38,               // parte fija del costo cuatrimestral
   // Verificado con 3 cotizaciones de Mercantil (13/10/2026): $75M → $22.509,36 · $100M → $29.738,37 · $1.200M → $347.814,04
   SA_MAX: 1200000000,         // suma asegurada máxima que acepta la compañía online
   REDONDEO_SA: 100000,        // la suma asegurada se redondea hacia arriba a $100.000
-  ACTUALIZADO: "octubre de 2026",
+  ACTUALIZADO: "diciembre de 2026",
   M2_MIN: 15
 };
-INCENDIO.M2_MAX = Math.floor(INCENDIO.SA_MAX / INCENDIO.VALOR_M2); // hoy: 506 m²
+INCENDIO.M2_MAX = Math.floor(INCENDIO.SA_MAX / INCENDIO.VALOR_M2); // hoy: 405 m²
 (function(){
   const form = document.getElementById("incForm");
   if(!form) return;
