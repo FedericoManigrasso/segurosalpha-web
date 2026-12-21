@@ -87,35 +87,18 @@ background-position:center 38%;
 }
 .hero-auto > .wrap{ position:relative; z-index:1; }
 .hero-auto .quote-blobs{ display:none; }
-/* ---------- Contratación online con Nación (misma tarjeta que en el cotizador del inicio) ---------- */
-.nac-online{
-display:flex;flex-direction:column;gap:4px;margin:20px 0 4px;max-width:520px;
-padding:16px 18px;border-radius:16px;text-decoration:none;
-border:2px solid var(--coral);background:linear-gradient(135deg,#FFF3EF 0%,#FFFFFF 72%);
-box-shadow:0 14px 30px -20px rgba(232,84,52,.7);
-transition:transform .15s ease, box-shadow .15s ease;
+/* ---------- Cotizar en la web de la compañía: opción secundaria (el paso previo está en salida-cia.js) ---------- */
+.auto-solo{margin:22px 0 0;max-width:520px;}
+.auto-solo p{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--navy-deep);}
+.auto-solo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.auto-solo-grid a{
+display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;border-radius:14px;
+border:1.5px solid var(--line);background:#fff;text-decoration:none;color:var(--cyan-deep);font-size:14px;font-weight:700;
+transition:border-color .15s ease;
 }
-.nac-online:hover{transform:translateY(-2px);box-shadow:0 18px 34px -18px rgba(232,84,52,.75);}
-.nac-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;}
-.nac-brand-logo{display:flex;align-items:center;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;}
-.nac-brand-logo img{display:block;height:20px;width:auto;}
-.nac-brand .door-tag{
-flex:none;display:inline-block;padding:3px 9px;border-radius:100px;
-font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-style:normal;
-background:var(--coral);color:#fff;line-height:1.3;
-}
-.nac-online strong{font-size:16px;color:var(--navy-deep);line-height:1.3;}
-.nac-online strong b{color:var(--coral-deep);font-weight:800;}
-.nac-online-txt{font-size:13.5px;color:var(--ink-soft);line-height:1.5;}
-.nac-online-cta{
-align-self:flex-start;margin-top:8px;padding:9px 16px;border-radius:100px;
-background:linear-gradient(120deg,var(--coral),var(--coral-deep));
-color:#fff;font-size:13.5px;font-weight:700;
-}
-.nac-online-or{margin:10px 0 0;max-width:520px;font-size:13px;color:var(--ink-soft);line-height:1.5;}
-.nac-online-or strong{color:var(--navy-deep);}
-@media (max-width:560px){ .nac-online strong{font-size:15px;} .nac-online-cta{align-self:stretch;text-align:center;} }
-/* ---------- Celular: el cotizador va primero; Nación y Moto, debajo ---------- */
+.auto-solo-grid a:hover{border-color:var(--cyan);}
+.auto-solo-grid img{display:block;height:22px;width:auto;max-width:100%;object-fit:contain;}
+/* ---------- Celular: el cotizador va primero; compañías y Moto, debajo ---------- */
 @media (max-width:920px){
 .hero-auto{padding-top:34px;}
 .hero-auto .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0;}
@@ -124,9 +107,10 @@ color:#fff;font-size:13.5px;font-weight:700;
 .hero-auto .auto-copy > h1,.hero-auto .auto-copy > .lead{order:0;}
 .hero-auto .auto-copy > h1{margin:0 0 10px;}
 .hero-auto .auto-copy > .lead{margin:0 0 18px;font-size:15.5px;line-height:1.5;}
-.hero-auto .auto-copy > .eyebrow,.hero-auto .auto-copy > .promo-badge,.hero-auto .auto-copy > .nac-online-or{display:none;}
+.hero-auto .auto-copy > .eyebrow,.hero-auto .auto-copy > .promo-badge{display:none;}
 .hero-auto .quote-wrap{order:1;}
-.hero-auto .nac-online,.hero-auto .moto-switch{max-width:none;}
+.hero-auto .auto-solo,.hero-auto .moto-switch{max-width:none;}
+.hero-auto .trust-list{margin-top:22px;}
 }
 /* ---------- Acceso a la pagina de Moto ---------- */
 .moto-switch{
@@ -557,21 +541,6 @@ color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;
 <span class="promo-badge-text">Cotizá y compará tu seguro entre <span class="highlight">13 compañías</span></span>
 </span>
 <p class="lead">Cargá los datos de tu auto y te mandamos las opciones de las principales compañías directo a tu WhatsApp. Sin vueltas, sin compromiso y sin que te llame un call center.</p>
-<a class="nac-online" id="autoNacionOnline" href="https://www.nacion-seguros.com.ar/cotizadores/?wret_pos=70ef6de3-a130-4dc9-b5be-2cfae27edd40" target="_blank" rel="noopener">
-<span class="nac-brand">
-<span class="nac-brand-logo"><img src="img/nacion-seguros.webp" alt="Nación Seguros" width="96" height="20"></span>
-<em class="door-tag">100% online</em>
-</span>
-<strong>Cotizá y contratá con <b>precio exclusivo online</b> en Nación Seguros</strong>
-<span class="nac-online-txt">Ves tu precio al instante y quedás asegurado en minutos, a cualquier hora. Tené a mano tu CUIT/CUIL.</span>
-<span class="nac-online-cta">Ver mi precio y contratar →</span>
-</a>
-<p class="nac-online-or"><strong>¿Preferís que comparemos por vos?</strong> Completá el cotizador y te mandamos opciones de varias compañías por WhatsApp. Por cualquiera de los dos caminos, quedás asegurado con nosotros como productores.</p>
-<a class="moto-switch" id="motoSwitch" href="seguro-moto.html">
-<span class="moto-switch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h7l-3-7h-4"/><path d="M15 6h3l2.5 11"/><path d="M12.5 10H16"/></svg></span>
-<span class="moto-switch-txt"><strong>¿Necesitás seguro para tu moto?</strong> Cotizalo o contratalo online acá</span>
-<span class="moto-switch-arrow">→</span>
-</a>
 <ul class="trust-list">
 <li>
 <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5l-8-3Z"/></svg></span>
@@ -586,6 +555,18 @@ Te asesora un productor de seguros matriculado.
 100% online: cargá tus datos en menos de 2 minutos.
 </li>
 </ul>
+<div class="auto-solo">
+<p>¿Preferís hacerlo solo? Cotizá en la web de la compañía y quedás asegurado con nosotros como productores:</p>
+<div class="auto-solo-grid">
+<a id="autoNacionOnline" data-cia="nacion" data-cia-nombre="Nación Seguros" data-origen="auto_page" href="https://www.nacion-seguros.com.ar/cotizadores/?wret_pos=70ef6de3-a130-4dc9-b5be-2cfae27edd40" target="_blank" rel="noopener"><img src="img/nacion-seguros.webp" alt="Nación Seguros" width="96" height="20"><span>Cotizar →</span></a>
+<a id="autoSCOnline" data-cia="san_cristobal" data-cia-nombre="San Cristóbal" data-origen="auto_page" href="https://www.sancristobal.com.ar/pas/alpha-group/seguro-automotor" target="_blank" rel="noopener"><img src="img/san-cristobal-seguros.webp" alt="San Cristóbal Seguros" width="99" height="20"><span>Cotizar →</span></a>
+</div>
+</div>
+<a class="moto-switch" id="motoSwitch" href="seguro-moto.html">
+<span class="moto-switch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h7l-3-7h-4"/><path d="M15 6h3l2.5 11"/><path d="M12.5 10H16"/></svg></span>
+<span class="moto-switch-txt"><strong>¿Necesitás seguro para tu moto?</strong> Cotizalo o contratalo online acá</span>
+<span class="moto-switch-arrow">→</span>
+</a>
 </div>
 <div class="quote-wrap">
 <div class="quote-blobs" aria-hidden="true">
@@ -1959,9 +1940,9 @@ if(!mobilePanel.contains(e.target)) mobilePanel.classList.remove("open");
 }
 })();
 // ============== ACCESO A MOTO ==============
-document.getElementById("autoNacionOnline").addEventListener("click", ()=>{
-if(typeof gtag === "function") gtag("event","click_contratar_online",{origen:"auto_page", aseguradora:"nacion"});
-});
+document.querySelectorAll(".auto-solo a[data-cia]").forEach(a=> a.addEventListener("click", ()=>{
+if(typeof gtag === "function") gtag("event","click_contratar_online",{origen:"auto_page", aseguradora:a.dataset.cia});
+}));
 document.getElementById("motoSwitch").addEventListener("click", ()=>{
 if(typeof gtag === "function") gtag("event","click_moto_desde_auto",{origen:"seguro_auto_hero"});
 });
@@ -1980,5 +1961,6 @@ a.addEventListener("click", ()=>{ if(typeof gtag === "function") gtag("event","c
 </script>
 <script src="alph/alph.js?v=20261029" defer></script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-ev=verificar_matricula_ssn]");if(a&&typeof gtag==="function")gtag("event","verificar_matricula_ssn",{ubicacion:a.classList.contains("sello-ssn-mini")?"formulario":"pie"});});</script>
+<script src="salida-cia.js?v=20261221"></script>
 </body>
 </html>

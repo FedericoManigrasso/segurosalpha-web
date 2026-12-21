@@ -439,12 +439,12 @@
     font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
     background:var(--navy);color:#fff;line-height:1.3;font-style:normal;
   }
-  /* Contratación online con Nación: tarjeta comercial con logo, misma jerarquía visual que el asesor */
+  /* Contratación online en la compañía: opción secundaria, sin colores de botón principal */
   .moto-door.auto-online{
-    border:2px solid var(--coral);background:linear-gradient(135deg,#FFF3EF 0%,#FFFFFF 72%);
-    box-shadow:0 12px 26px -20px rgba(232,84,52,.7);
+    border:1.5px solid var(--line);background:#fff;
   }
-  .moto-door.auto-online:hover{box-shadow:0 16px 30px -18px rgba(232,84,52,.75);}
+  .moto-door.auto-online:hover{border-color:var(--cyan);}
+  .moto-door.auto-online .door-tag{background:#E7F3FC;color:var(--cyan-deep);}
   .moto-door.auto-online strong{font-size:15px;color:var(--navy-deep);line-height:1.3;}
   .moto-door.auto-online strong b{color:var(--coral-deep);font-weight:800;}
   .nac-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;}
@@ -457,7 +457,7 @@
   }
 
   /* Contratación online: Nación + San Cristóbal lado a lado */
-  .auto-online-title{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--navy-deep);}
+  .auto-online-title{margin:12px 0 0;font-size:13px;font-weight:600;color:var(--navy-deep);}
   .auto-online-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .auto-online-grid .moto-door{padding:12px 13px;height:100%;}
   .auto-online-grid .nac-brand{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;}
@@ -1025,17 +1025,17 @@
               <strong>Que me asesore un productor</strong>
               <span>Comparamos 13 aseguradoras y te recomendamos la mejor cobertura y precio para tu auto.</span>
             </button>
-            <p class="auto-online-title">O cotizá y contratá online, sin esperar:</p>
+            <p class="auto-online-title">¿Preferís hacerlo solo? Cotizá en la web de la compañía:</p>
             <div class="auto-online-grid">
-              <button type="button" class="moto-door auto-online" id="homeAutoOnline">
+              <a class="moto-door auto-online" id="homeAutoOnline" data-cia="nacion" data-cia-nombre="Nación Seguros" data-origen="home_auto" href="https://www.nacion-seguros.com.ar/cotizadores/?wret_pos=70ef6de3-a130-4dc9-b5be-2cfae27edd40" target="_blank" rel="noopener">
                 <span class="nac-brand">
                   <span class="nac-brand-logo"><img src="img/nacion-seguros.webp" alt="Nación Seguros" width="96" height="20" loading="lazy"></span>
                   <em class="door-tag">100% online</em>
                 </span>
                 <strong><b>Precio exclusivo online</b> en Nación Seguros</strong>
                 <span>Ves tu precio al instante. Tené a mano tu CUIT/CUIL.</span>
-              </button>
-              <a class="moto-door auto-online" id="homeAutoSC" href="https://www.sancristobal.com.ar/pas/alpha-group/seguro-automotor" target="_blank" rel="noopener">
+              </a>
+              <a class="moto-door auto-online" id="homeAutoSC" data-cia="san_cristobal" data-cia-nombre="San Cristóbal" data-origen="home_auto" href="https://www.sancristobal.com.ar/pas/alpha-group/seguro-automotor" target="_blank" rel="noopener">
                 <span class="nac-brand">
                   <span class="nac-brand-logo"><img src="img/san-cristobal-seguros.webp" alt="San Cristóbal Seguros" width="99" height="20" loading="lazy"></span>
                   <em class="door-tag">100% online</em>
@@ -2613,8 +2613,7 @@ async function sendLeadEmail(lead){
 
   autoOnline.addEventListener("click", ()=>{
     if(typeof gtag === "function") gtag("event","click_contratar_online",{origen:"home_auto", aseguradora:"nacion", horario: horarioGA()});
-    if(NACION_EMBEBIDO) abrirNacion();
-    else window.open(NACION_PAGINA, "_blank", "noopener");
+    if(NACION_EMBEBIDO) abrirNacion(); // si no, sigue el enlace: salida-cia.js pide el WhatsApp antes de abrirlo
   });
   // Cotizador online de San Cristóbal (link de productor de Alpha, se abre en pestaña nueva)
   const scOnline = document.getElementById("homeAutoSC");
@@ -2901,5 +2900,6 @@ document.querySelectorAll("#headerIgLink, #footerIgLink, #homeIgLink").forEach(a
 <script src="moto-horario.js" defer></script>
 <script src="alph/alph.js?v=20261029" defer></script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-ev=verificar_matricula_ssn]");if(a&&typeof gtag==="function")gtag("event","verificar_matricula_ssn",{ubicacion:a.classList.contains("sello-ssn-mini")?"formulario":"pie"});});</script>
+<script src="salida-cia.js?v=20261221"></script>
 </body>
 </html>
