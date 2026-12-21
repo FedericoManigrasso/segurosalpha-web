@@ -339,6 +339,30 @@
   .ac-disc{font-size:12px;color:var(--pm);line-height:1.55;margin:0 0 10px;}
   .ac-again{display:block;margin:6px auto 0;}
 
+  /* Compañías y reseñas */
+  .ac-cos-sec{padding-top:10px;}
+  .ac-cos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .ac-co{margin:0;background:var(--pk3);border:1px solid var(--pl);border-radius:18px;padding:16px 16px 14px;text-align:center;}
+  .ac-co-img{display:flex;align-items:center;justify-content:center;height:96px;background:#fff;border-radius:12px;padding:14px 18px;}
+  .ac-co-img img{max-width:100%;max-height:60px;width:auto;height:auto;}
+  .ac-co figcaption{font-size:13.5px;font-weight:700;color:#E8EDF1;margin-top:12px;}
+  body.rb-premium .reviews{background:var(--pk2);border-top-color:var(--pl);}
+  body.rb-premium .reviews-head h2{color:#fff;}
+  body.rb-premium .reviews-rating{background:var(--pk3);border-color:var(--pl);box-shadow:none;}
+  body.rb-premium .reviews-rating .rating-number{color:#fff;}
+  body.rb-premium .reviews-rating .rating-source,body.rb-premium .reviews-office{color:var(--pm);}
+  body.rb-premium .reviews-office strong{color:#fff;}
+  body.rb-premium .reviews-office{display:block;text-align:center;max-width:620px;margin:0 auto;}
+  body.rb-premium .reviews-office svg{display:inline-block;vertical-align:-3px;margin-right:4px;}
+  body.rb-premium .review-card{background:var(--pk3);border-color:var(--pl);}
+  body.rb-premium .review-name{color:#fff;}
+  body.rb-premium .review-meta,body.rb-premium .review-time{color:var(--pm);}
+  body.rb-premium .review-text{color:#D3DBE1;}
+  body.rb-premium .reviews-arrow{background:transparent;border-color:rgba(255,255,255,.2);color:#fff;}
+  body.rb-premium .reviews-arrow:hover{background:rgba(255,255,255,.08);}
+  body.rb-premium .reviews-cta a{background:transparent;border-color:rgba(255,255,255,.35);color:#fff;}
+  body.rb-premium .reviews-cta a:hover{background:#fff;color:#08090B;}
+  @media (max-width:960px){ .ac-cos{grid-template-columns:repeat(2,1fr);} }
   .ac-how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
   .ac-how div{background:var(--pk3);border:1px solid var(--pl);border-radius:18px;padding:22px;}
   .ac-how b{display:block;font-size:30px;color:#FF9C84;letter-spacing:-.02em;margin-bottom:4px;}
@@ -659,7 +683,7 @@
     </div>
     <div class="rb-trust">
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Más de 25 años asesorando empresas</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Las 950 actividades de ARCA</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><a href="#resenas" data-resenas="hero" style="color:inherit;text-decoration:none">5.0 en Google · +150 reseñas</a></span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Matrícula SSN N.º 84145</span>
     </div>
   </div>
@@ -761,6 +785,13 @@
   </div>
 </section>
 
+<section class="rb-section ac-cos-sec">
+  <div class="wrap">
+    <div class="rb-head"><span class="eyebrow"><span class="dot"></span>Compañías con las que operamos</span><h2>Cotizamos tu ART con estas aseguradoras</h2><p>Comparamos sus alícuotas para tu actividad y te recomendamos la que mejor responde en tu rubro.</p></div>
+    <div class="ac-cos"><figure class="ac-co"><span class="ac-co-img"><img src="img/art/logo-federacion-patronal.webp" alt="Federación Patronal ART" width="226" height="120" loading="lazy"></span><figcaption>Federación Patronal ART</figcaption></figure><figure class="ac-co"><span class="ac-co-img"><img src="img/art/logo-asociart.webp" alt="Asociart ART" width="474" height="120" loading="lazy"></span><figcaption>Asociart ART</figcaption></figure><figure class="ac-co"><span class="ac-co-img"><img src="img/art/logo-andina-art.webp" alt="Andina ART" width="297" height="120" loading="lazy"></span><figcaption>Andina ART</figcaption></figure><figure class="ac-co"><span class="ac-co-img"><img src="img/art/logo-la-holando.webp" alt="La Holando ART" width="485" height="120" loading="lazy"></span><figcaption>La Holando ART</figcaption></figure></div>
+  </div>
+</section>
+
 <section class="rb-section alt">
   <div class="wrap">
     <div class="rb-head">
@@ -811,6 +842,151 @@
       <article class="rb-cov"><div class="rb-cov-top"><h3>Responsabilidad Civil patronal</h3><span class="rb-tag rec">Recomendado</span></div><p>Complementa a la ART cuando un trabajador accidentado reclama por la vía civil montos mayores a los que paga la ART. Clave en actividades de riesgo.</p><a class="rb-more" href="#" data-wa-text="Hola! Quiero consultar por Responsabilidad Civil patronal para mi empresa." data-wa-origen="cobertura_art">Consultar por WhatsApp →</a></article>
     </div>
     <p class="rb-note">Las coberturas, sumas y condiciones dependen de cada aseguradora y de la póliza contratada. Te asesoramos para elegir la que mejor se ajusta a tu empresa.</p>
+  </div>
+</section>
+
+<section class="reviews" id="resenas">
+  <div class="wrap">
+    <div class="reviews-head">
+      <span class="eyebrow"><span class="dot"></span>Reseñas de Google</span>
+      <h2>Lo que dicen quienes ya confían en nosotros</h2>
+
+      <div class="reviews-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-number">5.0</span>
+        <span class="rating-source">en +150 reseñas de Google</span>
+      </div>
+
+      <p class="reviews-office">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        Oficina comercial a la calle: <strong>Pte. Sarmiento 1754, Lanús Este</strong> — también te atendemos en persona si preferís.
+      </p>
+    </div>
+
+    <div class="reviews-carousel-wrap">
+      <div class="reviews-grid" id="reviewsCarousel">
+      <div class="review-card">
+        <svg class="review-google-badge" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+        <div class="review-top">
+          <span class="review-avatar" style="background:#1E9E6B">GF</span>
+          <div>
+            <div class="review-name">Gerardo Flores</div>
+            <div class="review-meta">Local Guide · 12 opiniones · 12 fotos</div>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">“La verdad, la atención 10 puntos. La explicación de todo es súper completa. Te ayudan en todo, te guían y recomiendan. Me fui muy contento y con el vehículo asegurado.”</p>
+      </div>
+
+      <div class="review-card">
+        <svg class="review-google-badge" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+        <div class="review-top">
+          <span class="review-avatar" style="background:#16303F">DB</span>
+          <div>
+            <div class="review-name">Diego Ariel Bertolini</div>
+            <div class="review-meta">Local Guide · 19 opiniones · 4 fotos</div>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">“Excelenteeeee!! sin palabras para agradecer por la ágil gestión, en tiempo y forma, profesionalismo impecable, excelentes personas. Estoy super agradecido y ya voy tratando varios seguros con ellos. Recomendado 100%!”</p>
+      </div>
+
+      <div class="review-card">
+        <svg class="review-google-badge" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+        <div class="review-top">
+          <span class="review-avatar" style="background:#1C7FB0">DL</span>
+          <div>
+            <div class="review-name">Diego Ignacio López</div>
+            <div class="review-meta">Local Guide · 22 opiniones</div>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">“Calidad en la atención, profesionalismo y rapidez, más que conforme. Lo recomiendo sin dudarlo, excelente predisposición de Federico.”</p>
+      </div>
+
+      <div class="review-card">
+        <svg class="review-google-badge" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+        <div class="review-top">
+          <span class="review-avatar" style="background:#3F5122">DB</span>
+          <div>
+            <div class="review-name">Diego Barrero</div>
+            <div class="review-meta">3 opiniones · 1 foto</div>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">“Los contacté por primera vez!! En 10 min me asesoraron, transferí el pago y me mandaron las pólizas!!! Todo muy dinámico por WhatsApp.”</p>
+      </div>
+
+      <div class="review-card">
+        <svg class="review-google-badge" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+        <div class="review-top">
+          <span class="review-avatar" style="background:#5B5B5B">AA</span>
+          <div>
+            <div class="review-name">Andrés Argañaraz</div>
+            <div class="review-meta">2 opiniones</div>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">“Impecable, la verdad contraté mi seguro, presenté todos los papeles y en menos de 15 minutos ya tenía mi póliza activa, una genialidad. La verdad 10 puntos, ojalá respondan igual con los siniestros, muy recomendable.”</p>
+      </div>
+
+      <div class="review-card">
+        <svg class="review-google-badge" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+        <div class="review-top">
+          <span class="review-avatar" style="background:#C7A008">JG</span>
+          <div>
+            <div class="review-name">Julio César Gutiérrez</div>
+            <div class="review-meta">Reseña reciente</div>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">“Excelente atención, Federico su asesor te ayuda y explica en todo momento. De 10”</p>
+      </div>
+
+      <div class="review-card">
+        <svg class="review-google-badge" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+        <div class="review-top">
+          <span class="review-avatar" style="background:#0B2C5C">LA</span>
+          <div>
+            <div class="review-name">Leandro Aguirre</div>
+            <div class="review-meta">Reseña reciente</div>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">“Excelentes precios y lo mejor es la atención personalizada! Totalmente recomendable!”</p>
+      </div>
+      </div>
+
+      <div class="reviews-arrows">
+        <button type="button" class="reviews-arrow" id="reviewsPrev" aria-label="Reseña anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="reviews-arrow" id="reviewsNext" aria-label="Siguiente reseña">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="reviews-cta">
+      <a data-resenas="cta" href="https://share.google/FKoVPN6xMnoxpNicn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+        Ver todas las reseñas en Google
+      </a>
+    </div>
   </div>
 </section>
 
@@ -934,6 +1110,15 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
 (function(){
   document.querySelectorAll('[data-diag]').forEach(function(a){ a.addEventListener('click',function(){
     if(typeof gtag==='function') gtag('event','click_diagnostico',{origen:'art_'+a.getAttribute('data-diag')}); }); });
+})();
+
+/* Reseñas: carrusel y eventos */
+(function(){
+  var tr=document.getElementById("reviewsCarousel"), p=document.getElementById("reviewsPrev"), n=document.getElementById("reviewsNext");
+  if(tr&&p&&n){ var st=function(){ var c=tr.querySelector(".review-card"); return c?c.getBoundingClientRect().width+18:300; };
+    p.addEventListener("click",function(){ tr.scrollBy({left:-st(),behavior:"smooth"}); });
+    n.addEventListener("click",function(){ tr.scrollBy({left:st(),behavior:"smooth"}); }); }
+  [].forEach.call(document.querySelectorAll("[data-resenas]"),function(a){ a.addEventListener("click",function(){ if(typeof gtag==="function") gtag("event","click_ver_resenas",{origen:"art_"+a.getAttribute("data-resenas")}); }); });
 })();
 
 /* ===== Cotizador de ART ===== */
