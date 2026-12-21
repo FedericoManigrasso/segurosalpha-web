@@ -37,7 +37,7 @@ gtag('config', 'G-VB8CSM4ZNW');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261217b">
+<link rel="stylesheet" href="css/site.css?v=20261221">
 <style>
 /* ---------- Footer: organismo de control (SSN) ---------- */
 .footer-ssn{
@@ -115,6 +115,19 @@ color:#fff;font-size:13.5px;font-weight:700;
 .nac-online-or{margin:10px 0 0;max-width:520px;font-size:13px;color:var(--ink-soft);line-height:1.5;}
 .nac-online-or strong{color:var(--navy-deep);}
 @media (max-width:560px){ .nac-online strong{font-size:15px;} .nac-online-cta{align-self:stretch;text-align:center;} }
+/* ---------- Celular: el cotizador va primero; Nación y Moto, debajo ---------- */
+@media (max-width:920px){
+.hero-auto{padding-top:34px;}
+.hero-auto .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0;}
+.hero-auto .auto-copy{display:contents;}
+.hero-auto .auto-copy > *{order:2;}
+.hero-auto .auto-copy > h1,.hero-auto .auto-copy > .lead{order:0;}
+.hero-auto .auto-copy > h1{margin:0 0 10px;}
+.hero-auto .auto-copy > .lead{margin:0 0 18px;font-size:15.5px;line-height:1.5;}
+.hero-auto .auto-copy > .eyebrow,.hero-auto .auto-copy > .promo-badge,.hero-auto .auto-copy > .nac-online-or{display:none;}
+.hero-auto .quote-wrap{order:1;}
+.hero-auto .nac-online,.hero-auto .moto-switch{max-width:none;}
+}
 /* ---------- Acceso a la pagina de Moto ---------- */
 .moto-switch{
 display:flex;align-items:center;gap:12px;margin:18px 0 18px;max-width:520px;
@@ -376,7 +389,7 @@ color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;
         <div class="mega" id="megaSeguros">
           <div class="mega-grid">
             <div class="mega-col">
-              <div class="mega-title">Para vos y tu familia</div>
+              <div class="mega-title">Para vos</div>
               <a class="mega-item" href="seguro-auto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7M5.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Auto</span><span class="mega-desc">Terceros completo o todo riesgo</span></span></a>
               <a class="mega-item" href="seguro-moto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Moto</span><span class="mega-desc">Cotizá online o con un asesor</span></span></a>
               <a class="mega-item" href="seguro-hogar.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Hogar</span><span class="mega-desc">Incendio, robo y daños</span></span></a>
@@ -384,19 +397,17 @@ color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;
               <a class="mega-item" href="seguro-vida.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de Vida</span><span class="mega-desc">El futuro de tu familia</span></span></a>
               <a class="mega-item" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span><span class="mega-txt"><span class="mega-name">Accidentes Personales</span><span class="mega-desc">Cobertura para vos y tu actividad</span></span></a>
               <a class="mega-item" href="asistencia-al-viajero.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mega-txt"><span class="mega-name">Asistencia al Viajero</span><span class="mega-desc">PAX y Universal Assistance</span></span></a>
+              <a class="mega-item" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span><span class="mega-txt"><span class="mega-name">Autos para Uber y apps</span><span class="mega-desc">Uber, DiDi, Cabify y más</span></span></a>
             </div>
             <div class="mega-col">
               <div class="mega-title">Para tu empresa</div>
-              <a class="mega-item is-biz" href="seguros-comerciales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M9 20v-6h6v6"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros para tu PYME</span><span class="mega-desc">Comercios, oficinas y empresas</span></span></a>
               <a class="mega-item is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="mega-txt"><span class="mega-name">Integral de Comercio</span><span class="mega-desc">Incendio, robo y RC para tu local</span></span></a>
               <a class="mega-item is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros Industriales</span><span class="mega-desc">Todo riesgo operativo, RC y técnico</span></span></a>
               <a class="mega-item is-biz" href="seguro-de-flotas.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de flotas</span><span class="mega-desc">Autos, utilitarios y camiones de tu empresa</span></span></a>
               <a class="mega-item is-biz" href="art-riesgos-del-trabajo.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 0 1 16 0M2 15h20v2H2zM10 7.5V5h4v2.5M9 15v-4M15 15v-4"/></svg></span><span class="mega-txt"><span class="mega-name">ART</span><span class="mega-desc">Riesgos del trabajo, con cotizador online</span></span></a>
               <a class="mega-item is-biz" href="seguro-responsabilidad-civil-profesional.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></span><span class="mega-txt"><span class="mega-name">RC Profesional</span><span class="mega-desc">Mala praxis médica y profesiones</span></span></a>
               <a class="mega-item is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span><span class="mega-txt"><span class="mega-name">Cauciones y garantías</span><span class="mega-desc">Garantía de alquiler y cauciones</span></span></a>
-              <a class="mega-item is-biz" href="seguros-por-rubro.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros por rubro</span><span class="mega-desc">Constructoras, industrias, gastronomía y más</span></span></a>
-              <a class="mega-item is-biz" href="diagnostico-seguros-empresa.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg></span><span class="mega-txt"><span class="mega-name">Diagnóstico de riesgos</span><span class="mega-desc">¿Tu empresa está bien asegurada? Gratis</span></span></a>
-              <a class="mega-item is-biz" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span><span class="mega-txt"><span class="mega-name">Apps de transporte</span><span class="mega-desc">Para conductores de aplicaciones</span></span></a>
+              <a class="mega-all" href="seguros-comerciales.html">Ver todo para empresas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
             <div class="mega-promo">
               <span class="mega-promo-tag">Cotizador online</span>
@@ -442,7 +453,7 @@ color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;
 
   <div class="hdr-mpanel" id="mobileNavPanel">
     <div class="hdr-mscroll">
-      <div class="hdr-mtitle">Seguros</div>
+      <div class="hdr-mtitle">Para vos</div>
       <div class="hdr-mgrid">
         <a class="hdr-mcard" href="seguro-auto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7M5.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg></span>Auto</a>
         <a class="hdr-mcard" href="seguro-moto.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17l4-7h5l3 7M9 10L8 7H6M14 10l2-3h2"/></svg></span>Moto</a>
@@ -451,17 +462,20 @@ color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;
         <a class="hdr-mcard" href="seguro-vida.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Vida</a>
         <a class="hdr-mcard" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span>Accidentes</a>
         <a class="hdr-mcard" href="asistencia-al-viajero.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>Viajero</a>
-        <a class="hdr-mcard is-biz" href="seguros-comerciales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M9 20v-6h6v6"/></svg></span>PYME</a>
-        <a class="hdr-mcard is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span>Comercio</a>
-        <a class="hdr-mcard is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span>Industriales</a>
-        <a class="hdr-mcard is-biz" href="seguro-de-flotas.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span>Flotas</a>
-        <a class="hdr-mcard is-biz" href="art-riesgos-del-trabajo.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 0 1 16 0M2 15h20v2H2zM10 7.5V5h4v2.5M9 15v-4M15 15v-4"/></svg></span>ART</a>
-        <a class="hdr-mcard is-biz" href="seguro-responsabilidad-civil-profesional.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></span>RC Profesional</a>
-        <a class="hdr-mcard is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span>Caución</a>
-        <a class="hdr-mcard is-biz" href="seguros-por-rubro.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span>Por rubro</a>
-        <a class="hdr-mcard is-biz" href="diagnostico-seguros-empresa.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"/></svg></span>Diagnóstico</a>
-        <a class="hdr-mcard is-biz" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span>Apps</a>
+        <a class="hdr-mcard" href="seguro-apps-transporte.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span>Uber y apps</a>
       </div>
+      <details class="hdr-mbiz">
+        <summary><span><b>Para tu empresa</b><small>Comercios, ART, flotas y más</small></span></summary>
+        <div class="hdr-mgrid">
+          <a class="hdr-mcard is-biz" href="seguro-integral-comercio.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5S13 10.4 13 9c0 1.4 1.1 2.5 2.5 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span>Comercios</a>
+          <a class="hdr-mcard is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span>Industrias</a>
+          <a class="hdr-mcard is-biz" href="seguro-de-flotas.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span>Flotas</a>
+          <a class="hdr-mcard is-biz" href="art-riesgos-del-trabajo.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 0 1 16 0M2 15h20v2H2zM10 7.5V5h4v2.5M9 15v-4M15 15v-4"/></svg></span>ART</a>
+          <a class="hdr-mcard is-biz" href="seguro-responsabilidad-civil-profesional.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></span>RC Profesional</a>
+          <a class="hdr-mcard is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span>Cauciones</a>
+        </div>
+        <a class="hdr-mall" href="seguros-comerciales.html">Ver todo para empresas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </details>
       <nav class="hdr-mlinks" aria-label="Menú">
         <a href="asistencia-remolque.html">Asistencia y Remolque</a>
         <a href="denuncia-online.html">Denuncia Online</a>
@@ -493,6 +507,8 @@ color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;
       burger.setAttribute("aria-expanded", o ? "true" : "false");
       burger.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú");
       document.documentElement.classList.toggle("hdr-lock", o);
+      /* el panel arranca siempre debajo de la barra, aunque haya un aviso arriba */
+      panel.style.top = o ? Math.round(burger.closest(".hdr-bar").getBoundingClientRect().bottom + 8) + "px" : "";
     }
   }
   if(window.MutationObserver){
@@ -533,7 +549,7 @@ color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;
 <section class="hero hero-auto hero-under" id="cotizador">
   <div class="hero-spacer" aria-hidden="true"></div>
 <div class="wrap hero-grid">
-<div>
+<div class="auto-copy">
 <span class="eyebrow"><span class="dot"></span>Seguro de Auto · Lanús y Zona Sur</span>
 <h1>Cotizá y compará en minutos <span class="accent">el seguro de tu auto.</span></h1>
 <span class="promo-badge">
@@ -746,7 +762,7 @@ Tus datos están protegidos: solo los usamos para contactarte con tu cotización
 </div>
 <a class="qc-rating" id="qcRating" href="#resenas">
 <span class="qc-rating-stars">★★★★★</span>
-<span><strong>5.0</strong> · +140 reseñas en Google</span>
+<span><strong>5.0</strong> · +150 reseñas en Google</span>
 <span class="qc-rating-link">Ver reseñas ↓</span>
 </a>
 </div>
@@ -760,7 +776,7 @@ Tus datos están protegidos: solo los usamos para contactarte con tu cotización
 <div class="reviews-rating">
 <span class="stars">★★★★★</span>
 <span class="rating-number">5.0</span>
-<span class="rating-source">en +140 reseñas de Google</span>
+<span class="rating-source">en +150 reseñas de Google</span>
 </div>
 <p class="reviews-office">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
