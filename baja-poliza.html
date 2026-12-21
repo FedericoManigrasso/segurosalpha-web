@@ -400,7 +400,8 @@
         </div>
 
         <div class="form-error" id="formError" role="alert"></div>
-      </form>
+      <a class="sello-ssn-mini" href="https://seguro2.ssn.gob.ar/sujetoshabilitados/Consulta/ProductoresActivos" target="_blank" rel="noopener" data-ev="verificar_matricula_ssn" title="Consultá la matrícula en el registro público de la SSN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/></svg><b>Productor matriculado · SSN N.º 84145</b><span>Verificar ↗</span></a>
+</form>
 
       <!-- Constancia en pantalla -->
       <div class="baja-ok" id="bajaOk" aria-live="polite">
@@ -461,6 +462,21 @@
         title="Ubicación de Alpha Consultora de Seguros &amp; Servicios en Lanús Este">
       </iframe>
       <a class="footer-map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x95bccd8105bf2873:0xf9c38009fc0d21af" target="_blank" rel="noopener">Ver cómo llegar en Google Maps →</a>
+    </div>
+      <div class="sello-ssn" role="note" aria-label="Matrícula de Productor Asesor de Seguros">
+      <div class="sello-ssn-main">
+        <div class="sello-ssn-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/></svg></div>
+        <div class="sello-ssn-txt">
+          <span class="sello-ssn-kicker">Productor Asesor de Seguros matriculado</span>
+          <strong>Matrícula SSN N.º 84145</strong>
+          <span class="sello-ssn-sub">Más de 25 años · Trabajamos con 13 aseguradoras autorizadas por la SSN</span>
+          <a href="https://seguro2.ssn.gob.ar/sujetoshabilitados/Consulta/ProductoresActivos" target="_blank" rel="noopener" data-ev="verificar_matricula_ssn">Verificá la matrícula en la SSN ↗</a>
+        </div>
+      </div>
+      <div class="sello-ssn-org">
+        <img src="img/SSN_Argentina_logo.png" alt="Superintendencia de Seguros de la Nación" width="205" height="34" loading="lazy">
+        <span>Organismo de control: <a href="https://www.ssn.gob.ar" target="_blank" rel="noopener">www.ssn.gob.ar</a><br>Atención al asegurado: 0-800-666-8400</span>
+      </div>
     </div>
   </div>
 </footer>
@@ -651,5 +667,6 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
   a.addEventListener("click", ()=>{ if(typeof gtag === "function") gtag("event","click_instagram",{ origen: a.id.replace("IgLink","") }); });
 });
 </script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-ev=verificar_matricula_ssn]");if(a&&typeof gtag==="function")gtag("event","verificar_matricula_ssn",{ubicacion:a.classList.contains("sello-ssn-mini")?"formulario":"pie"});});</script>
 </body>
 </html>

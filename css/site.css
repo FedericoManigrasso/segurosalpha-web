@@ -1463,3 +1463,61 @@
     .hero-under{margin-top:-72px;}
     .hero-spacer{height:72px;}
   }
+
+  /* ---------- Sello de matrícula SSN (pie y formularios) ---------- */
+  .sello-ssn{
+    display:flex; align-items:center; gap:18px 26px; flex-wrap:wrap;
+    margin-top:26px; padding:18px 22px;
+    border:1.5px solid var(--line); border-radius:16px;
+    background:linear-gradient(180deg,#FFFFFF,#F6FAFC);
+  }
+  .sello-ssn-main{display:flex; align-items:center; gap:14px; flex:1 1 320px; min-width:0;}
+  .sello-ssn-badge{
+    flex:none; width:48px; height:48px; border-radius:50%;
+    display:grid; place-items:center;
+    background:#E8F3F9; color:var(--cyan-deep);
+    box-shadow:inset 0 0 0 1.5px rgba(28,127,176,.25);
+  }
+  .sello-ssn-badge svg{width:26px; height:26px;}
+  .sello-ssn-txt{display:flex; flex-direction:column; gap:2px; line-height:1.35;}
+  .sello-ssn-kicker{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft);}
+  .sello-ssn-txt strong{font-size:16px; color:var(--navy); font-weight:800;}
+  .sello-ssn-sub{font-size:12.5px; color:var(--ink-soft);}
+  .sello-ssn-txt a{font-size:13px; font-weight:700; color:var(--cyan-deep); text-decoration:none; margin-top:3px;}
+  .sello-ssn-txt a:hover{text-decoration:underline;}
+  .sello-ssn-org{
+    display:flex; align-items:center; gap:14px; flex:0 1 auto;
+    padding-left:24px; border-left:1px solid var(--line);
+  }
+  .sello-ssn-org img{height:34px; width:auto; flex:none;}
+  .sello-ssn-org span{font-size:12px; color:var(--ink-soft); line-height:1.55;}
+  .sello-ssn-org a{color:var(--cyan-deep); font-weight:600; text-decoration:none;}
+  @media (max-width:720px){
+    .sello-ssn{padding:16px;}
+    .sello-ssn-org{padding-left:0; border-left:0; padding-top:14px; border-top:1px solid var(--line); flex-basis:100%; flex-wrap:wrap;}
+  }
+
+  .sello-ssn-mini{
+    grid-column:1/-1;
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 8px;
+    width:100%; margin:14px 0 0; padding:9px 12px;
+    border:1px dashed rgba(28,127,176,.35); border-radius:10px;
+    font-size:12.5px; line-height:1.35; color:var(--ink-soft);
+    text-decoration:none; text-align:center; box-sizing:border-box;
+  }
+  .sello-ssn-mini svg{width:16px; height:16px; color:var(--cyan-deep); flex:none;}
+  .sello-ssn-mini b{color:var(--navy); font-weight:700;}
+  .sello-ssn-mini span{color:var(--cyan-deep); font-weight:700; white-space:nowrap;}
+  .sello-ssn-mini:hover span{text-decoration:underline;}
+
+  /* Páginas de empresas (fondo negro) */
+  body.rb-premium .sello-ssn{background:#101317; border-color:rgba(255,255,255,.09);}
+  body.rb-premium .sello-ssn-badge{background:rgba(126,195,236,.12); color:#7EC3EC; box-shadow:inset 0 0 0 1.5px rgba(126,195,236,.3);}
+  body.rb-premium .sello-ssn-kicker,body.rb-premium .sello-ssn-sub,body.rb-premium .sello-ssn-org span{color:#9BA8B2;}
+  body.rb-premium .sello-ssn-txt strong{color:#fff;}
+  body.rb-premium .sello-ssn-txt a,body.rb-premium .sello-ssn-org a{color:#7EC3EC;}
+  body.rb-premium .sello-ssn-org{border-color:rgba(255,255,255,.09);}
+  body.rb-premium .sello-ssn-org img{background:#fff; padding:5px 8px; border-radius:8px;}
+  body.rb-premium .sello-ssn-mini{border-color:rgba(126,195,236,.35); color:#9BA8B2;}
+  body.rb-premium .sello-ssn-mini svg,body.rb-premium .sello-ssn-mini span{color:#7EC3EC;}
+  body.rb-premium .sello-ssn-mini b{color:#fff;}
