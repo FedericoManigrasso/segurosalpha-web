@@ -193,6 +193,7 @@
   .dg-item.warn .st{background:#C98A00;}
   .dg-item b{display:block;font-size:15px;color:var(--navy-deep);margin-bottom:3px;}
   .dg-item p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.55;}
+  .dg-item .dg-link{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--cyan-deep);}
   .dg-sub{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:22px 0 10px;}
   .dg-lead{margin-top:26px;border-top:1.5px dashed var(--line);padding-top:24px;}
   .dg-lead h3{font-size:20px;color:var(--navy-deep);margin:0 0 6px;}
@@ -319,6 +320,7 @@
   body.rb-premium .dg-item.miss{background:rgba(255,107,74,.07);border-color:rgba(255,107,74,.28);}
   body.rb-premium .dg-item.warn{background:rgba(232,186,92,.07);border-color:rgba(232,186,92,.28);}
   body.rb-premium .dg-item b{color:#fff;} body.rb-premium .dg-item p{color:var(--pm);}
+  body.rb-premium .dg-item .dg-link{color:var(--pa);}
   body.rb-premium .dg-lead{border-top-color:rgba(255,255,255,.12);}
   body.rb-premium .dg-actions .pdf{background:#fff;color:#08090B;}
   body.rb-premium .dg-actions .print{background:transparent;border-color:rgba(255,255,255,.28);color:#fff;}
@@ -398,9 +400,10 @@
               <a class="mega-item is-biz" href="seguros-industriales.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10H3zM7 17h2M12 17h2M17 17h1"/></svg></span><span class="mega-txt"><span class="mega-name">Seguros Industriales</span><span class="mega-desc">Todo riesgo operativo, RC y técnico</span></span></a>
               <a class="mega-item is-biz" href="seguro-de-flotas.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><span class="mega-txt"><span class="mega-name">Seguro de flotas</span><span class="mega-desc">Autos, utilitarios y camiones de tu empresa</span></span></a>
               <a class="mega-item is-biz" href="art-riesgos-del-trabajo.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 0 1 16 0M2 15h20v2H2zM10 7.5V5h4v2.5M9 15v-4M15 15v-4"/></svg></span><span class="mega-txt"><span class="mega-name">ART</span><span class="mega-desc">Riesgos del trabajo, con cotizador online</span></span></a>
+              <a class="mega-item is-biz" href="seguro-accidentes.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span><span class="mega-txt"><span class="mega-name">Accidentes para independientes</span><span class="mega-desc">Si trabajás sin ART o te piden la póliza</span></span></a>
               <a class="mega-item is-biz" href="seguro-responsabilidad-civil-profesional.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></span><span class="mega-txt"><span class="mega-name">RC Profesional</span><span class="mega-desc">Mala praxis médica y profesiones</span></span></a>
               <a class="mega-item is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span><span class="mega-txt"><span class="mega-name">Cauciones y garantías</span><span class="mega-desc">Garantía de alquiler y cauciones</span></span></a>
-              <a class="mega-diag" href="diagnostico-seguros-empresa.html" onclick="typeof gtag==='function'&&gtag('event','click_diagnostico',{origen:'menu'})"><span class="mega-diag-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M9 3h6v3.5H9zM8.8 13.8l2.3 2.3 4.2-4.6"/></svg></span><span class="mega-diag-txt"><b>¿Tu empresa está bien asegurada?</b><small>Diagnóstico gratis en 2 minutos</small></span><span class="mega-diag-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+              <a class="mega-diag" href="diagnostico-seguros-empresa.html" onclick="typeof gtag==='function'&&gtag('event','click_diagnostico',{origen:'menu'})"><span class="mega-diag-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M9 3h6v3.5H9zM8.8 13.8l2.3 2.3 4.2-4.6"/></svg></span><span class="mega-diag-txt"><b>¿Tu empresa está bien asegurada?</b><small>Diagnóstico gratis, también si sos independiente</small></span><span class="mega-diag-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
               <a class="mega-all" href="seguros-comerciales.html">Ver todo para empresas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
             <div class="mega-promo">
@@ -467,8 +470,9 @@
           <a class="hdr-mcard is-biz" href="art-riesgos-del-trabajo.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 0 1 16 0M2 15h20v2H2zM10 7.5V5h4v2.5M9 15v-4M15 15v-4"/></svg></span>ART</a>
           <a class="hdr-mcard is-biz" href="seguro-responsabilidad-civil-profesional.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></span>RC Profesional</a>
           <a class="hdr-mcard is-biz" href="seguros-caucion.html"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/></svg></span>Cauciones</a>
+          <a class="hdr-mcard is-biz" href="seguro-accidentes.html" style="grid-column:1/-1"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3zM12 9v6M9 12h6"/></svg></span>Accidentes para independientes</a>
         </div>
-        <a class="mega-diag" href="diagnostico-seguros-empresa.html" onclick="typeof gtag==='function'&&gtag('event','click_diagnostico',{origen:'menu_celular'})"><span class="mega-diag-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M9 3h6v3.5H9zM8.8 13.8l2.3 2.3 4.2-4.6"/></svg></span><span class="mega-diag-txt"><b>¿Tu empresa está bien asegurada?</b><small>Diagnóstico gratis en 2 minutos</small></span><span class="mega-diag-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="mega-diag" href="diagnostico-seguros-empresa.html" onclick="typeof gtag==='function'&&gtag('event','click_diagnostico',{origen:'menu_celular'})"><span class="mega-diag-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M9 3h6v3.5H9zM8.8 13.8l2.3 2.3 4.2-4.6"/></svg></span><span class="mega-diag-txt"><b>¿Tu empresa está bien asegurada?</b><small>Diagnóstico gratis, también si sos independiente</small></span><span class="mega-diag-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a class="hdr-mall" href="seguros-comerciales.html">Ver todo para empresas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </details>
       <nav class="hdr-mlinks" aria-label="Menú">
@@ -547,14 +551,14 @@
   <div class="wrap">
     <span class="eyebrow"><span class="dot"></span>Diagnóstico gratis · 2 minutos</span>
     <h1>¿Tu empresa está bien asegurada?</h1>
-    <p>Respondé 11 preguntas rápidas sobre tu actividad y obtené al instante un diagnóstico: qué seguros son obligatorios para vos, cuáles te suelen exigir, cuáles te faltan y dónde podés estar infraasegurado.</p>
+    <p>Respondé unas pocas preguntas sobre tu actividad, tengas una empresa o trabajes por tu cuenta, y obtené al instante un diagnóstico: qué seguros son obligatorios para vos, cuáles te suelen exigir, cuáles te faltan y dónde podés estar infraasegurado.</p>
   </div>
 </section>
 
 <div class="wrap">
   <div class="dg-box" id="dg">
     <div id="dgQuiz">
-      <div class="dg-prog"><span id="dgCount">1 de 10</span><div class="dg-bar"><i id="dgBar"></i></div></div>
+      <div class="dg-prog"><span id="dgCount">1 de 11</span><div class="dg-bar"><i id="dgBar"></i></div></div>
       <div class="dg-q" id="dgQ"></div>
       <div class="dg-err" id="dgErr"></div>
       <div class="dg-nav"><button type="button" class="dg-back" id="dgBack">← Volver</button><button type="button" class="dg-next" id="dgNext">Siguiente →</button></div>
@@ -569,12 +573,12 @@
       <div id="dgOk"></div>
 
       <div class="dg-lead" id="dgLead">
-        <h3>Recibí tu checklist y la revisión de un asesor</h3>
-        <p>Dejanos tus datos y descargá al instante el <b>checklist de seguros para empresas por rubro</b>. Un productor matriculado revisa tu diagnóstico y te escribe con una propuesta para cubrir los huecos. Sin compromiso.</p>
+        <h3 id="dgLeadT">Recibí tu checklist y la revisión de un asesor</h3>
+        <p id="dgLeadP">Dejanos tus datos y descargá al instante el <b>checklist de seguros para empresas por rubro</b>. Un productor matriculado revisa tu diagnóstico y te escribe con una propuesta para cubrir los huecos. Sin compromiso.</p>
         <form class="rb-form" id="dgForm" novalidate>
           <div class="row2">
             <div><label for="dNombre">Nombre y apellido</label><input id="dNombre" name="Nombre" autocomplete="name" required></div>
-            <div><label for="dEmpresa">Empresa</label><input id="dEmpresa" name="Empresa" autocomplete="organization"></div>
+            <div><label for="dEmpresa" id="dEmpresaL">Empresa</label><input id="dEmpresa" name="Empresa" autocomplete="organization"></div>
           </div>
           <div class="row2">
             <div><label for="dWa">WhatsApp</label><input id="dWa" name="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 1234 5678" required></div>
@@ -590,7 +594,7 @@
       </div>
 
       <div class="dg-unlock" id="dgUnlock" hidden>
-        <strong>¡Listo! Tu checklist está disponible.</strong>
+        <strong id="dgUnlockT">¡Listo! Tu checklist está disponible.</strong>
         <p>Un asesor de Alpha Group va a revisar tu diagnóstico y te va a escribir por WhatsApp.</p>
         <div class="dg-actions">
           <a class="pdf" href="checklist-seguros-empresas-alpha.pdf" target="_blank" rel="noopener" id="dgPdf" download>Descargar checklist (PDF)</a>
@@ -696,9 +700,9 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
 
 
 (function(){
-  var RUBROS={comercio:'Comercio / local',gastronomia:'Gastronomía',constructoras:'Construcción',industrias:'Industria / metalúrgica',talleres:'Taller mecánico',transporte:'Transporte / logística',consultorios:'Consultorio médico / odontológico',clinicas:'Clínica / centro médico',educacion:'Colegio / establecimiento educativo',servicios:'Oficina / servicios profesionales',otro:'Otro'};
+  var RUBROS={independiente:'Trabajador independiente',comercio:'Comercio / local',gastronomia:'Gastronomía',constructoras:'Construcción',industrias:'Industria / metalúrgica',talleres:'Taller mecánico',transporte:'Transporte / logística',consultorios:'Consultorio médico / odontológico',clinicas:'Clínica / centro médico',educacion:'Colegio / establecimiento educativo',servicios:'Oficina / servicios profesionales',otro:'Otro'};
   var Q=[
-    {id:'rubro',t:'¿A qué se dedica tu empresa?',h:'Elegí la actividad principal.',type:'one',o:[['comercio','Comercio / local'],['gastronomia','Gastronomía','Restaurante, bar, cafetería, panadería'],['constructoras','Construcción','Constructora, contratista, montajes'],['industrias','Industria','Fábrica, metalúrgica, taller industrial'],['talleres','Taller mecánico','Mecánica, chapa y pintura, gomería'],['transporte','Transporte / logística','Fletes, cargas, distribución'],['consultorios','Consultorio médico','Médicos, odontólogos, kinesiólogos'],['clinicas','Clínica / centro médico','Clínica, sanatorio, centro de diagnóstico'],['educacion','Colegio / educación','Colegio, jardín, instituto'],['servicios','Oficina / servicios','Estudio, consultora, agencia'],['otro','Otra actividad']]},
+    {id:'rubro',t:'¿A qué te dedicás?',h:'Elegí tu actividad principal o la de tu empresa.',type:'one',o:[['independiente','Trabajo por mi cuenta','Monotributista, autónomo, oficio o profesional'],['comercio','Comercio / local'],['gastronomia','Gastronomía','Restaurante, bar, cafetería, panadería'],['constructoras','Construcción','Constructora, contratista, montajes'],['industrias','Industria','Fábrica, metalúrgica, taller industrial'],['talleres','Taller mecánico','Mecánica, chapa y pintura, gomería'],['transporte','Transporte / logística','Fletes, cargas, distribución'],['consultorios','Consultorio médico','Médicos, odontólogos, kinesiólogos'],['clinicas','Clínica / centro médico','Clínica, sanatorio, centro de diagnóstico'],['educacion','Colegio / educación','Colegio, jardín, instituto'],['servicios','Oficina / servicios','Estudio, consultora, agencia'],['otro','Otra actividad']]},
     {id:'emp',t:'¿Cuántas personas trabajan en relación de dependencia?',h:'Sin contar socios ni monotributistas.',type:'one',o:[['0','Ninguna'],['1','1 a 5'],['6','6 a 20'],['21','21 a 50'],['51','Más de 50']]},
     {id:'local',t:'¿Dónde funciona la empresa?',type:'one',o:[['propio','En un local, oficina o planta propia'],['alquilado','En un local, oficina o planta alquilada'],['sin','No tengo local','Trabajo en obras o en domicilio de clientes']]},
     {id:'publico',t:'¿Reciben clientes, proveedores o visitas en el lugar?',type:'one',o:[['si','Sí'],['no','No']]},
@@ -710,15 +714,28 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
     {id:'tiene',t:'¿Qué seguros tiene hoy la empresa?',h:'Marcá todos los que correspondan.',type:'many',o:[['art','ART'],['vida','Seguro de Vida Obligatorio'],['integral','Integral de Comercio o Incendio'],['tro','Todo Riesgo Operativo'],['rc','Responsabilidad Civil'],['rcprof','RC Profesional / mala praxis'],['auto','Seguro de los vehículos'],['tecnico','Seguro Técnico (máquinas/equipos)'],['transporte','Transporte de mercaderías'],['caucion','Caución'],['ap','Accidentes Personales'],['dyo','D&O (directores)'],['trc','Todo Riesgo Construcción'],['garage','RC de garage'],['ninguno','Ninguno / no sé']]},
     {id:'sumas',t:'¿Cuándo actualizaron por última vez las sumas aseguradas?',h:'El valor por el que está asegurado el edificio, las máquinas o la mercadería.',type:'one',o:[['anio','En el último año'],['mas','Hace más de un año'],['nunca','Nunca las revisamos'],['nose','No sé']]}
   ];
+  /* Camino propio para quien trabaja por su cuenta */
+  var QI=[
+    Q[0],
+    {id:'oficio',t:'¿Qué tipo de trabajo hacés?',type:'one',o:[['obra','Oficios y obras','Albañil, electricista, gasista, plomero, pintor'],['servicios','Servicios y mantenimiento','Limpieza, jardinería, técnico, instalaciones'],['profesional','Profesional','Abogado, contador, arquitecto, ingeniero'],['salud','Profesional de la salud','Médico, odontólogo, kinesiólogo, enfermero'],['fletes','Fletes y reparto','Mercadería, paquetería, mensajería'],['chofer','Chofer de apps o traslados','Uber, DiDi, Cabify, remis'],['otro','Otra actividad']]},
+    {id:'lugar',t:'¿Dónde trabajás la mayor parte del tiempo?',type:'one',si:function(){return A.oficio!=='fletes'&&A.oficio!=='chofer'},o:[['obras','En obras, empresas o consorcios'],['domicilio','En casas de clientes'],['local','En mi local, oficina o consultorio'],['casa','Desde mi casa']]},
+    {id:'exige',t:'¿Te piden un seguro para dejarte entrar a trabajar?',h:'La cláusula de no repetición evita que tu aseguradora le reclame a quien te contrata lo que pagó por tu accidente.',type:'one',o:[['clausula','Sí, con cláusula de no repetición'],['si','Sí, me piden un seguro'],['no','No me lo piden'],['nose','No sé']]},
+    {id:'ayud',t:'¿Trabaja alguien con vos?',type:'one',o:[['solo','Trabajo solo'],['ayud','Tengo ayudantes o colaboradores','Monotributistas o por trabajo'],['emp','Tengo empleados','En relación de dependencia'],['ambos','Las dos cosas','Empleados y colaboradores']]},
+    {id:'herr',t:'¿Usás herramientas o equipos de valor?',h:'Los que te costaría reponer si se rompen o te los roban.',type:'one',o:[['si','Sí'],['no','No']]},
+    {id:'vehi',t:'¿Usás un vehículo propio para trabajar?',type:'one',o:[['auto','Sí, auto, camioneta o utilitario'],['moto','Sí, moto'],['no','No']]},
+    {id:'tiene',t:'¿Qué seguros tenés hoy?',h:'Marcá todos los que correspondan.',type:'many',o:[['ap','Accidentes Personales'],['rc','Responsabilidad Civil'],['rcprof','RC Profesional / mala praxis'],['auto','Seguro del vehículo'],['tecnico','Seguro de herramientas o equipos'],['integral','Seguro del local u oficina'],['transporte','Transporte de mercaderías'],['art','ART de mis empleados'],['vida','Seguro de Vida Obligatorio'],['ninguno','Ninguno / no sé']]}
+  ];
   var A={tiene:[]}, i=0;
+  function indep(){ return A.rubro==='independiente'; }
+  function flujo(){ return indep() ? QI.filter(function(q){return !q.si||q.si()}) : Q; }
   var $=function(id){return document.getElementById(id)};
   try{ var pr=new URLSearchParams(location.search).get('rubro'); if(pr && RUBROS[pr]) A.rubro=pr; }catch(e){}
   var started=false;
 
   function render(){
-    var q=Q[i]; $('dgErr').textContent='';
-    $('dgCount').textContent=(i+1)+' de '+Q.length;
-    $('dgBar').style.width=(i/Q.length*100)+'%';
+    var F=flujo(), q=F[i]; $('dgErr').textContent='';
+    $('dgCount').textContent=(i+1)+' de '+F.length;
+    $('dgBar').style.width=(i/F.length*100)+'%';
     var html='<h2>'+q.t+'</h2>'+(q.h?'<p class="hint">'+q.h+'</p>':'<p class="hint"></p>')+'<div class="dg-opts">';
     q.o.forEach(function(o){
       var sel=q.type==='many' ? A.tiene.indexOf(o[0])>-1 : A[q.id]===o[0];
@@ -726,12 +743,12 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
     });
     $('dgQ').innerHTML=html+'</div>';
     $('dgBack').style.visibility=i?'visible':'hidden';
-    $('dgNext').textContent=i===Q.length-1?'Ver mi diagnóstico →':'Siguiente →';
+    $('dgNext').textContent=i===F.length-1?'Ver mi diagnóstico →':'Siguiente →';
     $('dgNext').style.display=q.type==='many'?'':'none';
     $('dgQ').querySelectorAll('.dg-opt').forEach(function(b){ b.addEventListener('click',function(){
       var v=b.getAttribute('data-v');
       if(!started){started=true; if(typeof gtag==='function') gtag('event','diagnostico_inicio',{rubro:A.rubro||''});}
-      if(q.type==='one'){ A[q.id]=v; render(); setTimeout(next,180); }
+      if(q.type==='one'){ if(q.id==='rubro' && (v==='independiente')!==indep()) A.tiene=[]; A[q.id]=v; render(); setTimeout(next,180); }
       else{
         if(v==='ninguno'){ A.tiene = A.tiene.indexOf('ninguno')>-1?[]:['ninguno']; }
         else{ A.tiene=A.tiene.filter(function(x){return x!=='ninguno'}); var k=A.tiene.indexOf(v); if(k>-1) A.tiene.splice(k,1); else A.tiene.push(v); }
@@ -740,17 +757,42 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
     }); });
   }
   function next(){
-    var q=Q[i];
+    var F=flujo(), q=F[i];
     if(q.type==='many' && !A.tiene.length){ $('dgErr').textContent='Marcá al menos una opción (o "Ninguno / no sé").'; return; }
     if(q.type==='one' && !A[q.id]){ $('dgErr').textContent='Elegí una opción.'; return; }
-    if(i<Q.length-1){ i++; render(); window.scrollTo({top:$('dg').getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'}); }
+    if(i<F.length-1){ i++; render(); window.scrollTo({top:$('dg').getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'}); }
     else results();
   }
   $('dgNext').addEventListener('click',next);
   $('dgBack').addEventListener('click',function(){ if(i>0){i--;render();} });
 
   var R=null;
+  function analyzeIndep(){
+    var has=function(id){return A.tiene.indexOf(id)>-1}, o=A.oficio, L=[];
+    function add(id,name,lvl,w,why,ok,url,cta){ L.push({id:id,name:name,lvl:lvl,w:w,why:why,ok:ok,url:url,cta:cta}); }
+    var transp=o==='fletes'||o==='chofer', enObra=!transp&&A.lugar==='obras', fuera=enObra||(!transp&&A.lugar==='domicilio');
+    var pide=A.exige==='si'||A.exige==='clausula', ayuda=A.ayud==='ayud'||A.ayud==='ambos', emp=A.ayud==='emp'||A.ayud==='ambos';
+    if(emp){
+      add('art','ART para tus empleados','ley',3,'Obligatoria aunque tengas un solo empleado en relación de dependencia (Ley 24.557). No te cubre a vos: para eso están los accidentes personales.',has('art'),'art-riesgos-del-trabajo.html','Cotizar ART');
+      add('vida','Seguro de Vida Obligatorio','ley',3,'Obligatorio para el personal en relación de dependencia (Decreto 1567/74). Es independiente de la ART.',has('vida'));
+    }
+    if(A.vehi!=='no') add('auto','Responsabilidad Civil de tu '+(A.vehi==='moto'?'moto':'vehículo'),'ley',3,'Obligatoria para circular (Ley Nacional de Tránsito 24.449). Declará que lo usás para trabajar: si el uso no coincide con la póliza, podés tener problemas para cobrar un siniestro.',has('auto'),o==='chofer'&&A.vehi==='auto'?'seguro-apps-transporte.html':A.vehi==='moto'?'seguro-moto.html':'seguro-auto.html','Ver el seguro');
+    add('ap',ayuda?'Accidentes Personales para vos y tus ayudantes':'Accidentes Personales',(pide||enObra)?'exig':'rec',3,'Como independiente no tenés ART: si te accidentás trabajando, los gastos médicos y los días sin trabajar corren por tu cuenta. '+(A.exige==='clausula'?'Pedila con cláusula de no repetición a favor de quien te contrata.':(pide||enObra)?'Es la póliza que suelen pedir obras, empresas y consorcios para dejarte entrar.':'Esta póliza cubre muerte, invalidez y asistencia médica, según el plan que elijas.'),has('ap'),'seguro-accidentes.html#cotizador','Cotizar accidentes personales');
+    if(has('ap')&&A.exige==='clausula') add('clausula','Cláusula de no repetición en tu póliza','rev',0,'Confirmá que figure el nombre y el CUIT de cada empresa o consorcio que te la pide. Si cambiás de cliente, hay que actualizarla.',null);
+    if(ayuda) add('ayud',has('ap')?'Tus ayudantes, incluidos en la póliza':'La situación de tus ayudantes','rev',0,(has('ap')?'Revisá que estén todos en la nómina asegurada. ':'')+'Accidentes personales no reemplaza a la ART: si en los hechos trabajan como empleados, corresponde ART. Lo vemos con vos.',null);
+    if(fuera||A.lugar==='local'&&!transp) add('rc','Responsabilidad Civil por tu actividad',pide&&fuera?'exig':'rec',2,fuera?'Responde si tu trabajo le causa un daño a un cliente, a un vecino o a la propiedad donde estás trabajando. Accidentes personales no cubre eso.':'Responde si un cliente o una visita sufre un daño en tu local, oficina o consultorio.',has('rc'));
+    if(o==='salud') add('rcprof','RC Profesional (mala praxis)','exig',3,'Obras sociales, prepagas y clínicas suelen exigirla para atender. Cubre los reclamos de pacientes y la defensa legal.',has('rcprof'),'seguro-responsabilidad-civil-profesional.html','Ver RC Profesional');
+    if(o==='profesional') add('rcprof','RC Profesional','rec',2,'Cubre los reclamos de clientes por errores u omisiones en tu trabajo profesional, y la defensa legal.',has('rcprof'),'seguro-responsabilidad-civil-profesional.html','Ver RC Profesional');
+    if(o==='fletes') add('transporte','Transporte de mercaderías','exig',2,'El seguro del vehículo no cubre la carga. Esta póliza protege la mercadería que llevás, propia o de terceros.',has('transporte'),'seguro-transporte-mercaderias.html','Ver el seguro');
+    if(A.lugar==='local'&&!transp) add('integral','Seguro del local, oficina o consultorio','rec',2,'Protege el lugar y lo que hay adentro contra incendio, robo y daños por agua. Si alquilás, el contrato suele exigirlo.',has('integral'),'seguro-integral-comercio.html','Ver el seguro');
+    if(A.herr==='si') add('tecnico','Seguro para herramientas y equipos','rec',1,'Cubre los equipos con los que trabajás. El alcance ante robo o rotura depende del equipo y de dónde lo usás: lo revisamos con vos.',has('tecnico'));
+    var tot=0,got=0; L.forEach(function(x){ if(x.ok===null) return; tot+=x.w; if(x.ok) got+=x.w; });
+    var s=Math.round(got/tot*100);
+    if(has('ninguno')) s=Math.min(s,10);
+    return {L:L,s:s,sumWarn:false};
+  }
   function analyze(){
+    if(indep()) return analyzeIndep();
     var emp=+A.emp, r=A.rubro, has=function(){for(var k=0;k<arguments.length;k++){if(A.tiene.indexOf(arguments[k])>-1)return true;}return false;};
     var L=[];
     function add(id,name,lvl,w,why,ok){ L.push({id:id,name:name,lvl:lvl,w:w,why:why,ok:ok}); }
@@ -789,8 +831,21 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
     if(A.tiene.indexOf('ninguno')>-1) s=Math.min(s,10);
     return {L:L,s:s,sumWarn:sumWarn};
   }
-  var LBL={ley:['ley','Obligatorio por ley'],exig:['exig','Te lo suelen exigir'],rec:['rec','Recomendado']};
-  function item(x,cls,mark){ var t=LBL[x.lvl]; return '<div class="dg-item '+cls+'"><span class="st">'+mark+'</span><div><b>'+x.name+'</b><p>'+x.why+'</p></div><span class="rb-tag '+t[0]+'">'+t[1]+'</span></div>'; }
+  var LBL={ley:['ley','Obligatorio por ley'],exig:['exig','Te lo suelen exigir'],rec:['rec','Recomendado'],rev:['rec','Para revisar']};
+  function item(x,cls,mark){ var t=LBL[x.lvl]; return '<div class="dg-item '+cls+'"><span class="st">'+mark+'</span><div><b>'+x.name+'</b><p>'+x.why+'</p>'+(x.url&&x.ok===false?'<a class="dg-link" data-rec="'+x.id+'" href="'+x.url+'">'+x.cta+' →</a>':'')+'</div><span class="rb-tag '+t[0]+'">'+t[1]+'</span></div>'; }
+  /* El checklist en PDF es para empresas: al independiente se le ofrece solo la revisión */
+  var LEADP=$('dgLeadP').innerHTML;
+  function txtBoton(){ return indep()?'Pedir revisión gratis':'Descargar checklist y pedir revisión'; }
+  function textosContacto(){
+    var ind=indep();
+    $('dgLeadT').textContent=ind?'Pedí la revisión de un asesor':'Recibí tu checklist y la revisión de un asesor';
+    $('dgLeadP').innerHTML=ind?'Dejanos tus datos y un productor matriculado revisa tu diagnóstico y te escribe con una propuesta para tu actividad. Sin compromiso.':LEADP;
+    $('dEmpresaL').textContent=ind?'Oficio o actividad':'Empresa';
+    $('dgForm').querySelector('button[type=submit]').textContent=txtBoton();
+    $('dgUnlockT').textContent=ind?'¡Listo! Recibimos tu diagnóstico.':'¡Listo! Tu checklist está disponible.';
+    $('dgPdf').style.display=ind?'none':'';
+  }
+  $('dgMiss').addEventListener('click',function(e){ var a=e.target.closest('[data-rec]'); if(a && typeof gtag==='function') gtag('event','click_recomendacion_diagnostico',{seguro:a.getAttribute('data-rec'),rubro:A.rubro}); });
   function results(){
     R=analyze(); var s=R.s;
     $('dgQuiz').hidden=true; $('dgRes').hidden=false;
@@ -798,6 +853,12 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
     if(s>=80){title='Tu empresa está bien protegida';text='Tenés cubiertos los riesgos principales. Igual vale la pena revisar condiciones, exclusiones y sumas una vez por año.';c='var(--success)';}
     else if(s>=50){title='Tu empresa tiene huecos de cobertura';text='Hay riesgos importantes sin cubrir. Un siniestro en alguno de ellos podría salir directo del bolsillo de la empresa.';c='#E0A100';}
     else {title='Tu empresa está en riesgo';text='Faltan coberturas clave, algunas obligatorias. Te recomendamos revisarlo con un asesor cuanto antes.';c='var(--coral-deep)';}
+    if(indep()){
+      if(s>=80){title='Trabajás bien protegido';text='Tenés cubiertos los riesgos principales. Igual vale la pena revisar condiciones, exclusiones y sumas una vez por año.';}
+      else if(s>=50){title='Tenés huecos de cobertura';text='Hay riesgos importantes sin cubrir. Un accidente o un reclamo podría salir directo de tu bolsillo.';}
+      else{title='Estás trabajando en riesgo';text='Te faltan coberturas clave. Si vivís de tu trabajo, conviene revisarlo con un asesor cuanto antes.';}
+    }
+    textosContacto();
     $('dgTitle').textContent=title; $('dgText').textContent=text;
     $('dgRing').style.setProperty('--c',c);
     var n=0, tgt=s, ring=$('dgRing');
@@ -830,7 +891,7 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
     if(f.Email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.Email.value)){er.textContent='Revisá el email.';return;}
     er.textContent='';
     var b=f.querySelector('button[type=submit]'); b.disabled=true; b.textContent='Enviando…';
-    var lab=function(id,v){ var q=Q.filter(function(x){return x.id===id})[0]; var o=q.o.filter(function(x){return x[0]===v})[0]; return o?o[1]:v; };
+    var lab=function(id,v){ var q=flujo().filter(function(x){return x.id===id})[0]; if(!q) return ''; var o=q.o.filter(function(x){return x[0]===v})[0]; return o?o[1]:v; };
     var d={}; new FormData(f).forEach(function(v,k){ if(k!=='botcheck') d[k]=v; });
     d.access_key='fd22a53f-b046-4769-9d43-b8145a911d3b';
     d.subject='Nuevo lead · Diagnóstico de riesgos · '+RUBROS[A.rubro]+' · '+R.s+'/100';
@@ -838,11 +899,17 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
     d.Origen='diagnostico-seguros-empresa.html';
     d.Rubro=RUBROS[A.rubro];
     d.Puntaje=R.s+'/100';
+    if(indep()){
+      d.Oficio_o_actividad=d.Empresa; delete d.Empresa;
+      d.Tipo_de_trabajo=lab('oficio',A.oficio); d.Lugar=lab('lugar',A.lugar)||'—'; d.Le_piden_seguro=lab('exige',A.exige);
+      d.Ayudantes=lab('ayud',A.ayud); d.Herramientas=lab('herr',A.herr); d.Vehiculo=lab('vehi',A.vehi);
+    } else {
     d.Empleados=lab('emp',A.emp); d.Lugar=lab('local',A.local); d.Recibe_publico=lab('publico',A.publico);
     d.Maquinaria=lab('maq',A.maq); d.Vehiculos=lab('veh',A.veh); d.Transporta_mercaderia=lab('carga',A.carga);
     d.Licitaciones_garantias=lab('gar',A.gar); d.SA_SRL=lab('soc',A.soc);
-    d.Seguros_actuales=A.tiene.map(function(v){return lab('tiene',v)}).join(', ');
     d.Sumas_actualizadas=lab('sumas',A.sumas);
+    }
+    d.Seguros_actuales=A.tiene.map(function(v){return lab('tiene',v)}).join(', ');
     d.Faltantes=R.L.filter(function(x){return x.ok===false}).map(function(x){return x.name+' ('+LBL[x.lvl][1]+')'}).join(' | ')||'—';
     d.A_revisar=(R.sumWarn?'Sumas aseguradas desactualizadas. ':'')+R.L.filter(function(x){return x.ok===null}).map(function(x){return x.name}).join(' | ');
     d.botcheck=f.botcheck.checked;
@@ -851,7 +918,7 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
       .then(function(j){ if(!j.success) throw new Error(j.message);
         if(typeof gtag==='function') gtag('event','generate_lead',{form:'diagnostico_empresa',rubro:A.rubro,puntaje:R.s});
         $('dgLead').hidden=true; $('dgUnlock').hidden=false; })
-      .catch(function(){ b.disabled=false; b.textContent='Descargar checklist y pedir revisión'; er.textContent='No pudimos enviar. Probá de nuevo o escribinos por WhatsApp.'; });
+      .catch(function(){ b.disabled=false; b.textContent=txtBoton(); er.textContent='No pudimos enviar. Probá de nuevo o escribinos por WhatsApp.'; });
   });
   render();
 })();
