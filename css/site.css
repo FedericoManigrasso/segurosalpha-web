@@ -1347,6 +1347,23 @@
   }
   .mega-promo-btn:hover{transform:translateY(-1px);}
   .mega-promo-btn svg{width:16px;height:16px;}
+  /* Diagnóstico: botón lleno para que se distinga de las opciones del menú */
+  .mega-diag{
+    display:flex;align-items:center;gap:14px;margin:10px 12px 4px;padding:12px 14px;box-sizing:border-box;border-radius:16px;
+    background:#CC4322;color:#fff;text-decoration:none;box-shadow:0 8px 20px -10px rgba(200,60,30,.6);
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .mega-diag:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(200,60,30,.7);}
+  .mega-diag:focus-visible{outline:2.5px solid var(--navy-deep);outline-offset:2px;}
+  .mega-diag-ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.2);}
+  .mega-diag-ico svg{width:23px;height:23px;}
+  .mega-diag-txt{flex:1;min-width:0;}
+  .mega-diag-txt b{display:block;font-size:15.5px;font-weight:700;line-height:1.25;color:#fff;}
+  .mega-diag-txt small{display:block;margin-top:2px;font-size:13.5px;line-height:1.3;color:#fff;}
+  .mega-diag-go{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--coral-deep);}
+  .mega-diag-go svg{width:16px;height:16px;}
+  .hdr-mbiz .mega-diag{margin:10px 0 4px;}
+  @media (prefers-reduced-motion:reduce){.mega-diag{transition:none;}.mega-diag:hover{transform:none;}}
   .mega-all{display:flex;align-items:center;gap:8px;margin:6px 12px 0;padding:10px 0;font-size:14.5px;font-weight:700;color:var(--coral-deep);text-decoration:none;}
   .mega-all:hover{text-decoration:underline;}
   .mega-all svg{width:15px;height:15px;}
