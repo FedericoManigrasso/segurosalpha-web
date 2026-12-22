@@ -895,7 +895,7 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
     if(faltaAp){
       $('dgOnlineGo').hidden=$('dgOnlineAlt').hidden=clau; $('dgOnlineClau').hidden=!clau;
       $('dgOnlineT').textContent=clau?'¿Necesitás la póliza con cláusula YA?':'¿Necesitás el seguro YA?';
-      $('dgOnlineP').textContent=clau?'Pasanos el nombre y el CUIT de quien te pide la cláusula de no repetición y te armamos Accidentes Personales.':'Contratá Accidentes Personales online, sin esperar respuesta. Es en la web de RUS Seguros, con nosotros como tus productores: hasta 10 personas y hasta 3 meses.';
+      $('dgOnlineP').textContent=clau?'Pasanos el nombre y el CUIT de quien te pide la cláusula de no repetición y te armamos Accidentes Personales.':'Contratá Accidentes Personales online y la póliza se emite en el momento. Es en la web de RUS Seguros, con nosotros como tus productores: hasta 10 personas y hasta 3 meses.';
       $(clau?'dgOnlineClau':'dgOnlineWa').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hola! Hice el diagnóstico en la web y necesito '+(clau?'ya un seguro de accidentes personales con cláusula de no repetición.':'un seguro de accidentes personales a medida.'));
     }
     $('dgOk').innerHTML= ok.length ? '<div class="dg-sub">Ya cubierto ('+ok.length+')</div><div class="dg-list">'+ok.map(function(x){return item(x,'ok','✓')}).join('')+'</div>' : '';
