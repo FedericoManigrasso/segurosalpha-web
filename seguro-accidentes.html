@@ -71,23 +71,32 @@
   .ap-backed-by span{font-size:12px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.02em;}
 
   /* ---------- Contratar online en RUS (el paso previo está en salida-cia.js) ---------- */
-  .ap-online{padding:0 0 8px;}
+  .ap-online{padding:0 0 8px;margin-top:-26px;position:relative;z-index:2;}
   .ap-online-card{
-    display:grid;grid-template-columns:1.5fr 1fr;gap:18px 34px;align-items:center;max-width:900px;margin:0 auto;
-    background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:28px 32px;box-shadow:0 12px 40px rgba(22,48,63,.06);
+    display:grid;grid-template-columns:1.25fr 1fr;gap:22px 40px;align-items:center;max-width:980px;margin:0 auto;color:#fff;
+    background:linear-gradient(120deg,#DB4420,#B02E14);border-radius:26px;padding:36px 40px 28px;box-shadow:0 26px 50px -22px rgba(176,46,20,.7);
   }
-  .ap-online-card h2{font-size:clamp(20px,2.4vw,25px);line-height:1.25;color:var(--navy-deep);margin:0 0 8px;}
-  .ap-online-card p{font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0;}
+  .ap-online-tag{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#B02E14;border-radius:100px;padding:6px 14px 6px 10px;font-size:13.5px;font-weight:800;}
+  .ap-online-tag svg{width:17px;height:17px;}
+  .ap-online-card h2{font-size:clamp(29px,4vw,42px);line-height:1.08;color:#fff;margin:14px 0 12px;}
+  .ap-online-card p{font-size:16px;line-height:1.55;color:#fff;margin:0;}
   .ap-online-go{
-    display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;box-sizing:border-box;border-radius:100px;
-    background:var(--navy);color:#fff;font-size:15.5px;font-weight:700;text-decoration:none;text-align:center;
+    position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:72px;padding:0 20px;box-sizing:border-box;border-radius:20px;
+    background:#fff;color:#B02E14;font-size:22px;font-weight:800;text-decoration:none;text-align:center;box-shadow:0 14px 28px -12px rgba(0,0,0,.45);transition:transform .15s ease;
   }
-  .ap-online-go:hover{background:var(--navy-deep);}
-  .ap-online-card small{display:block;margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--ink-soft);text-align:center;}
-  .ap-online-card .ap-online-wa{grid-column:1/-1;border-top:1.5px solid var(--line);padding-top:16px;}
-  .ap-online-wa a,.ap-solo a{color:var(--cyan-deep);font-weight:700;}
+  .ap-online-go svg{width:26px;height:26px;flex:none;}
+  .ap-online-go:hover{transform:translateY(-2px);}
+  .ap-online-go:focus-visible{outline:3px solid #fff;outline-offset:4px;}
+  .ap-online-go::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid #fff;pointer-events:none;animation:apYa 2s ease-out infinite;}
+  @keyframes apYa{0%{transform:scale(1);opacity:.8;}70%,100%{transform:scale(1.07,1.24);opacity:0;}}
+  @media (prefers-reduced-motion:reduce){ .ap-online-go::after{animation:none;opacity:0;} }
+  .ap-online-card small{display:block;margin-top:16px;font-size:13px;line-height:1.45;color:#fff;text-align:center;}
+  .ap-online-card .ap-online-wa{grid-column:1/-1;border-top:1.5px solid rgba(255,255,255,.3);padding-top:18px;font-size:14.5px;}
+  .ap-online-wa a{color:#fff;font-weight:700;}
+  .ap-solo a{color:var(--cyan-deep);font-weight:700;}
   .ap-solo{font-size:13.5px;line-height:1.5;color:var(--ink-soft);text-align:center;margin:20px 0 0;}
-  @media (max-width:760px){ .ap-online-card{grid-template-columns:1fr;padding:24px 20px;border-radius:18px;} }
+  .ap-hero-cta .primary svg{width:18px;height:18px;}
+  @media (max-width:760px){ .ap-online-card{grid-template-columns:1fr;padding:26px 20px 22px;border-radius:22px;} }
 
   /* ---------- Destaque: doble camino de atención ---------- */
   .ap-highlight{
@@ -512,12 +521,8 @@
     <h1>Seguro de accidentes personales: un respaldo para tu día a día</h1>
     <p class="lead">Pensado para autónomos, independientes y para quienes tienen personal a cargo sin cobertura de ART. Además de indemnizarte, te acompañamos con atención médica y farmacéutica en el momento en que más la necesitás.</p>
     <div class="ap-hero-cta">
-      <a class="primary" href="#cotizador">Cotizar mi seguro de accidentes</a>
-      <a class="ghost" href="#coberturas">Ver coberturas</a>
-    </div>
-    <div class="ap-backed-by">
-      <span>Con el respaldo de</span>
-      <img src="img/federacion-patronal.webp" alt="Federación Patronal Seguros" loading="lazy">
+      <a class="primary" data-cia="rus" data-cia-nombre="RUS Seguros" data-rama="Accidentes Personales" data-origen="accidentes_hero" href="https://ap.rus.com.ar/12969/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4 13.6h6.3L9 22l10-12.4h-6.6z"/></svg>Lo necesito ya: contratar online</a>
+      <a class="ghost" href="#cotizador">Que me cotice un asesor</a>
     </div>
   </div>
 </section>
@@ -526,12 +531,13 @@
   <div class="wrap">
     <div class="ap-online-card">
       <div>
-        <h2>¿Te piden el seguro para trabajar? Contratalo online</h2>
-        <p>Elegís tu actividad, cuántas personas son (hasta 10) y por cuánto tiempo (hasta 3 meses). Lo hacés en la web de RUS Seguros, con nosotros como tus productores.</p>
+        <span class="ap-online-tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4 13.6h6.3L9 22l10-12.4h-6.6z"/></svg>Online, sin esperar respuesta</span>
+        <h2>¿Necesitás el seguro YA?</h2>
+        <p>Si te lo piden para entrar a trabajar, contratalo ahora desde el celular: elegís tu actividad, cuántas personas son (hasta 10) y por cuánto tiempo (hasta 3 meses).</p>
       </div>
       <div>
-        <a class="ap-online-go" data-cia="rus" data-cia-nombre="RUS Seguros" data-rama="Accidentes Personales" data-origen="accidentes_page" href="https://ap.rus.com.ar/12969/" target="_blank" rel="noopener">Contratá online en RUS</a>
-        <small>Las coberturas y condiciones son las del plan de RUS que elijas.</small>
+        <a class="ap-online-go" data-cia="rus" data-cia-nombre="RUS Seguros" data-rama="Accidentes Personales" data-origen="accidentes_page" href="https://ap.rus.com.ar/12969/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4 13.6h6.3L9 22l10-12.4h-6.6z"/></svg>Contratalo ahora</a>
+        <small>En la web de RUS Seguros, con nosotros como tus productores. Rigen las coberturas y condiciones del plan que elijas.</small>
       </div>
       <p class="ap-online-wa">¿Necesitás cláusula de no repetición, más personas o más tiempo? <a data-ap-wa="accidentes_online" href="https://wa.me/5491170615630" target="_blank" rel="noopener">Te lo armamos por WhatsApp</a></p>
     </div>
@@ -544,6 +550,10 @@
       <span class="eyebrow"><span class="dot"></span>Lo que lo hace distinto</span>
       <h2>No solo te indemnizamos: te atendemos</h2>
       <p>A diferencia de otros seguros de accidentes, este producto suma una red de prestadores médicos a tu disposición.</p>
+      <div class="ap-backed-by">
+        <span>Con el respaldo de</span>
+        <img src="img/federacion-patronal.webp" alt="Federación Patronal Seguros" loading="lazy">
+      </div>
     </div>
 
     <div class="ap-highlight">
@@ -793,7 +803,7 @@
       <a class="sello-ssn-mini" href="https://seguro2.ssn.gob.ar/sujetoshabilitados/Consulta/ProductoresActivos" target="_blank" rel="noopener" data-ev="verificar_matricula_ssn" title="Consultá la matrícula en el registro público de la SSN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/></svg><b>Productor matriculado · SSN N.º 84145</b><span>Verificar ↗</span></a>
 </form>
 
-      <p class="ap-solo" id="apSolo">¿Preferís hacerlo solo? <a data-cia="rus" data-cia-nombre="RUS Seguros" data-rama="Accidentes Personales" data-origen="accidentes_form" href="https://ap.rus.com.ar/12969/" target="_blank" rel="noopener">Contratá online en RUS</a></p>
+      <p class="ap-solo" id="apSolo">¿Lo necesitás ya? <a data-cia="rus" data-cia-nombre="RUS Seguros" data-rama="Accidentes Personales" data-origen="accidentes_form" href="https://ap.rus.com.ar/12969/" target="_blank" rel="noopener">Contratalo ahora online</a></p>
 
       <!-- ÉXITO -->
       <div class="ap-success" id="apSuccess">
