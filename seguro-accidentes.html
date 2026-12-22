@@ -70,6 +70,25 @@
   .ap-backed-by img{height:26px;width:auto;display:block;}
   .ap-backed-by span{font-size:12px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.02em;}
 
+  /* ---------- Contratar online en RUS (el paso previo está en salida-cia.js) ---------- */
+  .ap-online{padding:0 0 8px;}
+  .ap-online-card{
+    display:grid;grid-template-columns:1.5fr 1fr;gap:18px 34px;align-items:center;max-width:900px;margin:0 auto;
+    background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:28px 32px;box-shadow:0 12px 40px rgba(22,48,63,.06);
+  }
+  .ap-online-card h2{font-size:clamp(20px,2.4vw,25px);line-height:1.25;color:var(--navy-deep);margin:0 0 8px;}
+  .ap-online-card p{font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0;}
+  .ap-online-go{
+    display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;box-sizing:border-box;border-radius:100px;
+    background:var(--navy);color:#fff;font-size:15.5px;font-weight:700;text-decoration:none;text-align:center;
+  }
+  .ap-online-go:hover{background:var(--navy-deep);}
+  .ap-online-card small{display:block;margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--ink-soft);text-align:center;}
+  .ap-online-card .ap-online-wa{grid-column:1/-1;border-top:1.5px solid var(--line);padding-top:16px;}
+  .ap-online-wa a,.ap-solo a{color:var(--cyan-deep);font-weight:700;}
+  .ap-solo{font-size:13.5px;line-height:1.5;color:var(--ink-soft);text-align:center;margin:20px 0 0;}
+  @media (max-width:760px){ .ap-online-card{grid-template-columns:1fr;padding:24px 20px;border-radius:18px;} }
+
   /* ---------- Destaque: doble camino de atención ---------- */
   .ap-highlight{
     background:linear-gradient(135deg,var(--navy),var(--navy-deep));
@@ -503,6 +522,22 @@
   </div>
 </section>
 
+<section class="ap-online" id="online">
+  <div class="wrap">
+    <div class="ap-online-card">
+      <div>
+        <h2>¿Te piden el seguro para trabajar? Contratalo online</h2>
+        <p>Elegís tu actividad, cuántas personas son (hasta 10) y por cuánto tiempo (hasta 3 meses). Lo hacés en la web de RUS Seguros, con nosotros como tus productores.</p>
+      </div>
+      <div>
+        <a class="ap-online-go" data-cia="rus" data-cia-nombre="RUS Seguros" data-rama="Accidentes Personales" data-origen="accidentes_page" href="https://ap.rus.com.ar/12969/" target="_blank" rel="noopener">Contratá online en RUS</a>
+        <small>Las coberturas y condiciones son las del plan de RUS que elijas.</small>
+      </div>
+      <p class="ap-online-wa">¿Necesitás cláusula de no repetición, más personas o más tiempo? <a data-ap-wa="accidentes_online" href="https://wa.me/5491170615630" target="_blank" rel="noopener">Te lo armamos por WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="about-section">
   <div class="wrap">
     <div class="about-head">
@@ -758,6 +793,8 @@
       <a class="sello-ssn-mini" href="https://seguro2.ssn.gob.ar/sujetoshabilitados/Consulta/ProductoresActivos" target="_blank" rel="noopener" data-ev="verificar_matricula_ssn" title="Consultá la matrícula en el registro público de la SSN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/></svg><b>Productor matriculado · SSN N.º 84145</b><span>Verificar ↗</span></a>
 </form>
 
+      <p class="ap-solo" id="apSolo">¿Preferís hacerlo solo? <a data-cia="rus" data-cia-nombre="RUS Seguros" data-rama="Accidentes Personales" data-origen="accidentes_form" href="https://ap.rus.com.ar/12969/" target="_blank" rel="noopener">Contratá online en RUS</a></p>
+
       <!-- ÉXITO -->
       <div class="ap-success" id="apSuccess">
         <div class="ap-success-check">
@@ -828,6 +865,14 @@ document.getElementById("waFloat").href = `https://wa.me/${WHATSAPP_NUMBER}`;
 function trackWhatsappClick(source){ if(typeof gtag === "function"){ gtag("event","contact_whatsapp",{ origen: source }); } }
 document.getElementById("headerWaLink").addEventListener("click", ()=>trackWhatsappClick("header_seguro_accidentes"));
 document.getElementById("waFloat").addEventListener("click", ()=>trackWhatsappClick("floating_seguro_accidentes"));
+
+document.querySelectorAll("[data-ap-wa]").forEach(a=>{
+  a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola! Necesito un seguro de accidentes personales a medida (cláusula de no repetición, más personas o más tiempo).")}`;
+  a.addEventListener("click", ()=>trackWhatsappClick(a.dataset.apWa));
+});
+document.querySelectorAll("a[data-cia]").forEach(a=> a.addEventListener("click", ()=>{
+  if(typeof gtag === "function") gtag("event","click_contratar_online",{ origen:a.dataset.origen, aseguradora:a.dataset.cia });
+}));
 
 function updateStepUI(){
   document.getElementById("stepCount").textContent = state.step + "/" + totalSteps;
@@ -915,6 +960,7 @@ document.getElementById("apForm").addEventListener("submit", async (e)=>{
   window.open(waLink, "_blank");
   document.getElementById("successWaLink").href = waLink;
   document.getElementById("apForm").style.display = "none";
+  document.getElementById("apSolo").style.display = "none";
   document.getElementById("apSuccess").classList.add("active");
 
   sendToWeb3Forms(lead);
@@ -980,6 +1026,7 @@ document.querySelectorAll("#headerIgLink, #footerIgLink, #homeIgLink").forEach(a
   a.addEventListener("click", ()=>{ if(typeof gtag === "function") gtag("event","click_instagram",{ origen: a.id.replace("IgLink","") }); });
 });
 </script>
+<script src="salida-cia.js?v=20261222"></script>
 <script src="alph/alph.js?v=20261029" defer></script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-ev=verificar_matricula_ssn]");if(a&&typeof gtag==="function")gtag("event","verificar_matricula_ssn",{ubicacion:a.classList.contains("sello-ssn-mini")?"formulario":"pie"});});</script>
 </body>
