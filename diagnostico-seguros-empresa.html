@@ -195,6 +195,14 @@
   .dg-item p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.55;}
   .dg-item .dg-link{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--cyan-deep);}
   .dg-sub{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:22px 0 10px;}
+  .dg-online{margin:4px 0 22px;border-radius:20px;padding:24px;color:#fff;background:linear-gradient(120deg,#DB4420,#B02E14);}
+  .dg-online[hidden],.dg-online [hidden]{display:none !important;}
+  .dg-online b{display:block;font-size:clamp(23px,3vw,29px);line-height:1.15;color:#fff;margin-bottom:8px;}
+  .dg-online p{margin:0;font-size:15px;line-height:1.55;color:#fff;}
+  .dg-online p a{color:#fff;font-weight:700;}
+  .dg-online-go{display:flex;align-items:center;justify-content:center;gap:9px;min-height:62px;margin:18px 0 14px;padding:0 18px;border-radius:18px;background:#fff;color:#B02E14;font-size:19px;font-weight:800;text-decoration:none;text-align:center;box-shadow:0 14px 28px -14px rgba(0,0,0,.6);}
+  .dg-online-go svg{width:23px;height:23px;flex:none;}
+  .dg-online-go:focus-visible{outline:3px solid #fff;outline-offset:3px;}
   .dg-lead{margin-top:26px;border-top:1.5px dashed var(--line);padding-top:24px;}
   .dg-lead h3{font-size:20px;color:var(--navy-deep);margin:0 0 6px;}
   .dg-lead > p{font-size:14.5px;color:var(--ink-soft);margin:0 0 16px;line-height:1.55;}
@@ -217,7 +225,7 @@
     .dg-item .rb-tag{grid-column:2;justify-self:start;}
   }
   @media print{
-    .hdr,footer,.wa-float,.dg-hero p,.dg-lead,.dg-restart,.rb-section,.alph-launcher,#alph-root{display:none !important;}
+    .hdr,footer,.wa-float,.dg-hero p,.dg-lead,.dg-online,.dg-restart,.rb-section,.alph-launcher,#alph-root{display:none !important;}
     body{background:#fff !important;}
     .dg-box{box-shadow:none;border:0;margin:0;padding:0;max-width:none;}
     .dg-item{break-inside:avoid;}
@@ -569,6 +577,14 @@
         <div class="dg-ring" id="dgRing"><span><b id="dgScore">0</b><small>de 100</small></span></div>
         <div class="dg-verdict"><h2 id="dgTitle"></h2><p id="dgText"></p></div>
       </div>
+      <!-- Solo para independientes a los que les falta Accidentes Personales -->
+      <div class="dg-online" id="dgOnline" hidden>
+        <b id="dgOnlineT"></b>
+        <p id="dgOnlineP"></p>
+        <a class="dg-online-go" id="dgOnlineGo" data-cia="rus" data-cia-nombre="RUS Seguros" data-rama="Accidentes Personales" data-origen="diagnostico_indep" href="https://ap.rus.com.ar/12969/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4 13.6h6.3L9 22l10-12.4h-6.6z"/></svg>Contratalo ahora</a>
+        <a class="dg-online-go" id="dgOnlineClau" href="https://wa.me/5491170615630" target="_blank" rel="noopener" hidden>Pedila ahora por WhatsApp</a>
+        <p id="dgOnlineAlt">¿Necesitás cláusula de no repetición, más personas o más tiempo? <a id="dgOnlineWa" href="https://wa.me/5491170615630" target="_blank" rel="noopener">Te lo armamos por WhatsApp</a></p>
+      </div>
       <div id="dgMiss"></div>
       <div id="dgOk"></div>
 
@@ -670,6 +686,7 @@
 <script>
 
 const WHATSAPP_NUMBER = "5491170615630";
+const WEB3FORMS_ACCESS_KEY = "fd22a53f-b046-4769-9d43-b8145a911d3b"; /* la usa salida-cia.js */
 document.getElementById("headerWaLink").href = `https://wa.me/${WHATSAPP_NUMBER}`;
 document.getElementById("waFloat").href = `https://wa.me/${WHATSAPP_NUMBER}`;
 function trackWhatsappClick(source){ if(typeof gtag === "function"){ gtag("event", "contact_whatsapp", { origen: source }); } }
@@ -872,6 +889,15 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
       if(R.sumWarn) h+='<div class="dg-item warn"><span class="st">!</span><div><b>Sumas aseguradas posiblemente desactualizadas</b><p>Con la inflación, si el valor asegurado queda por debajo del real, en un siniestro se aplica la regla proporcional y cobrás solo una parte. Conviene actualizarlas al menos una vez por año.</p></div><span class="rb-tag exig">Importante</span></div>';
       h+='</div>'; }
     $('dgMiss').innerHTML=h;
+    /* Accidentes Personales online: si le piden cláusula de no repetición, solo WhatsApp (no está confirmado que RUS la cargue online) */
+    var faltaAp=indep()&&miss.some(function(x){return x.id==='ap'}), clau=A.exige==='clausula';
+    $('dgOnline').hidden=!faltaAp;
+    if(faltaAp){
+      $('dgOnlineGo').hidden=$('dgOnlineAlt').hidden=clau; $('dgOnlineClau').hidden=!clau;
+      $('dgOnlineT').textContent=clau?'¿Necesitás la póliza con cláusula YA?':'¿Necesitás el seguro YA?';
+      $('dgOnlineP').textContent=clau?'Pasanos el nombre y el CUIT de quien te pide la cláusula de no repetición y te armamos Accidentes Personales.':'Contratá Accidentes Personales online y la póliza se emite en el momento. Es en la web de RUS Seguros, con nosotros como tus productores: hasta 10 personas y hasta 3 meses.';
+      $(clau?'dgOnlineClau':'dgOnlineWa').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hola! Hice el diagnóstico en la web y necesito '+(clau?'ya un seguro de accidentes personales con cláusula de no repetición.':'un seguro de accidentes personales a medida.'));
+    }
     $('dgOk').innerHTML= ok.length ? '<div class="dg-sub">Ya cubierto ('+ok.length+')</div><div class="dg-list">'+ok.map(function(x){return item(x,'ok','✓')}).join('')+'</div>' : '';
     $('dgBar').style.width='100%';
     window.scrollTo({top:$('dg').getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'});
@@ -880,6 +906,8 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
     $('dgWa').href='https://wa.me/5491170615630?text='+encodeURIComponent(waMsg);
   }
   $('dgWa').addEventListener('click',function(){ if(typeof gtag==='function') gtag('event','contact_whatsapp',{origen:'diagnostico'}); });
+  ['dgOnlineWa','dgOnlineClau'].forEach(function(id){ $(id).addEventListener('click',function(){ if(typeof gtag==='function') gtag('event','contact_whatsapp',{origen:'diagnostico_accidentes'}); }); });
+  $('dgOnlineGo').addEventListener('click',function(){ if(typeof gtag==='function') gtag('event','click_contratar_online',{origen:'diagnostico_indep',aseguradora:'rus'}); });
   $('dgPdf').addEventListener('click',function(){ if(typeof gtag==='function') gtag('event','descarga_checklist',{rubro:A.rubro}); });
   $('dgRestart').addEventListener('click',function(){ A={tiene:[]}; i=0; $('dgRes').hidden=true; $('dgQuiz').hidden=false; render(); });
 
@@ -924,6 +952,7 @@ document.querySelectorAll("#headerIgLink, #footerIgLink").forEach(a=>{
 })();
 
 </script>
+<script src="salida-cia.js?v=20261222"></script>
 <script src="alph/alph.js?v=20261029" defer></script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-ev=verificar_matricula_ssn]");if(a&&typeof gtag==="function")gtag("event","verificar_matricula_ssn",{ubicacion:a.classList.contains("sello-ssn-mini")?"formulario":"pie"});});</script>
 </body>

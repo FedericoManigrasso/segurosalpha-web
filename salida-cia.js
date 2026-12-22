@@ -1,5 +1,5 @@
-/* Paso previo a salir al cotizador de una compañía (Nación / San Cristóbal).
-   Se activa en cualquier enlace con data-cia. Pide nombre y WhatsApp, con la opción de seguir sin dejarlos.
+/* Paso previo a salir al cotizador de una compañía (Nación / San Cristóbal / RUS).
+   Se activa en cualquier enlace con data-cia. data-rama dice qué seguro es (sin data-rama: Auto). Pide nombre y WhatsApp, con la opción de seguir sin dejarlos.
    Si este archivo no carga, el enlace abre la compañía igual que siempre. */
 (function(){
   var links = document.querySelectorAll("a[data-cia]");
@@ -42,7 +42,7 @@
 
   var $ = function(s){ return d.querySelector(s); };
   var form = $("form"), err = $(".sc-err"), nombre = form.elements.nombre, wa = form.elements.wa;
-  var cia = "", clave = "", url = "", origen = "", resuelto = false, enviado = false;
+  var cia = "", rama = "Auto", clave = "", url = "", origen = "", resuelto = false, enviado = false;
   function ev(n,p){ if(typeof gtag === "function") gtag("event",n,p); }
   function paso(eleccion){ resuelto = true; ev("contratar_online_paso",{origen:origen, aseguradora:clave, eleccion:eleccion}); }
   function abrirCia(){ window.open(url,"_blank","noopener"); }
@@ -52,7 +52,7 @@
     a.addEventListener("click", function(e){
       if(e.ctrlKey || e.metaKey || e.shiftKey || enviado) return; /* ya dejó sus datos: va directo */
       e.preventDefault();
-      cia = a.dataset.ciaNombre; clave = a.dataset.cia; url = a.href; origen = a.dataset.origen || "";
+      cia = a.dataset.ciaNombre; rama = a.dataset.rama || "Auto"; clave = a.dataset.cia; url = a.href; origen = a.dataset.origen || "";
       resuelto = false; err.hidden = true;
       $("#scTitle").textContent = "Vas a cotizar en " + cia;
       form.querySelector(".sc-go").textContent = "Ir a " + cia;
@@ -74,15 +74,15 @@
     abrirCia(); /* primero abrimos, así el navegador no bloquea la pestaña */
     paso("con_whatsapp");
     mostrarListo("Te abrimos " + cia + " en otra pestaña. Estamos guardando tus datos…");
-    var c = cia, k = clave, o = origen;
+    var c = cia, k = clave, o = origen, s = rama;
     fetch("https://api.web3forms.com/submit",{
       method:"POST", keepalive:true,
       headers:{"Content-Type":"application/json","Accept":"application/json"},
       body:JSON.stringify({
         access_key:WEB3FORMS_ACCESS_KEY,
-        subject:"Nuevo lead · Auto · salió a cotizar en " + c + " · " + n,
+        subject:"Nuevo lead · " + s + " · salió a cotizar en " + c + " · " + n,
         from_name:"Web Alpha Group",
-        "Nombre":n, "WhatsApp":t, "Compañía que eligió":c, "Página":o,
+        "Nombre":n, "WhatsApp":t, "Seguro":s, "Compañía que eligió":c, "Página":o,
         "Qué hacer":"Fue a cotizar solo a " + c + ". Escribirle hoy para ver si pudo y ofrecerle otras opciones."
       })
     }).then(function(r){ return r.json().then(function(j){ if(!r.ok || !j || j.success !== true) throw new Error("estado " + r.status); }); })
@@ -94,7 +94,7 @@
       .catch(function(x){
         ev("web3forms_error",{form:"cotizador_compania", message:String(x)});
         $(".sc-msg").innerHTML = 'Te abrimos la compañía en otra pestaña, pero no pudimos guardar tus datos. Si necesitás ayuda, <a class="sc-wa" target="_blank" rel="noopener">escribinos por WhatsApp</a>.';
-        $(".sc-wa").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hola! Estoy cotizando mi auto en " + c + " desde la web y quiero que me ayuden.");
+        $(".sc-wa").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hola! Estoy cotizando " + (s === "Auto" ? "mi auto" : "un seguro de " + s) + " en " + c + " desde la web y quiero que me ayuden.");
       });
   });
   $(".sc-skip").addEventListener("click", function(){ paso("sin_datos"); abrirCia(); d.close(); });
